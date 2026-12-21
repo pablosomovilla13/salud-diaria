@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xJTrT9vphaaXWIJY8TLG1XfESnRI4so20j8y1UP4io8=' 'sha256-49RxpOSGnKsUrEupvqtnepZqOzisXg8tfZB2pakZskU=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'none'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xJTrT9vphaaXWIJY8TLG1XfESnRI4so20j8y1UP4io8=' 'sha256-UizZnDR0HDBajE/EhbR/dZjqNQ0auYTwjSkDz6ek5Qg=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -760,7 +760,7 @@ $('quienBtns').addEventListener('click',async e=>{
   const b=e.target.closest('[data-quien]');if(!b)return;
   $('quien').hidden=true;document.body.classList.remove('eligiendo');
   if(b.dataset.quien!==actual)await cambiarA(b.dataset.quien,false,true);
-  else{tts?.stop?.();ir('voz');$('resp').textContent=saludo();decir('¡Hola'+nomL()+'! Pulsa sobre mí y dime lo que quieras apuntar.','genial')}
+  else{tts?.stop?.();window.vozLola?.parar?.();ir('voz');$('resp').textContent=saludo();decir('¡Hola'+nomL()+'! Pulsa sobre mí y dime lo que quieras apuntar.','genial')}
 });
 async function cambiarA(pid,nueva,alAbrir){
   if(!base||!pidOk(pid)||cambiando)return;cambiando=true;
@@ -1125,6 +1125,7 @@ function hablarNav(txt,k){
 // Habla con la voz del personaje; devuelve cuando termina
 function hablar(txt,k='lola'){
   if(aj.voz==='no')return Promise.resolve();
+  if(k==='lola'&&window.vozLola)return window.vozLola.hablar(frasesDe(txt),t=>hablarNav(t,k),aj.vel==='despacio',ficha.nombre||'');
   const b=VOZ[k]||VOZ.lola,v={...b,rate:Math.max(.7,b.rate*(aj.vel==='despacio'?.88:1))};
   if(tts){
     tts.stop?.();
@@ -1663,7 +1664,7 @@ function cerrarEditor(){
 }
 $('editarCifras').onclick=()=>{
  if(!contextoValido()||!revision.r){cerrarConf();decir('Se ha cerrado la revisión. Dime la lectura de nuevo.');return}
- terminaCharla();pararDictado();tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
+ terminaCharla();pararDictado();tts?.stop?.();window.vozLola?.parar?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
  $('confTxt').hidden=true;$('botonesConf').hidden=true;$('editarCifras').hidden=true;
  $('edicionVoz').hidden=false;
  const panel=$('numerosVoz');panel.replaceChildren();
@@ -1702,7 +1703,7 @@ $('mic').addEventListener('click',()=>{
   if(!$('edicionVoz').hidden)return;if(!dict){aviso('El micrófono necesita una conexión segura. Puedes escribir tus datos.');return}
   if(escuchando){terminaCharla();dict.stop().catch(()=>{});return}
   charla=true;silencios=0;vcReset();document.body.classList.add('charla');decirTok++;hablandoL=false;document.body.classList.remove('habla');window.vozPiper?.parar?.();
-  frase='';$('oido').textContent='';tts?.stop?.();try{speechSynthesis.cancel()}catch{}
+  frase='';$('oido').textContent='';tts?.stop?.();window.vozLola?.parar?.();try{speechSynthesis.cancel()}catch{}
   if(vcInicio())return;
   dict.start().then(()=>estadoMic(true)).catch(e=>{
     estadoMic(false);
@@ -1864,7 +1865,7 @@ function abreCajon(d,k,boton){
   cj.hidden=false;document.body.classList.add('cajonOn');(fut?$('cajonCerrar'):ya).focus();
   if(!tm&&!fut&&aj.voz!=='no')hablar('Las de la '+n.toLowerCase()+': '+ms.map(m=>m.nombre+(m.dosis?', '+m.dosis:'')).join('. ')+'.','pastilla');
 }
-function cierraCajon(){$('cajon').hidden=true;document.body.classList.remove('cajonOn');cajonAbierto=null;try{tts?.stop?.();window.vozPiper?.parar?.();speechSynthesis.cancel()}catch{}cajonVolver?.focus?.()}
+function cierraCajon(){$('cajon').hidden=true;document.body.classList.remove('cajonOn');cajonAbierto=null;try{tts?.stop?.();window.vozLola?.parar?.();window.vozPiper?.parar?.();speechSynthesis.cancel()}catch{}cajonVolver?.focus?.()}
 $('cajonCerrar').addEventListener('click',cierraCajon);
 $('cajon').addEventListener('click',e=>{if(e.target.id==='cajon')cierraCajon()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cajonAbierto)cierraCajon()});
@@ -2005,13 +2006,13 @@ let iniTok=0;
 function micIniOff(){const m=$('iniHabla');if(m){m.classList.remove('on');m.textContent='🎤 Pulsa y contesta'}}
 function escucharIni(){
   const m=$('iniHabla');if(!dict||!m||escuchando||$('ini').hidden)return;
-  tts?.stop?.();frase='';m.classList.add('on');m.textContent='👂 Te escucho…';
+  tts?.stop?.();window.vozLola?.parar?.();frase='';m.classList.add('on');m.textContent='👂 Te escucho…';
   capturaVoz={parcial:t=>{const o=$('iniOido');if(o)o.textContent='«'+t+'»'},fin:t=>{capturaVoz=null;micIniOff();responde(t)}};
   dict.start().then(()=>estadoMic(true)).catch(()=>{micIniOff();capturaVoz=null});
 }
 function abreIni(){est='hola';eco='';pila=[];med={};medsSesion=[];$('ini').hidden=false;document.body.classList.add('inicio');menu(false);pintaIni()}
 async function cierraIni(hecho){
-  iniTok++;capturaVoz=null;try{dict?.stop?.()?.catch?.(()=>{})}catch{}tts?.stop?.();
+  iniTok++;capturaVoz=null;try{dict?.stop?.()?.catch?.(()=>{})}catch{}tts?.stop?.();window.vozLola?.parar?.();
   ficha.listo=hecho||ficha.listo;ficha.visto=true;$('ini').hidden=true;document.body.classList.remove('inicio');
   pintaFicha();render();ir('voz');$('resp').textContent=saludo();
   try{await store?.put('p',ficha)}catch{}
@@ -2098,6 +2099,7 @@ render();
 }
 </script>
 <script src="diccionario.js"></script>
+<script src="voz-lola.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
