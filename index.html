@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-LLtwuLKltbnS7Jovi5PNLE86dh4/dEaYy6GaY5U0Wr0=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-LLtwuLKltbnS7Jovi5PNLE86dh4/dEaYy6GaY5U0Wr0=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2004,6 +2004,6 @@ render();
 <script src="diccionario.js"></script>
 <script type="module" src="cerebro.js"></script>
 <script type="module" src="voz-piper.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
