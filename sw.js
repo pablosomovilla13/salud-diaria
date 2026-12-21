@@ -1,5 +1,5 @@
 // Permite abrir la app sin conexión. El cerebro (modelo) lo guarda WebLLM por su cuenta.
-const CACHE = "lola-v10";
+const CACHE = "lola-v11";
 const BASE = ["./", "index.html", "proteccion.js", "cerebro.js", "diccionario.js", "voz-piper.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())); });

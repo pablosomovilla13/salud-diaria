@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-LLtwuLKltbnS7Jovi5PNLE86dh4/dEaYy6GaY5U0Wr0=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-Wi7l5xQ4gbNFggA6bCdWTdjNx8rZ0VGjcdYgs3Hpr0o=' 'sha256-Xj/QXkA945NpRmFfY5FIpQg1HMdk3WVFZzYQvzuzqDU=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -353,7 +353,16 @@ body.inicio #fab{display:none!important}
 .cerebroProg i{display:block;height:100%;width:0;background:var(--azu);transition:width .3s}
 #cerebroBtn:disabled{opacity:.55}
 button,[role=button],a,input,select{touch-action:manipulation}
-#conf [hidden]{display:none!important} #numerosVoz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #numerosVoz label{font-size:20px;font-weight:800} #numerosVoz input{font-size:26px;text-align:center;min-width:0;width:100%;padding:8px} #errorVoz{color:#8e2033;font-weight:bold} #editarCifras,#edicionVoz button{margin-top:12px;width:100%;min-height:50px;font-size:21px} #confTxt{font-variant-numeric:tabular-nums} #confTxt:focus{outline:none} body:has(#edicionVoz:not([hidden])) #mic{display:none!important}</style>
+#conf [hidden]{display:none!important} #numerosVoz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #numerosVoz label{font-size:20px;font-weight:800} #numerosVoz input{font-size:26px;text-align:center;min-width:0;width:100%;padding:8px} #errorVoz{color:#8e2033;font-weight:bold} #editarCifras,#edicionVoz button{margin-top:12px;width:100%;min-height:50px;font-size:21px} #confTxt{font-variant-numeric:tabular-nums} #confTxt:focus{outline:none} body:has(#edicionVoz:not([hidden])) #mic{display:none!important}#puenteLola{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto;flex-wrap:wrap}
+#pegarLola,#recibirLola button{font-size:21px;min-height:52px;width:100%;margin:6px 0}
+#recibirLola{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:var(--card,#fff);color:inherit;border:2px solid var(--azu);border-radius:24px;padding:18px;font:inherit;font-size:19px}
+#recibirLola::backdrop{background:#10233d99}
+#recibirLola [hidden]{display:none!important}
+#recibirLola h2,#recibirLola p{margin:6px 0 12px}
+#recibirLola textarea,#recibirLola input{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font:inherit;font-size:19px;padding:9px;margin:8px 0;border:2px solid #7994ad;border-radius:12px;background:white;color:#152842}
+#detalleLola,#personaLola{font-weight:800;line-height:1.45;white-space:pre-line}
+#falloLola:not(:empty){background:#ffeadf;color:#802100;border-radius:12px;padding:10px}
+</style>
 </head>
 <body>
 <header>
@@ -383,6 +392,28 @@ button,[role=button],a,input,select{touch-action:manipulation}
 </div>
 <div class="baja">▼ Desliza para ver tus datos</div>
 </div>
+<div id="puenteLola">
+<button type="button" class="b" id="pegarLola">Pegar de Lola</button>
+
+</div>
+<dialog id="recibirLola" aria-labelledby="tituloLola">
+<h2 id="tituloLola">Lectura de Lola</h2>
+<p id="personaLola"></p>
+<div id="entradaLola">
+<label for="textoLola">Copia el bloque de Lola en ChatGPT y pégalo aquí.</label>
+<textarea id="textoLola" rows="3" maxlength="400" autocomplete="off" spellcheck="false" placeholder="LOLA | AHORA | Pulso 72"></textarea>
+<button type="button" class="b" id="leerLola">Revisar lectura</button>
+</div>
+<div id="vistaLola" hidden>
+<p id="detalleLola"></p>
+<label for="fechaLola">Fecha y hora de la medición</label>
+<input id="fechaLola" type="datetime-local">
+<p id="notaLola"></p>
+<button type="button" class="b" id="aceptarLola">Confirmar y guardar</button>
+</div>
+<p id="falloLola" role="alert"></p>
+<button type="button" class="b alt" id="salirLola">Cancelar</button>
+</dialog>
 <div class="resumen" id="resumen"></div>
 </div></section>
 
@@ -858,6 +889,75 @@ document.addEventListener('click',e=>{
 });
 const errorEscritura='No he podido confirmar el guardado. Revisa el historial y el espacio disponible en el dispositivo.';
 function guardar(k,o){return guardarGrupo(k,[o])}
+// El portapapeles solo se consulta al pulsar el botón. No se envía su contenido.
+function leerBloqueLola(texto){
+ const s=texto.trim().replace(/^```(?:text)?\s*\n([\s\S]*?)\n```$/i,'$1').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(s.length>400||!s)return null;
+ const [cab,fecha,...datos]=s.split('|').map(v=>v.trim());
+ if(!['lola','lola prueba'].includes(cab)||!datos.length||datos.length>5)return null;
+ const instante=fecha==='ahora'?local(new Date()):fecha.replace(' ','T');
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(instante)||!Number.isFinite(Date.parse(instante))||local(new Date(instante))!==instante)return null;
+ const r={};
+ for(const parte of datos){
+   const m=parte.match(/^(tension|pulso|oxigeno|glucosa|azucar|insulina)\s+(\d{1,3}(?:[.,]5)?)(?:\s*\/\s*(\d{2,3}))?(%| unidades)?$/);
+   if(!m)return null;
+   const [,nombre,v,b,u]=m,k=({tension:'sis',pulso:'pulso',oxigeno:'oxi',glucosa:'glu',azucar:'glu',insulina:'ins'})[nombre];
+   if(k in r||((k==='sis')!==!!b)||(/[.,]/.test(v)&&k!=='ins'))return null;
+   if(u==='%'&&k!=='oxi'||(k==='ins')!==(u===' unidades'))return null;
+   r[k]=Number(v.replace(',','.'));
+   if(b){r.dia=+b;if(r.sis<=r.dia)return null}
+ }
+ if(fueraLim(r).length)return null;
+ return {r,instante,prueba:cab==='lola prueba',ahora:fecha==='ahora'};
+}
+{
+ const modal=$('recibirLola'),entrada=$('textoLola'),error=$('falloLola'),fecha=$('fechaLola'),boton=$('aceptarLola');
+ let persona=null,dato=null,turno=0;
+ function salir(){
+   turno++;dato=null;persona=null;entrada.value='';fecha.value='';error.textContent='';
+   $('detalleLola').textContent='';$('personaLola').textContent='';modal.close();document.body.classList.remove('pegandoLola');
+ }
+ function revisar(s){
+   dato=leerBloqueLola(s);
+   if(!dato){error.textContent='No reconozco una lectura completa. Pega solo el bloque que empieza por LOLA. No se ha guardado nada.';return}
+   entrada.value='';error.textContent='';
+   $('entradaLola').hidden=true;$('vistaLola').hidden=false;
+   const r=dato.r;
+   $('detalleLola').textContent=[r.sis!=null&&'Tensión '+r.sis+' / '+r.dia+' mmHg',r.pulso!=null&&'Pulso '+r.pulso+' lpm',r.oxi!=null&&'Oxígeno '+r.oxi+' %',r.glu!=null&&'Glucosa '+r.glu+' mg/dL',r.ins!=null&&'Insulina '+String(r.ins).replace('.',',')+' unidades'].filter(Boolean).join('\n');
+   fecha.value=dato.instante;fecha.max=local(new Date());
+   $('notaLola').textContent=dato.prueba?'Prueba sin guardar.':(dato.ahora?'He puesto la hora de este dispositivo. ':'')+'Comprueba la persona, las cifras, las unidades y la hora.';
+   boton.hidden=dato.prueba;$('salirLola').textContent=dato.prueba?'Cerrar prueba':'Cancelar';
+ }
+ $('pegarLola').onclick=async()=>{
+   if(!store||cambiando||!$('quien').hidden||!$('ini').hidden)return aviso('Selecciona tu perfil antes de pegar.');
+   if(pendiente)return aviso('Confirma o cancela primero la lectura pendiente.');
+   terminaCharla();pararDictado();olvidarHilo();tts?.stop?.();window.vozPiper?.parar?.();
+   const n=++turno;persona=actual;
+   $('personaLola').textContent='Perfil · '+(ficha.nombre||personas.find(p=>p.id===actual)?.nombre||(actual==='yo'?'Principal':'Sin nombre'));
+   $('entradaLola').hidden=false;$('vistaLola').hidden=true;$('salirLola').textContent='Cancelar';
+   modal.showModal();document.body.classList.add('pegandoLola');
+   try{
+     const s=await navigator.clipboard.readText();
+     if(n===turno&&modal.open&&!entrada.value&&!dato&&/^(?:```(?:text)?\s*)?LOLA(?: PRUEBA)?\s*\|/i.test(s.trim()))revisar(s);
+   }catch{/* En Safari también se puede mantener pulsado y elegir Pegar. */}
+ };
+ $('leerLola').onclick=()=>revisar(entrada.value);
+ $('salirLola').onclick=salir;modal.oncancel=e=>{e.preventDefault();salir()};
+ boton.onclick=()=>{
+   if(!modal.open||!dato||dato.prueba)return;
+   if(persona!==actual||cambiando){salir();aviso('Ha cambiado el perfil. Vuelve a pegar la lectura.');return}
+   const ts=Date.parse(fecha.value);
+   if(!Number.isFinite(ts)||ts>Date.now()||local(new Date(ts))!==fecha.value){error.textContent='Revisa la fecha y la hora. No pueden ser futuras.';return}
+   let lista;
+   try{lista=leerLista(actual==='yo'?'e':'e_'+actual)}catch{error.textContent=errorEscritura;return}
+   if(lista.some(e=>e.tipo==='lectura'&&Math.abs(e.ts-ts)<60000&&camposLectura.every(k=>(e[k]??null)===(dato.r[k]??null)))){
+     error.textContent='Ya hay una lectura igual a esa hora. No la he guardado dos veces.';return
+   }
+   if(!guardar('e',{id:uid(),tipo:'lectura',ts,...dato.r,nota:'Confirmado desde Lola'})){error.textContent=errorEscritura;return}
+   salir();aviso('Lectura guardada. Puedes verla en el historial.');
+ };
+}
+
 function guardarGrupo(k,grupo){
  const limpiarDato=k==='e'?limpiaE:limpiaM;
  const datos=grupo.map(limpiarDato);
@@ -2004,6 +2104,6 @@ render();
 <script src="diccionario.js"></script>
 <script type="module" src="cerebro.js"></script>
 <script type="module" src="voz-piper.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma|pegandoLola)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
