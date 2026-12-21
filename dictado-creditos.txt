@@ -1,6 +1,0 @@
-Reconocimiento de voz local en español
-Vosk (AC Technologies LLC), modelo vosk-model-small-es-0.42 (Apache 2.0)
-https://alphacephei.com/vosk/models
-https://www.apache.org/licenses/LICENSE-2.0
-vosk-browser 0.0.8, adaptado para leer el modelo local.
-https://github.com/ccoreilly/vosk-browser

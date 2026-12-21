@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-+EmkTEE3vUwCUg7nFtZJJffyaJE7AlRvpfFY9oQekiw=' 'sha256-Xj/QXkA945NpRmFfY5FIpQg1HMdk3WVFZzYQvzuzqDU=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xJTrT9vphaaXWIJY8TLG1XfESnRI4so20j8y1UP4io8=' 'sha256-49RxpOSGnKsUrEupvqtnepZqOzisXg8tfZB2pakZskU=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'none'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -349,20 +349,8 @@ body.inicio #fab{display:none!important}
 .iniBtns:has(#iniSig[hidden]){grid-template-columns:1fr}
 .iniOido{margin:0;text-align:center;font:700 22px Nunito,sans-serif;color:var(--soft);min-height:1.4em}
 .iniHabla{font-size:26px!important;min-height:84px!important}
-.cerebroProg{height:16px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
-.cerebroProg i{display:block;height:100%;width:0;background:var(--azu);transition:width .3s}
-#cerebroBtn:disabled{opacity:.55}
 button,[role=button],a,input,select{touch-action:manipulation}
-#conf [hidden]{display:none!important} #numerosVoz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #numerosVoz label{font-size:20px;font-weight:800} #numerosVoz input{font-size:26px;text-align:center;min-width:0;width:100%;padding:8px} #errorVoz{color:#8e2033;font-weight:bold} #editarCifras,#edicionVoz button{margin-top:12px;width:100%;min-height:50px;font-size:21px} #confTxt{font-variant-numeric:tabular-nums} #confTxt:focus{outline:none} body:has(#edicionVoz:not([hidden])) #mic{display:none!important}#puenteLola{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto;flex-wrap:wrap}
-#pegarLola,#recibirLola button{font-size:21px;min-height:52px;width:100%;margin:6px 0}
-#recibirLola{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:var(--card,#fff);color:inherit;border:2px solid var(--azu);border-radius:24px;padding:18px;font:inherit;font-size:19px}
-#recibirLola::backdrop{background:#10233d99}
-#recibirLola [hidden]{display:none!important}
-#recibirLola h2,#recibirLola p{margin:6px 0 12px}
-#recibirLola textarea,#recibirLola input{box-sizing:border-box;width:100%;max-width:100%;min-width:0;font:inherit;font-size:19px;padding:9px;margin:8px 0;border:2px solid #7994ad;border-radius:12px;background:white;color:#152842}
-#detalleLola,#personaLola{font-weight:800;line-height:1.45;white-space:pre-line}
-#falloLola:not(:empty){background:#ffeadf;color:#802100;border-radius:12px;padding:10px}
-</style>
+#conf [hidden]{display:none!important} #numerosVoz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #numerosVoz label{font-size:20px;font-weight:800} #numerosVoz input{font-size:26px;text-align:center;min-width:0;width:100%;padding:8px} #errorVoz{color:#8e2033;font-weight:bold} #editarCifras,#edicionVoz button{margin-top:12px;width:100%;min-height:50px;font-size:21px} #confTxt{font-variant-numeric:tabular-nums} #confTxt:focus{outline:none} body:has(#edicionVoz:not([hidden])) #mic{display:none!important}</style>
 </head>
 <body>
 <header>
@@ -382,7 +370,7 @@ button,[role=button],a,input,select{touch-action:manipulation}
 <!-- PANTALLA PRINCIPAL: VOZ -->
 <section class="scr on" id="voz"><div class="w">
 <div class="escena">
-<div class="burb" id="resp">¡Hola! Soy Lola. Pulsa sobre mí y háblame.</div>
+<div class="burb" id="resp">¡Hola! Soy Lola. Tócame y te voy preguntando.</div>
 <button id="mic" aria-label="Pulsa a Lola para hablar"><span data-pj="lola" data-cls="pers"></span></button>
 <div id="oido" aria-live="polite"></div>
 <div id="conf" hidden>
@@ -392,29 +380,6 @@ button,[role=button],a,input,select{touch-action:manipulation}
 </div>
 <div class="baja">▼ Desliza para ver tus datos</div>
 </div>
-<div id="puenteLola">
-<button type="button" class="b" id="pegarLola">Pegar de Lola</button>
-
-</div>
-<dialog id="recibirLola" aria-labelledby="tituloLola">
-<h2 id="tituloLola">Lectura de Lola</h2>
-<p id="personaLola"></p>
-<div id="entradaLola">
-<label for="textoLola">Pega la respuesta de Lola. Si el cuadro está vacío, mantenlo pulsado y elige Pegar.</label>
-<textarea id="textoLola" rows="3" autocomplete="off" spellcheck="false" placeholder="Pega aquí la lectura"></textarea>
-<button type="button" class="b" id="leerLola">Revisar lectura</button>
-<button type="button" class="b alt" id="demoLola">Probar con un ejemplo</button>
-</div>
-<div id="vistaLola" hidden>
-<p id="detalleLola"></p>
-<label for="fechaLola">Fecha y hora de la medición</label>
-<input id="fechaLola" type="datetime-local">
-<p id="notaLola"></p>
-<button type="button" class="b" id="aceptarLola">Confirmar y guardar</button>
-</div>
-<p id="falloLola" role="alert"></p>
-<button type="button" class="b alt" id="salirLola">Cancelar</button>
-</dialog>
 <div class="resumen" id="resumen"></div>
 </div></section>
 
@@ -551,14 +516,6 @@ button,[role=button],a,input,select{touch-action:manipulation}
 <button class="b alt" type="button" id="aprBorrar" style="margin-top:10px">Borrar estas frases</button>
 </div>
 
-<div class="card" id="cerebroCard"><h3>Ayudar a Lola a entender mejor</h3>
-<p class="note">Descarga una pequeña inteligencia que funciona <b>dentro de este móvil</b>, para que Lola entienda frases más raras («me he tomado la del desayuno»). Ocupa unos 400 MB y se descarga una sola vez: mejor con wifi. Nunca habla por su cuenta, nunca da consejos y nada sale del móvil. Si se confunde, Lola siempre pregunta «¿es correcto?».</p>
-<button class="b" type="button" id="cerebroBtn" style="background:var(--azu)">Descargar y activar</button>
-<div class="cerebroProg" id="cerebroProg" hidden><i id="cerebroBarra"></i></div>
-<p class="note" id="cerebroEstado" aria-live="polite"></p>
-<button class="b alt" type="button" id="cerebroQuitar" hidden style="margin-top:10px">Quitar y liberar espacio</button>
-</div>
-
 <div class="card"><h3>Tus datos</h3>
 <p class="note" style="margin-top:0">Para llevárselos al médico: se copian y se pueden pegar en un correo o en Excel.</p>
 <button class="b" type="button" id="ajCopiar" style="background:var(--azu)">Copiar todos mis datos</button>
@@ -586,107 +543,42 @@ button,[role=button],a,input,select{touch-action:manipulation}
 
 <script>
 // Versión independiente: hace de «Claude» con lo que trae el propio móvil.
-// - dictation: reconocimiento local en español (español de España)
+// - dictation: el reconocimiento de voz del propio móvil (español de España)
 // - tts: no se da → la app usa la voz del propio móvil (speechSynthesis)
 // - db, user, sample: no se dan → los datos se guardan en el móvil y no hay lectura de fotos
 (function(){
-  // El reconocimiento no envía audio ni transcripciones al servidor.
+  // Dictado: usa el reconocimiento de voz que ya trae el móvil (el mismo que el dictado del teclado).
+// Sin descargas ni modelos dentro de la app. Necesita conexión a internet en la mayoría de móviles.
 function dictado(){
- if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)return null;
- let P=()=>{},F=()=>{},S=()=>{},sesion=null,modelo=null;
- async function cargar(){
-   if(!window.Vosk)await new Promise((ok,ko)=>{
-     const script=document.createElement('script');script.src='vosk-local.js';
-     script.onload=ok;script.onerror=ko;document.head.append(script);
-   });
-   const partes=await Promise.all([8388608,8388608,8388608,8388608,6790278].map(async(n,i)=>{
-     const res=await fetch('modeloES-'+i+'.bin');
-     if(!res.ok)throw Error('modelo');
-     const b=await res.blob();if(b.size!==n)throw Error('modelo incompleto');
-     return b;
-   }));
-   return Vosk.createModel(new Blob(partes),-1);
- }
- function cerrar(s,entregar=false,cancelada=false){
-   if(s!==sesion||!s)return;
-   sesion=null;
-   clearTimeout(s.max);clearTimeout(s.pausa);
-   s.stream?.getTracks().forEach(t=>t.stop());
-   s.nodo?.disconnect();s.fuente?.disconnect();
-   s.rec?.remove();s.ctx?.close().catch(()=>{});
-   if(entregar&&s.texto){
-     const duda=s.negacion&&!/\b(no|nunca|tampoco)\b/i.test(s.texto);
-     if(duda){S({state:'dudosa'});return}
-     F({text:s.texto});
-   }
-   if(!s.inicio)s.ko(new Error('cancelado'));
-   S({state:cancelada?'cancelled':'idle'});
- }
- function parar(){
-   const s=sesion;if(!s||s.fin)return;
-   if(!s.rec){cerrar(s);return}
-   s.fin=true;clearTimeout(s.pausa);clearTimeout(s.max);
-   s.nodo.disconnect();s.stream.getTracks().forEach(t=>t.stop());
-   s.max=setTimeout(()=>cerrar(s),3000);
-   s.rec.retrieveFinalResult();
- }
- async function iniciar(s){
-   s.ctx=new AudioContext();
-   await s.ctx.resume();
-   if(sesion!==s)return;
-   const m=await(modelo??=cargar().catch(err=>{modelo=null;throw err}));
-   if(sesion!==s)return;
-   P({text:'Esperando permiso para usar el micrófono…'});
-   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1},video:false});
-   if(sesion!==s){stream.getTracks().forEach(t=>t.stop());return}
-   s.stream=stream;
-   const rec=s.rec=new m.KaldiRecognizer(s.ctx.sampleRate);
-   rec.on('partialresult',ev=>{
-     if(s!==sesion||s.fin)return;
-     const trozo=ev.result?.partial?.trim();
-     if(trozo&&trozo!==s.ultimo){if(/^(no|nunca|tampoco)\b/i.test(trozo))s.negacion=true;s.ultimo=trozo;clearTimeout(s.pausa);P({text:(s.texto+' '+trozo).trim()})}
-   });
-   rec.on('result',ev=>{
-     if(s!==sesion)return;
-     const t=ev.result?.text?.trim();
-     if(t){
-       s.ultimo='';s.texto=(s.texto+' '+t).trim();P({text:s.texto});
-       clearTimeout(s.pausa);
-       if(!s.fin)s.pausa=setTimeout(()=>{if(s===sesion)parar()},/^(si|sí|no|correcto|cancelar)$/i.test(s.texto)?950:1550);
-     }
-     if(s.fin)cerrar(s,true);
-   });
-   s.fuente=s.ctx.createMediaStreamSource(stream);
-   s.nodo=s.ctx.createScriptProcessor(4096,1,1);
-   s.nodo.onaudioprocess=e=>{if(s===sesion&&!s.fin)rec.acceptWaveform(e.inputBuffer)};
-   s.fuente.connect(s.nodo);s.nodo.connect(s.ctx.destination);
-   clearTimeout(s.max);s.max=setTimeout(()=>{if(s===sesion)parar()},30000);
-   s.inicio=true;S({state:'listening'});P({text:'Te escucho…'});s.ok();
- }
- const cancelar=()=>cerrar(sesion,false,true);
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let P=()=>{},F=()=>{},S=()=>{},r=null,cancelada=false;
+ const cancelar=()=>{if(!r)return;cancelada=true;try{r.abort()}catch(e){}};
  addEventListener('pagehide',cancelar);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelar()});
  return Object.freeze({
    onPartial:f=>{P=f},onFinal:f=>{F=f},onState:f=>{S=f},
-   start(){
-     if(sesion)return sesion.promesa;
-     const s=sesion={texto:''};
-     s.promesa=new Promise((ok,ko)=>{s.ok=ok;s.ko=ko});
-     P({text:'Preparando el dictado en español…'});
-     s.max=setTimeout(()=>{if(s===sesion){s.ko(Error('espera'));cerrar(s)}},90000);
-     iniciar(s).catch(err=>{
-       if(s===sesion){s.ko(err.name==='NotAllowedError'?{code:'not_granted'}:err);cerrar(s)}
-     });
-     return s.promesa;
-   },
-   stop:async()=>parar(),cancelar
+   start(){return new Promise((ok,ko)=>{
+     try{
+       cancelada=false;r=new SR();r.lang='es-ES';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+       let empezado=false;
+       r.onstart=()=>{empezado=true;S({state:'listening'});ok()};
+       r.onresult=e=>{let medio='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:x[0].transcript.trim()});else medio+=x[0].transcript}if(medio.trim())P({text:medio.trim()})};
+       r.onerror=ev=>{const er=ev.error||'mic';
+         if(!empezado){ko(/not-allowed|service-not-allowed/.test(er)?{code:'not_granted'}:new Error(er==='aborted'?'cancelado':er));return}
+         const t={'network':'Para entenderte, el móvil necesita internet.','audio-capture':'No encuentro el micrófono del móvil.','not-allowed':'Falta el permiso del micrófono. Dalo en los ajustes del navegador.'}[er];
+         if(t)try{window.aviso(t)}catch(e){}};
+       r.onend=()=>{r=null;S({state:cancelada?'cancelled':'idle'})};
+       r.start();
+     }catch(e){ko(e)}
+   })},
+   stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()},
+   cancelar
  });
 }
 
   // Los móviles solo dejan sonar la voz si antes se ha tocado la pantalla: al primer toque se desbloquea
   function desbloquea(){
     try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
-    try{window.vozPiper&&window.vozPiper.desbloquea&&window.vozPiper.desbloquea()}catch(e){}
   }
   addEventListener('pointerdown',desbloquea,{capture:true});
   const d=dictado();
@@ -868,7 +760,7 @@ $('quienBtns').addEventListener('click',async e=>{
   const b=e.target.closest('[data-quien]');if(!b)return;
   $('quien').hidden=true;document.body.classList.remove('eligiendo');
   if(b.dataset.quien!==actual)await cambiarA(b.dataset.quien,false,true);
-  else{tts?.stop?.();window.vozPiper?.parar?.();ir('voz');$('resp').textContent=saludo();decir('¡Hola'+nomL()+'! Pulsa sobre mí y dime lo que quieras apuntar.','genial')}
+  else{tts?.stop?.();ir('voz');$('resp').textContent=saludo();decir('¡Hola'+nomL()+'! Pulsa sobre mí y dime lo que quieras apuntar.','genial')}
 });
 async function cambiarA(pid,nueva,alAbrir){
   if(!base||!pidOk(pid)||cambiando)return;cambiando=true;
@@ -890,110 +782,6 @@ document.addEventListener('click',e=>{
 });
 const errorEscritura='No he podido confirmar el guardado. Revisa el historial y el espacio disponible en el dispositivo.';
 function guardar(k,o){return guardarGrupo(k,[o])}
-function limpiarCopiaLola(texto){
- return texto.normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f\u200b-\u200f\ufeff]/g,'').toLowerCase()
- .replace(/\r\n?/g,'\n').replace(/[*`]/g,'').replace(/[│┃]/g,'|').replace(/[ \t]+/g,' ').trim();
-}
-function extraerCopiaLola(texto){
- if(!texto||texto.length>8000)return '';
- const t=limpiarCopiaLola(texto);
- const inicios=[...t.matchAll(/\blola(?:\s+(?:de\s+)?prueba)?\s*\|/g)];
- if(inicios.length>1)return '';
- if(!inicios.length){
-   // La frase de demostración nunca crea una lectura real.
-   const demo=t.replace(/[«»"“”.,:¡!¿?]/g,' ').replace(/\s+/g,' ').trim();
-   const m=demo.match(/^(?:hola )?(?:lola )?(?:vamos a hacer una prueba|vamos a hacer la prueba|prueba|esto es una prueba) (?:tengo )?(\d{2,3}) de alta (\d{2,3}) de baja y (\d{2,3}) pulsaciones$/);
-   if(m)return 'lola prueba | ahora | tension '+m[1]+'/'+m[2]+' | pulso '+m[3];
-   return '';
- }
- const i=inicios[0].index;
- const lineas=t.slice(i).split('\n').map(l=>l.trim().replace(/^>\s*/,''));
- let linea=lineas.shift();
- while(lineas.length&&(linea.endsWith('|')||lineas[0].startsWith('|')||/^(tension|pulso|glucosa|oxigeno|azucar|insulina)\b/.test(lineas[0]))){
-   const sig=lineas.shift();linea+=(linea.endsWith('|')||sig.startsWith('|')?' ':' | ')+sig;
- }
- if(lineas.some(l=>l.includes('|')||/^(tension|pulso|glucosa|oxigeno|azucar|insulina)\b/.test(l)))return '';
- if(/\b(prueba|ejemplo|ensayo|fictici[oa]s?)\b/.test(t))linea=linea.replace(/^lola(?:\s+(?:de\s+)?prueba)?\s*\|/,'lola prueba |');
- return linea.replace(/[.¡!«»"”]+\s*$/,'').replace(/\s+/g,' ')
- .replace(/\b(tension|pulso|glucosa|oxigeno|azucar|insulina)\s*:\s*/g,'$1 ')
- .replace(/\b(tension)(?: arterial)?\s+(\d{2,3})\s*(?:\/|con)\s*(\d{2,3})\s*(?:mm\s*hg)?(?=\s*(?:\||$))/g,'$1 $2/$3')
- .replace(/\b(pulso \d{2,3})\s*(?:lpm|ppm|latidos por minuto|pulsaciones)(?=\s*(?:\||$))/g,'$1')
- .replace(/\b((?:glucosa|azucar) \d{2,3})\s*mg\/dl(?=\s*(?:\||$))/g,'$1')
- .replace(/(\d)\s+%/g,'$1%');
-}
-
-// El portapapeles solo se consulta al pulsar el botón. No se envía su contenido.
-function leerBloqueLola(texto){
- const s=extraerCopiaLola(texto);
- if(s.length>400||!s)return null;
- const [cab,fecha,...datos]=s.split('|').map(v=>v.trim());
- if(!['lola','lola prueba'].includes(cab)||!datos.length||datos.length>5)return null;
- const instante=fecha==='ahora'?local(new Date()):fecha.replace(' ','T');
- if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(instante)||!Number.isFinite(Date.parse(instante))||local(new Date(instante))!==instante)return null;
- const r={};
- for(const parte of datos){
-   const m=parte.match(/^(tension|pulso|oxigeno|glucosa|azucar|insulina)\s+(\d{1,3}(?:[.,]5)?)(?:\s*\/\s*(\d{2,3}))?(%| unidades)?$/);
-   if(!m)return null;
-   const [,nombre,v,b,u]=m,k=({tension:'sis',pulso:'pulso',oxigeno:'oxi',glucosa:'glu',azucar:'glu',insulina:'ins'})[nombre];
-   if(k in r||((k==='sis')!==!!b)||(/[.,]/.test(v)&&k!=='ins'))return null;
-   if(u==='%'&&k!=='oxi'||(k==='ins')!==(u===' unidades'))return null;
-   r[k]=Number(v.replace(',','.'));
-   if(b){r.dia=+b;if(r.sis<=r.dia)return null}
- }
- if(fueraLim(r).length)return null;
- return {r,instante,prueba:cab==='lola prueba',ahora:fecha==='ahora'};
-}
-{
- const modal=$('recibirLola'),entrada=$('textoLola'),error=$('falloLola'),fecha=$('fechaLola'),boton=$('aceptarLola');
- let persona=null,dato=null,turno=0;
- function salir(){
-   turno++;dato=null;persona=null;entrada.value='';fecha.value='';error.textContent='';
-   $('detalleLola').textContent='';$('personaLola').textContent='';modal.close();document.body.classList.remove('pegandoLola');
- }
- function revisar(s){
-   if(!s.trim()){error.textContent='El cuadro está vacío. Mantenlo pulsado y elige Pegar, o pulsa Probar con un ejemplo.';entrada.focus();return}
-   dato=leerBloqueLola(s);
-   if(!dato){error.textContent='No reconozco una lectura completa. Pide a Lola «Dame el bloque para Salud diaria» y copia una sola lectura. No se ha guardado nada.';return}
-   entrada.value='';error.textContent='';
-   $('entradaLola').hidden=true;$('vistaLola').hidden=false;
-   const r=dato.r;
-   $('detalleLola').textContent=[r.sis!=null&&'Tensión '+r.sis+' / '+r.dia+' mmHg',r.pulso!=null&&'Pulso '+r.pulso+' lpm',r.oxi!=null&&'Oxígeno '+r.oxi+' %',r.glu!=null&&'Glucosa '+r.glu+' mg/dL',r.ins!=null&&'Insulina '+String(r.ins).replace('.',',')+' unidades'].filter(Boolean).join('\n');
-   fecha.value=dato.instante;fecha.max=local(new Date());
-   $('notaLola').textContent=dato.prueba?'Prueba sin guardar.':(dato.ahora?'He puesto la hora de este dispositivo. ':'')+'Comprueba la persona, las cifras, las unidades y la hora.';
-   boton.hidden=dato.prueba;$('salirLola').textContent=dato.prueba?'Cerrar prueba':'Cancelar';
- }
- $('pegarLola').onclick=async()=>{
-   if(!store||cambiando||!$('quien').hidden||!$('ini').hidden)return aviso('Selecciona tu perfil antes de pegar.');
-   if(pendiente)return aviso('Confirma o cancela primero la lectura pendiente.');
-   terminaCharla();pararDictado();olvidarHilo();tts?.stop?.();window.vozPiper?.parar?.();
-   const n=++turno;persona=actual;
-   $('personaLola').textContent='Perfil · '+(ficha.nombre||personas.find(p=>p.id===actual)?.nombre||(actual==='yo'?'Principal':'Sin nombre'));
-   $('entradaLola').hidden=false;$('vistaLola').hidden=true;$('salirLola').textContent='Cancelar';
-   modal.showModal();document.body.classList.add('pegandoLola');
-   try{
-     const s=await navigator.clipboard.readText();
-     if(n===turno&&modal.open&&!entrada.value&&!dato&&s.length<=8000&&(/\blola(?:\s+(?:de\s+)?prueba)?\s*\|/.test(limpiarCopiaLola(s))||extraerCopiaLola(s)))revisar(s);
-   }catch{/* En Safari también se puede mantener pulsado y elegir Pegar. */}
- };
- $('demoLola').onclick=()=>revisar('Vamos a hacer una prueba. Tengo 130 de alta, 80 de baja y 72 pulsaciones.');
- entrada.oninput=()=>{error.textContent=''};
- $('leerLola').onclick=()=>revisar(entrada.value);
- $('salirLola').onclick=salir;modal.oncancel=e=>{e.preventDefault();salir()};
- boton.onclick=()=>{
-   if(!modal.open||!dato||dato.prueba)return;
-   if(persona!==actual||cambiando){salir();aviso('Ha cambiado el perfil. Vuelve a pegar la lectura.');return}
-   const ts=Date.parse(fecha.value);
-   if(!Number.isFinite(ts)||ts>Date.now()||local(new Date(ts))!==fecha.value){error.textContent='Revisa la fecha y la hora. No pueden ser futuras.';return}
-   let lista;
-   try{lista=leerLista(actual==='yo'?'e':'e_'+actual)}catch{error.textContent=errorEscritura;return}
-   if(lista.some(e=>e.tipo==='lectura'&&Math.abs(e.ts-ts)<60000&&camposLectura.every(k=>(e[k]??null)===(dato.r[k]??null)))){
-     error.textContent='Ya hay una lectura igual a esa hora. No la he guardado dos veces.';return
-   }
-   if(!guardar('e',{id:uid(),tipo:'lectura',ts,...dato.r,nota:'Confirmado desde Lola'})){error.textContent=errorEscritura;return}
-   salir();aviso('Lectura guardada. Puedes verla en el historial.');
- };
-}
-
 function guardarGrupo(k,grupo){
  const limpiarDato=k==='e'?limpiaE:limpiaM;
  const datos=grupo.map(limpiarDato);
@@ -1343,7 +1131,6 @@ function hablar(txt,k='lola'){
     const lines=frasesDe(txt).map(text=>({text,voice:v.voice,rate:v.rate,language:'es'}));
     return tts.speak(lines).catch(()=>hablarNav(txt,k));
   }
-  if(window.vozPiper?.puede(k)){try{speechSynthesis.cancel()}catch{}return window.vozPiper.hablar(frasesDe(txt),k,aj.vel==='despacio').catch(()=>hablarNav(txt,k))}
   if(window.speechSynthesis)return hablarNav(txt,k);
   return new Promise(r=>setTimeout(r,Math.min(6000,600+txt.length*45)));
 }
@@ -1379,7 +1166,7 @@ const FRASES_PJ={
 };
 const azar=a=>a[Math.floor(Math.random()*a.length)];
 function cierre(){if(typeof charla!=='undefined'&&charla)return '';const h=new Date().getHours();return h<13?azar(['¡Seguimos con el día!','¡A por el día!']):h<20?azar(['¡A disfrutar de la tarde!','¡Seguimos con la tarde!']):azar(['Ahora a dormir más tranquilos. ¡Que pases buena noche!','¡Que descanses y pases buena noche!'])}
-function saludo(){const h=new Date().getHours();return (h<13?'¡Buenos días':h<20?'¡Buenas tardes':'¡Buenas noches')+(ficha.nombre?', '+ficha.nombre:'')+'! Soy Lola. Pulsa sobre mí y háblame.'}
+function saludo(){const h=new Date().getHours();return (h<13?'¡Buenos días':h<20?'¡Buenas tardes':'¡Buenas noches')+(ficha.nombre?', '+ficha.nombre:'')+'! Soy Lola. Tócame y te voy preguntando.'}
 function pinta(){
   const sv=document.querySelector('#mic svg');if(!sv)return;
   const c=escuchando?'escucha':hablandoL?'normal':cara;
@@ -1740,7 +1527,8 @@ function vcRepaso(){
   VC.cola=[...(m.includes('ten')?['sis','dia','pulso']:[]),...(m.includes('oxi')?['oxi']:[]),...(m.includes('glu')?['glu']:[])];
   if(!VC.cola.length)return false;
   VC.repaso=true;VC.datos={};
-  vcPregunta('Te pregunto yo. Si algo no te lo has medido, di «no».');
+  const nom=(ficha.nombre||'').trim();
+  vcPregunta(VC.saludo?'¡Hola'+(nom?', '+nom:'')+'! Vamos a apuntar. Si algo no te lo has medido, di «no».':'Te pregunto yo. Si algo no te lo has medido, di «no».');VC.saludo=false;
   return true;
 }
 const VC_SI=/^(si|si por favor|si vamos|vale|vamos|venga|claro|de acuerdo|bueno|si claro|ok|vale vamos)$/;
@@ -1801,6 +1589,8 @@ function anotaSigue(){
   return false;
 }
 function vcGuardado(){VC.guardado=true}
+// Al tocar a Lola, ella empieza a preguntar (también se puede contestar todo seguido)
+function vcInicio(){if(pendiente||VC.esperando||!$('ini').hidden)return false;VC.saludo=true;return vcRepaso()}
 function vcNo(){VC.tras=[];VC.esperando=null}
 
 function procesar(txt){
@@ -1853,10 +1643,6 @@ function procesar(txt){
       const nums=s=>s.match(/\d+/g)?.join(' ')||'';
       if(nums(normalizarOido(txt))!==nums(rapido)){decir('Para no mezclar los números, dime una sola medición.');return}
       procesar.viaCerebro=true;try{procesar(rapido)}finally{procesar.viaCerebro=false}return}
-    if(/^Perdona, no te he entendido/.test(r)&&window.cerebro?.listo&&!procesar.viaCerebro){
-      decir('Un momentito, que lo pienso…','escucha');
-      window.cerebro.traducir(limpiar(txt)).then(f=>{if(turno!==turnoLola||persona!==actual)return;if(f){procesar.viaCerebro=true;try{procesar(f)}finally{procesar.viaCerebro=false}}else{aprende('no entendida',txt);decir(r,'normal')}}).catch(()=>{if(turno!==turnoLola||persona!==actual)return;aprende('no entendida',txt);decir(r,'normal')});
-      return}
     if(/^Perdona, no te he entendido/.test(r))aprende('no entendida',oidoOriginal||txt);decir(r,animoUlt)}
 }
 let pendiente=null,oidoOriginal='';
@@ -1916,7 +1702,8 @@ $('mic').addEventListener('click',()=>{
   if(!$('edicionVoz').hidden)return;if(!dict){aviso('El micrófono necesita una conexión segura. Puedes escribir tus datos.');return}
   if(escuchando){terminaCharla();dict.stop().catch(()=>{});return}
   charla=true;silencios=0;vcReset();document.body.classList.add('charla');decirTok++;hablandoL=false;document.body.classList.remove('habla');window.vozPiper?.parar?.();
-  frase='';$('oido').textContent='';tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
+  frase='';$('oido').textContent='';tts?.stop?.();try{speechSynthesis.cancel()}catch{}
+  if(vcInicio())return;
   dict.start().then(()=>estadoMic(true)).catch(e=>{
     estadoMic(false);
     if(e?.code==='not_granted'||e==='not_granted'||e?.message==='not_granted'){terminaCharla();aviso('Activa el permiso del micrófono y vuelve a pulsar. También puedes escribir.')}
@@ -2077,7 +1864,7 @@ function abreCajon(d,k,boton){
   cj.hidden=false;document.body.classList.add('cajonOn');(fut?$('cajonCerrar'):ya).focus();
   if(!tm&&!fut&&aj.voz!=='no')hablar('Las de la '+n.toLowerCase()+': '+ms.map(m=>m.nombre+(m.dosis?', '+m.dosis:'')).join('. ')+'.','pastilla');
 }
-function cierraCajon(){$('cajon').hidden=true;document.body.classList.remove('cajonOn');cajonAbierto=null;try{tts?.stop?.();window.vozPiper?.parar?.();window.vozPiper?.parar?.();speechSynthesis.cancel()}catch{}cajonVolver?.focus?.()}
+function cierraCajon(){$('cajon').hidden=true;document.body.classList.remove('cajonOn');cajonAbierto=null;try{tts?.stop?.();window.vozPiper?.parar?.();speechSynthesis.cancel()}catch{}cajonVolver?.focus?.()}
 $('cajonCerrar').addEventListener('click',cierraCajon);
 $('cajon').addEventListener('click',e=>{if(e.target.id==='cajon')cierraCajon()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cajonAbierto)cierraCajon()});
@@ -2218,13 +2005,13 @@ let iniTok=0;
 function micIniOff(){const m=$('iniHabla');if(m){m.classList.remove('on');m.textContent='🎤 Pulsa y contesta'}}
 function escucharIni(){
   const m=$('iniHabla');if(!dict||!m||escuchando||$('ini').hidden)return;
-  tts?.stop?.();window.vozPiper?.parar?.();frase='';m.classList.add('on');m.textContent='👂 Te escucho…';
+  tts?.stop?.();frase='';m.classList.add('on');m.textContent='👂 Te escucho…';
   capturaVoz={parcial:t=>{const o=$('iniOido');if(o)o.textContent='«'+t+'»'},fin:t=>{capturaVoz=null;micIniOff();responde(t)}};
   dict.start().then(()=>estadoMic(true)).catch(()=>{micIniOff();capturaVoz=null});
 }
 function abreIni(){est='hola';eco='';pila=[];med={};medsSesion=[];$('ini').hidden=false;document.body.classList.add('inicio');menu(false);pintaIni()}
 async function cierraIni(hecho){
-  iniTok++;capturaVoz=null;try{dict?.stop?.()?.catch?.(()=>{})}catch{}tts?.stop?.();window.vozPiper?.parar?.();
+  iniTok++;capturaVoz=null;try{dict?.stop?.()?.catch?.(()=>{})}catch{}tts?.stop?.();
   ficha.listo=hecho||ficha.listo;ficha.visto=true;$('ini').hidden=true;document.body.classList.remove('inicio');
   pintaFicha();render();ir('voz');$('resp').textContent=saludo();
   try{await store?.put('p',ficha)}catch{}
@@ -2311,8 +2098,6 @@ render();
 }
 </script>
 <script src="diccionario.js"></script>
-<script type="module" src="cerebro.js"></script>
-<script type="module" src="voz-piper.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma|pegandoLola)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
