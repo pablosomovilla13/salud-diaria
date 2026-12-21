@@ -57,6 +57,9 @@ function valida(salida, original) {
   ];
   const t = TEMA.find(([a]) => a.test(f));
   if (!t || !t[1].test(o)) return null;
+  if (/\b(no|nunca|ayer|anoche|quizas)\b/.test(o)||/[¿?]/.test(o)) return null;
+  if ((original.match(/\d+/g)||[]).join(",") !== (f.match(/\d+/g)||[]).join(",")) return null;
+  if (f.startsWith("me he tomado") && !/\b(tome|tomado|tragado|tomeis)\b/.test(o))return null;
   const dichos = new Set(original.match(/\d+/g) || []);
   if ((f.match(/\d+/g) || []).some((n) => !dichos.has(n))) return null;
   return f;
@@ -69,10 +72,11 @@ C.traducir = async function (texto) {
   const mensajes = [{ role: "system", content: INSTRUCCIONES }];
   for (const [a, b] of EJEMPLOS) mensajes.push({ role: "user", content: a }, { role: "assistant", content: JSON.stringify(b) });
   mensajes.push({ role: "user", content: texto.slice(0, 200) });
-  const r = await Promise.race([
+  let reloj, r;
+  try { r = await Promise.race([
     motor.chat.completions.create({ messages: mensajes, temperature: 0, max_tokens: 30, response_format: { type: "json_object", schema: ESQUEMA } }),
-    new Promise((_, ko) => setTimeout(() => { try { motor.interruptGenerate(); } catch {} ko(new Error("tarda")); }, 15000)),
-  ]);
+    new Promise((_, ko) => reloj=setTimeout(() => { try { motor.interruptGenerate(); } catch {} ko(new Error("tarda")); }, 15000)),
+  ]); } finally {clearTimeout(reloj)}
   let j = null; try { j = JSON.parse(r?.choices?.[0]?.message?.content || ""); } catch {}
   return valida(aFrase(j), texto);
 };

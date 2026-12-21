@@ -1,18 +1,24 @@
 // Permite abrir la app sin conexión. El cerebro (modelo) lo guarda WebLLM por su cuenta.
-const CACHE = "lola-v7";
-const BASE = ["./", "index.html", "proteccion.js", "cerebro.js", "diccionario.js", "voz-piper.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const CACHE = "lola-v9";
+const BASE = ["vosk-local.js","dictado-creditos.txt","modeloES-0.bin","modeloES-1.bin","modeloES-2.bin","modeloES-3.bin","modeloES-4.bin","./", "index.html", "proteccion.js", "cerebro.js", "diccionario.js", "voz-piper.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE))); self.skipWaiting(); });
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("lola-") && k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^lola-v[0-9]+$/.test(k) && k !== CACHE).map((k) => caches.delete(k)))));
+  e.waitUntil(self.clients.claim());
 });
 self.addEventListener("fetch", (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET") return;
   // La app: primero internet (para recibir mejoras), si no hay, la copia guardada
+  if (u.origin === location.origin && /\/(vosk-local\.js|modeloES-[0-4]\.bin)$/.test(u.pathname)) {
+    e.respondWith(caches.open(CACHE).then(async c=>{
+      const hit=await c.match(r);if(hit)return hit;
+      const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res;
+    }));return;
+  }
   if (u.origin === location.origin) {
-    e.respondWith(fetch(r).then((res) => { const c = res.clone(); caches.open(CACHE).then((k) => k.put(r, c)); return res; })
+    e.respondWith(fetch(r).then((res) => { if(!res.ok)return res; const c = res.clone(); caches.open(CACHE).then((k) => k.put(r, c)); return res; })
       .catch(() => caches.match(r).then((m) => m || caches.match("index.html"))));
     return;
   }

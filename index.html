@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-yArdXdMHpmi46eGnotg8ayJVI1w2+7CuGcg10N14YAU=' 'sha256-nrPNFtcSB8BcjEzxqEFUim5K6xw/DFmJWaUYZbHbM+M=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8EQGKiQcMMoGqKcMBl+zZEydOPikJh12HUwwP0ZAdAY=' 'sha256-LLtwuLKltbnS7Jovi5PNLE86dh4/dEaYy6GaY5U0Wr0=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' blob: https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -352,7 +352,8 @@ body.inicio #fab{display:none!important}
 .cerebroProg{height:16px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
 .cerebroProg i{display:block;height:100%;width:0;background:var(--azu);transition:width .3s}
 #cerebroBtn:disabled{opacity:.55}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+button,[role=button],a,input,select{touch-action:manipulation}
+#conf [hidden]{display:none!important} #numerosVoz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} #numerosVoz label{font-size:20px;font-weight:800} #numerosVoz input{font-size:26px;text-align:center;min-width:0;width:100%;padding:8px} #errorVoz{color:#8e2033;font-weight:bold} #editarCifras,#edicionVoz button{margin-top:12px;width:100%;min-height:50px;font-size:21px} #confTxt{font-variant-numeric:tabular-nums} #confTxt:focus{outline:none} body:has(#edicionVoz:not([hidden])) #mic{display:none!important}</style>
 </head>
 <body>
 <header>
@@ -377,8 +378,8 @@ body.inicio #fab{display:none!important}
 <div id="oido" aria-live="polite"></div>
 <div id="conf" hidden>
 <p style="font:800 26px/1.2 'Baloo 2',sans-serif;margin:0 0 6px;color:#6b6585">Has dicho:</p>
-<p class="disp" id="confTxt"></p>
-<div class="confBtns"><button id="si">✓ Sí</button><button id="no">✗ No</button></div>
+<p class="disp" id="confTxt" aria-live="polite"></p>
+<div class="confBtns" id="botonesConf"><button id="si">✓ Sí</button><button id="no">✗ No</button></div><button type="button" class="b alt" id="editarCifras" hidden>Corregir números</button><div id="edicionVoz" hidden><div id="numerosVoz"></div><div id="errorVoz" role="alert"></div><button type="button" class="b" id="revisarVoz">Revisar cambios</button><button type="button" class="b alt" id="abortarVoz">Cancelar</button></div>
 </div>
 <div class="baja">▼ Desliza para ver tus datos</div>
 </div>
@@ -430,7 +431,7 @@ body.inicio #fab{display:none!important}
 <p class="note"><b style="color:var(--roj)">●</b> Tensión alta · <b style="color:var(--mor)">●</b> Tensión baja · <b style="color:var(--nar)">●</b> Pulso · <b style="color:var(--azu)">●</b> Oxígeno · <b style="color:#e8a500">●</b> Azúcar</p></div>
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <h3>Registro</h3><button class="b alt" id="copiar">Copiar en CSV</button></div>
-<table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Nota</th><th></th></tr></thead><tbody id="tabla"></tbody></table>
+<table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Nota</th><th></th></tr></thead><tbody id="tabla"></tbody></table><button type="button" class="b alt" id="masHist" hidden>Ver más registros</button>
 </div>
 </section>
 
@@ -553,32 +554,103 @@ body.inicio #fab{display:none!important}
 
 <script>
 // Versión independiente: hace de «Claude» con lo que trae el propio móvil.
-// - dictation: reconocimiento de voz del navegador (español de España)
+// - dictation: reconocimiento local en español (español de España)
 // - tts: no se da → la app usa la voz del propio móvil (speechSynthesis)
 // - db, user, sample: no se dan → los datos se guardan en el móvil y no hay lectura de fotos
 (function(){
-  function dictado(){
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
-    let P=()=>{},F=()=>{},S=()=>{},r=null;
-    return Object.freeze({
-      onPartial:f=>{P=f},onFinal:f=>{F=f},onState:f=>{S=f},
-      start(){return new Promise((ok,ko)=>{
-        try{
-          r=new SR();r.lang='es-ES';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-          let empezado=false;
-          r.onstart=()=>{empezado=true;S({state:'listening'});ok()};
-          r.onresult=e=>{let medio='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:x[0].transcript.trim()});else medio+=x[0].transcript}if(medio.trim())P({text:medio.trim()})};
-          r.onerror=ev=>{const er=ev.error||'mic';
-            if(!empezado){ko(/not-allowed|service-not-allowed/.test(er)?{code:'not_granted'}:new Error(er));return}
-            const t={'network':'Para entenderte, el móvil necesita internet.','audio-capture':'No encuentro el micrófono del móvil.','not-allowed':'Falta el permiso del micrófono. Dalo en los ajustes del navegador.'}[er];
-            if(t)try{window.aviso(t)}catch(e){}};
-          r.onend=()=>{r=null;S({state:'idle'})};
-          r.start();
-        }catch(e){ko(e)}
-      })},
-      stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()}
-    });
-  }
+  // El reconocimiento no envía audio ni transcripciones al servidor.
+function dictado(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.AudioContext)return null;
+ let P=()=>{},F=()=>{},S=()=>{},sesion=null,modelo=null;
+ async function cargar(){
+   if(!window.Vosk)await new Promise((ok,ko)=>{
+     const script=document.createElement('script');script.src='vosk-local.js';
+     script.onload=ok;script.onerror=ko;document.head.append(script);
+   });
+   const partes=await Promise.all([8388608,8388608,8388608,8388608,6790278].map(async(n,i)=>{
+     const res=await fetch('modeloES-'+i+'.bin');
+     if(!res.ok)throw Error('modelo');
+     const b=await res.blob();if(b.size!==n)throw Error('modelo incompleto');
+     return b;
+   }));
+   return Vosk.createModel(new Blob(partes),-1);
+ }
+ function cerrar(s,entregar=false,cancelada=false){
+   if(s!==sesion||!s)return;
+   sesion=null;
+   clearTimeout(s.max);clearTimeout(s.pausa);
+   s.stream?.getTracks().forEach(t=>t.stop());
+   s.nodo?.disconnect();s.fuente?.disconnect();
+   s.rec?.remove();s.ctx?.close().catch(()=>{});
+   if(entregar&&s.texto){
+     const duda=s.negacion&&!/\b(no|nunca|tampoco)\b/i.test(s.texto);
+     if(duda){S({state:'dudosa'});return}
+     F({text:s.texto});
+   }
+   if(!s.inicio)s.ko(new Error('cancelado'));
+   S({state:cancelada?'cancelled':'idle'});
+ }
+ function parar(){
+   const s=sesion;if(!s||s.fin)return;
+   if(!s.rec){cerrar(s);return}
+   s.fin=true;clearTimeout(s.pausa);clearTimeout(s.max);
+   s.nodo.disconnect();s.stream.getTracks().forEach(t=>t.stop());
+   s.max=setTimeout(()=>cerrar(s),3000);
+   s.rec.retrieveFinalResult();
+ }
+ async function iniciar(s){
+   s.ctx=new AudioContext();
+   await s.ctx.resume();
+   if(sesion!==s)return;
+   const m=await(modelo??=cargar().catch(err=>{modelo=null;throw err}));
+   if(sesion!==s)return;
+   P({text:'Esperando permiso para usar el micrófono…'});
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1},video:false});
+   if(sesion!==s){stream.getTracks().forEach(t=>t.stop());return}
+   s.stream=stream;
+   const rec=s.rec=new m.KaldiRecognizer(s.ctx.sampleRate);
+   rec.on('partialresult',ev=>{
+     if(s!==sesion||s.fin)return;
+     const trozo=ev.result?.partial?.trim();
+     if(trozo&&trozo!==s.ultimo){if(/^(no|nunca|tampoco)\b/i.test(trozo))s.negacion=true;s.ultimo=trozo;clearTimeout(s.pausa);P({text:(s.texto+' '+trozo).trim()})}
+   });
+   rec.on('result',ev=>{
+     if(s!==sesion)return;
+     const t=ev.result?.text?.trim();
+     if(t){
+       s.ultimo='';s.texto=(s.texto+' '+t).trim();P({text:s.texto});
+       clearTimeout(s.pausa);
+       if(!s.fin)s.pausa=setTimeout(()=>{if(s===sesion)parar()},/^(si|sí|no|correcto|cancelar)$/i.test(s.texto)?950:1550);
+     }
+     if(s.fin)cerrar(s,true);
+   });
+   s.fuente=s.ctx.createMediaStreamSource(stream);
+   s.nodo=s.ctx.createScriptProcessor(4096,1,1);
+   s.nodo.onaudioprocess=e=>{if(s===sesion&&!s.fin)rec.acceptWaveform(e.inputBuffer)};
+   s.fuente.connect(s.nodo);s.nodo.connect(s.ctx.destination);
+   clearTimeout(s.max);s.max=setTimeout(()=>{if(s===sesion)parar()},30000);
+   s.inicio=true;S({state:'listening'});P({text:'Te escucho…'});s.ok();
+ }
+ const cancelar=()=>cerrar(sesion,false,true);
+ addEventListener('pagehide',cancelar);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelar()});
+ return Object.freeze({
+   onPartial:f=>{P=f},onFinal:f=>{F=f},onState:f=>{S=f},
+   start(){
+     if(sesion)return sesion.promesa;
+     const s=sesion={texto:''};
+     s.promesa=new Promise((ok,ko)=>{s.ok=ok;s.ko=ko});
+     P({text:'Preparando el dictado en español…'});
+     s.max=setTimeout(()=>{if(s===sesion){s.ko(Error('espera'));cerrar(s)}},90000);
+     iniciar(s).catch(err=>{
+       if(s===sesion){s.ko(err.name==='NotAllowedError'?{code:'not_granted'}:err);cerrar(s)}
+     });
+     return s.promesa;
+   },
+   stop:async()=>parar(),cancelar
+ });
+}
+
   // Los móviles solo dejan sonar la voz si antes se ha tocado la pantalla: al primer toque se desbloquea
   function desbloquea(){
     try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
@@ -600,7 +672,8 @@ const pad=n=>String(n).padStart(2,'0');
 const dia=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const local=d=>dia(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
 const hhmm=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())};
-const fmt=ts=>new Date(ts).toLocaleDateString('es-ES',{day:'2-digit',month:'short'})+' '+hhmm(ts);
+const formatoFecha=new Intl.DateTimeFormat('es-ES',{day:'2-digit',month:'short'});
+const fmt=ts=>formatoFecha.format(new Date(ts))+' '+hhmm(ts);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const FICHA0={id:'yo',nombre:'',alergias:'',medico:'',enfermedades:[],mide:[],horas:{},listo:false,visto:false};
 let entries=[],meds=[],store=null,ficha={...FICHA0};
@@ -670,7 +743,7 @@ aplicaAj();setInterval(horaTema,60000);
 /* ---------- Navegación ---------- */
 const menu=a=>{document.body.classList.toggle('abierto',a);$('menuBtn').setAttribute('aria-expanded',a)};
 $('menuBtn').onclick=()=>menu(true);$('cerrar').onclick=()=>menu(false);$('capa').onclick=()=>menu(false);
-function ir(s){document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));document.body.dataset.scr=s;document.querySelectorAll('.mi').forEach(b=>b.toggleAttribute('aria-current',b.dataset.ir===s));menu(false);scrollTo(0,0);if(s==='hist')draw()}
+function ir(s){if(s!=='voz'){terminaCharla();pararDictado();olvidarHilo();cerrarConf()}document.querySelectorAll('.scr').forEach(x=>x.classList.toggle('on',x.id===s));document.body.dataset.scr=s;document.querySelectorAll('.mi').forEach(b=>b.toggleAttribute('aria-current',b.dataset.ir===s));menu(false);pintarVista(s);scrollTo(0,0)}
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
 function aviso(t,deshacer){const m=$('msg');m.textContent=t;
@@ -678,11 +751,35 @@ function aviso(t,deshacer){const m=$('msg');m.textContent=t;
   m.classList.toggle('conBoton',!!deshacer);m.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.classList.remove('on','conBoton'),deshacer?7000:Math.max(2200,t.length*70))}
 
 /* ---------- Almacenamiento ---------- */
+// Acceso local: leer y escribir en la misma tarea, sin intercalar promesas.
+function leerLista(k){
+ const valor=localStorage.getItem('sd_'+k);
+ const a=valor===null?[]:JSON.parse(valor);
+ if(!Array.isArray(a))throw Error('Formato desconocido');
+ return a;
+}
+function persistir(k,objetos,borrarId){
+ const a=leerLista(k);
+ if(borrarId!=null){
+   const i=a.findIndex(x=>x.id===borrarId);
+   if(i<0)throw Error('Registro ausente');
+   a.splice(i,1);
+ }
+ for(const o of objetos){
+   const i=a.findIndex(x=>x.id===o.id);
+   if(i<0)a.push(o);else a[i]=o;
+ }
+ const json=JSON.stringify(a);
+ localStorage.setItem('sd_'+k,json);
+ if(localStorage.getItem('sd_'+k)!==json)throw Error('No se pudo verificar');
+ return a;
+}
 const ls={
-  async list(k){try{return JSON.parse(localStorage.getItem('sd_'+k)||'[]')}catch{return[]}},
-  async put(k,o){const a=await ls.list(k);const i=a.findIndex(x=>x.id===o.id);i<0?a.push(o):a[i]=o;try{localStorage.setItem('sd_'+k,JSON.stringify(a))}catch{}},
-  async del(k,id){const a=(await ls.list(k)).filter(x=>x.id!==id);try{localStorage.setItem('sd_'+k,JSON.stringify(a))}catch{}}
+ async list(k){return leerLista(k)},
+ async put(k,o){persistir(k,[o])},
+ async del(k,id){persistir(k,[],id)}
 };
+
 function dbStore(db,me){
   const col=k=>{const [t,p]=k.split('_'),b='data/users/'+me;if(t==='u')return b+'/lists/personas';if(!p)return t==='e'?b:t==='p'?b+'/lists/perfil':b+'/lists/meds';return b+'/lists/'+({e:'registros',m:'meds',p:'perfil'}[t])+'_'+p};
   return{
@@ -745,7 +842,7 @@ async function cambiarA(pid,nueva,alAbrir){
   if(!base||!pidOk(pid)||cambiando)return;cambiando=true;
   try{
     if(!$('conf').hidden)cerrarConf();pendiente=null;if(!$('ini').hidden){iniTok++;capturaVoz=null;$('ini').hidden=true;document.body.classList.remove('inicio')}
-    actual=pid;try{localStorage.setItem('sd_yo',pid)}catch{}
+    terminaCharla();dict?.cancelar?.();frase='';olvidarHilo();cerrarConf();actual=pid;try{localStorage.setItem('sd_yo',pid)}catch{}
     entries=[];meds=[];ficha={...FICHA0,visto:!!nueva};pintaFicha();render();
     await cargar(scope(base,pid),estTxt);pintaPersonas();menu(false);ir('voz');$('resp').textContent=saludo();
     if(nueva)abreIni();else decir('¡Hola'+nomL()+(alAbrir?'! Pulsa sobre mí y dime lo que quieras apuntar.':'! Ahora te ayudo a ti. Pulsa sobre mí cuando quieras.'),'genial');
@@ -759,18 +856,34 @@ document.addEventListener('click',e=>{
     guardaPersona(pid,'',colorLibre()).then(()=>cambiarA(pid,true));
   }
 });
-async function guardar(k,o){
-  o=k==='e'?limpiaE(o):limpiaM(o);if(!o){aviso('Ese dato no parece correcto. Prueba otra vez.');return}
-  if(k==='e'){const i=entries.findIndex(x=>x.id===o.id);i<0?entries.push(o):entries[i]=o}else{const i=meds.findIndex(x=>x.id===o.id);i<0?meds.push(o):meds[i]=o}
-  render();
-  try{await store?.put(k,o)}catch{aviso('No se pudo guardar. Revisa la conexión.')}
+const errorEscritura='No he podido confirmar el guardado. Revisa el historial y el espacio disponible en el dispositivo.';
+function guardar(k,o){return guardarGrupo(k,[o])}
+function guardarGrupo(k,grupo){
+ const limpiarDato=k==='e'?limpiaE:limpiaM;
+ const datos=grupo.map(limpiarDato);
+ if(datos.some(o=>!o)||k==='e'&&grupo.some(o=>o.tipo==='lectura'&&fueraLim(o).length)){
+   aviso('Revisa los números. No se ha guardado la lectura.');return false;
+ }
+ try{
+   if(base!==ls||!store||cambiando)throw Error('No preparado');
+   const lista=persistir(actual==='yo'?k:k+'_'+actual,datos).map(limpiarDato).filter(Boolean);
+   if(k==='e')entries=lista;else meds=lista;
+ }catch{aviso(errorEscritura);return false}
+ render();return true;
 }
-async function borrar(k,id,txt){
-  const viejo=(k==='e'?entries:meds).find(x=>x.id===id);if(!viejo)return;
-  if(k==='e')entries=entries.filter(x=>x.id!==id);else meds=meds.filter(x=>x.id!==id);
-  render();
-  if(txt)aviso(txt,()=>guardar(k,viejo));
-  try{await store?.del(k,id)}catch{aviso('No se pudo borrar.')}
+function borrar(k,id,txt){
+ const viejo=(k==='e'?entries:meds).find(x=>x.id===id);
+ if(!viejo)return false;
+ const persona=actual;
+ try{
+   if(base!==ls||!store||cambiando)throw Error('No preparado');
+   const lista=persistir(actual==='yo'?k:k+'_'+actual,[],id);
+   if(k==='e')entries=lista.map(limpiaE).filter(Boolean);
+   else meds=lista.map(limpiaM).filter(Boolean);
+ }catch{aviso('No se pudo borrar. Comprueba el historial.');return false}
+ render();
+ if(txt)aviso(txt,()=>{if(persona===actual)guardar(k,viejo)});
+ return true;
 }
 
 /* ---------- Datos: validación ---------- */
@@ -823,8 +936,8 @@ const frAhora=()=>{const d=new Date(),n=d.getHours()*60+d.getMinutes(),H=ficha.h
 const horaFr=k=>ficha.horas?.[k]?' · '+ficha.horas[k]:'';
 const frN=k=>FR.find(f=>f[0]===k)?.[1]||'';
 const medN=id=>meds.find(m=>m.id===id)?.nombre||'Medicamento';
-const ultimaLec=()=>entries.filter(e=>e.tipo==='lectura').sort((a,b)=>b.ts-a.ts)[0];
-const ultimoDe=k=>entries.filter(e=>e.tipo==='lectura'&&e[k]!=null).sort((a,b)=>b.ts-a.ts)[0];
+const ultimaLec=()=>ultimoDe(null);
+function ultimoDe(k){let ultimo;for(const e of entries)if(e.tipo==='lectura'&&(!k||e[k]!=null)&&(!ultimo||e.ts>ultimo.ts))ultimo=e;return ultimo}
 const DIAS_N=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const nomDia=ds=>{const d=new Date(ds+'T12:00:00'),h=dia(new Date());return ds===h?'hoy':DIAS_N[d.getDay()]+' '+d.getDate()};
 /* Horario de cada cajetín: no se puede abrir antes de su hora (después sí, por si se toma tarde) */
@@ -843,11 +956,19 @@ function pendientesHoy(){const d=dia(new Date());return FR.filter(([k])=>meds.so
 /* ---------- Pintar ---------- */
 const mide=k=>!k||!ficha.mide?.length||ficha.mide.includes(k);
 const pjRes={};
+const vistasPendientes=new Set();
+let ordenHist=[],mostrados=0;
 function render(){
+  for(const id of ['voz','hoy','meds','hist'])vistasPendientes.add(id);
+  ordenHist=[];mostrados=0;
+  pintarVista(document.querySelector('.scr.on')?.id||'voz');
+}
+function pintarVista(vista){
+  if(!vistasPendientes.delete(vista)){if(vista==='hist')draw();return}
   const hoy=new Date(),hoyStr=dia(hoy);
   $('hoyTxt').textContent=hoy.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
 
-  // Resumen en la pantalla de voz
+  if(vista==='voz'){
   const t=ultimoDe('sis'),p=ultimoDe('pulso'),o=ultimoDe('oxi'),g=ultimoDe('glu'),ins=ultimoDe('ins'),pen=pendientesHoy();
   const tot=FR.filter(([k])=>meds.some(m=>medFr(m).includes(k))).length;
   pjRes.corazon??=pj('corazon');pjRes.gota??=pj('gota');pjRes.azucar??=pj('azucar');pjRes.pastilla??=pj('pastilla');
@@ -858,7 +979,7 @@ function render(){
     ['pastilla','var(--ver)','meds',tot?(tot-pen.length)+'/'+tot:'–','Pastilleros hoy']
   ].filter(([pj])=>mide({corazon:'ten',gota:'oxi',azucar:'glu'}[pj])).map(([pj,c,s,v,l])=>`<div class="res" style="background:${c}"><button class="tq" data-hablar="${pj}" aria-label="Hablar con ${NOM[pj]}">${pjRes[pj]}<b>${esc(v)}</b><span>${l}</span></button><button class="ver" data-ir="${s}">Ver ›</button></div>`).join('');
 
-  // Hoy
+  }else if(vista==='hoy'){
   const u=ultimaLec();
   $('ultima').innerHTML=[['Pulso',u?.pulso,'lpm','pul','var(--nar)'],['Oxígeno',u?.oxi,'%','oxi','var(--azu)'],['Tensión',u&&u.sis?u.sis+'/'+(u.dia??'–'):null,'mmHg','ten','var(--roj)'],['Azúcar',u?.glu,'mg/dL','glu','#e8a500'],['Insulina',u?.ins,'unidades','ins','var(--mor)']]
     .filter(([,,,k])=>mide({pul:'ten',ten:'ten',oxi:'oxi',glu:'glu',ins:'glu'}[k])).map(([n,v,un,k,c])=>`<div style="background:${c}"><span>${n}</span><b>${v!=null&&v!==''?esc(v):'–'}</b><span>${un}</span></div>`).join('');
@@ -872,7 +993,7 @@ function render(){
     return `<button class="comp ${tm?'done':bq?'bloq':enVentana(k)?'open ahora':'open'}" style="--lid:${c}" data-dia="${hoyStr}" data-fr="${k}" aria-label="Pastillero de ${n}: ${tm?'tomado':bq?'cerrado hasta las '+horaAbre(k):'pendiente'}"><b>${n}${tm?'':bq?' · 🔒 se abre a las '+horaAbre(k):horaFr(k)}${tm?' · ✓ tomado a las '+hhmm(tm.ts):''}</b>${tm?'<span>Vacío</span>':pastillas(ms)+'<span style="width:100%;font-size:15px">'+lista+'</span>'}</button>`}).join('')
     :'<p class="note">Añade tus medicamentos en el menú ☰ › Medicamentos.</p>';
 
-  // Semana
+  }else if(vista==='meds'){
   const lun=new Date(hoy);lun.setHours(12,0,0,0);lun.setDate(lun.getDate()-((lun.getDay()+6)%7));
   const dias=[...Array(7)].map((_,i)=>{const d=new Date(lun);d.setDate(lun.getDate()+i);return d});
   let h='<div></div>'+dias.map(d=>`<div class="h ${dia(d)===hoyStr?'today':''}">${'LMXJVSD'[(d.getDay()+6)%7]}<br>${d.getDate()}</div>`).join('');
@@ -888,15 +1009,25 @@ function render(){
   $('semana').innerHTML=h;
   $('listaMeds').innerHTML=meds.length?meds.map((m,i)=>`<div class="dose"><div><b>${pildora(m,i)} ${esc(m.nombre)}</b><small>${esc(m.dosis||'')}${m.hora?' · a las '+esc(m.hora):''} · ${FR.filter(f=>medFr(m).includes(f[0])).map(f=>f[1]).join(', ')}</small></div><button class="b alt" data-delmed="${esc(m.id)}">Quitar</button></div>`).join(''):'<p class="note">Todavía no hay medicamentos.</p>';
 
-  // Historial
-  const todas=[...entries].sort((a,b)=>b.ts-a.ts);
-  $('tabla').innerHTML=todas.length?todas.map(e=>{
+  }else if(vista==='hist'){
+    ordenHist=[...entries].sort((a,b)=>b.ts-a.ts);
+    $('tabla').replaceChildren();masRegistros();draw();
+  }
+}
+$('masHist').addEventListener('click',masRegistros);
+function masRegistros(){
+  const todas=ordenHist.slice(mostrados,mostrados+50);
+  mostrados+=todas.length;
+  const html=todas.length?todas.map(e=>{
     const det=e.tipo==='lectura'?[e.pulso!=null&&'Pulso '+e.pulso,e.oxi!=null&&'O₂ '+e.oxi+'%',e.sis!=null&&'Tensión '+e.sis+'/'+(e.dia??'–'),e.glu!=null&&'Azúcar '+e.glu,e.ins!=null&&'Insulina '+e.ins+' u'].filter(Boolean).join(' · '):e.franja?'Pastillero de '+frN(e.franja)+': '+(e.meds||[]).map(medN).join(', '):medN(e.med)+(e.hora?' ('+e.hora+')':'');
-    return `<tr><td>${esc(fmt(e.ts))}</td><td>${e.tipo==='lectura'?'Medición':'Toma'}</td><td>${esc(det)}</td><td>${esc(e.nota||'')}</td><td><button data-del="${esc(e.id)}">Borrar</button></td></tr>`}).join('')
+    return `<tr><td data-l="Fecha">${esc(fmt(e.ts))}</td><td data-l="Tipo">${e.tipo==='lectura'?'Medición':'Toma'}</td><td data-l="Detalle">${esc(det)}</td><td data-l="Nota">${esc(e.nota||'')}</td><td data-l=""><button data-del="${esc(e.id)}">Borrar</button></td></tr>`}).join('')
     :'<tr><td colspan="5">Sin registros todavía.</td></tr>';
-  draw();
+  $('tabla').insertAdjacentHTML('beforeend',html);
+  $('masHist').hidden=mostrados>=ordenHist.length;
+  $('masHist').textContent='Ver más registros ('+mostrados+' de '+ordenHist.length+')';
 }
 function draw(){
+  if(!$('hist').classList.contains('on'))return;
   const svg=$('graf'),W=svg.clientWidth||600,H=220,p=30;
   if(!svg.clientWidth)return;
   const desde=Date.now()-14*864e5;
@@ -977,19 +1108,19 @@ function aspectoVoz(txt){
 function responder(txt){
   pjTras=null;
   const asp=aspectoVoz(txt);
-  if(asp){guardar('m',{...asp.m,pi:asp.pi});animoUlt='genial';
+  if(asp){if(!guardar('m',{...asp.m,pi:asp.pi}))return errorEscritura;animoUlt='genial';
     const fN={redonda:'redonda',ovalada:'ovalada',alargada:'alargada',capsula:'una cápsula'}[asp.pi.f];
     return '¡Hecho! Ya he pintado '+asp.m.nombre+' así en tu pastillero'+(fN?', '+fN:'')+'. Si quieres cambiarlo, puedes hacerlo en Medicamentos. '+cierre()}
   const q=entender(txt),hoyStr=dia(new Date());
   if(q.deshacer){
     const ult=[...entries].sort((a,b)=>b.ts-a.ts)[0];
     if(!ult)return 'No hay nada que borrar.';
-    borrar('e',ult.id,'Borrado lo último.');return 'Hecho, he borrado lo último que apuntaste.';
+    if(!borrar('e',ult.id,'Borrado lo último.'))return 'No he podido borrar el registro.';return 'Hecho, he borrado lo último que apuntaste.';
   }
   const {r}=q;
   if([r.sis,r.dia,r.pulso,r.oxi,r.glu,r.ins].some(v=>v!=null)){
     const o={id:uid(),tipo:'lectura',ts:Date.now(),pulso:r.pulso??null,oxi:r.oxi??null,sis:r.sis??null,dia:r.dia??null,glu:r.glu??null,ins:r.ins??null,nota:'Por voz: '+txt.slice(0,140)};
-    guardar('e',o);
+    if(!guardar('e',o))return errorEscritura;
     const p=[];
     if(o.sis!=null)p.push(`tensión ${o.sis} con ${o.dia??'—'}`);
     if(o.pulso!=null)p.push(`pulso ${o.pulso}`);
@@ -1002,13 +1133,14 @@ function responder(txt){
   if(q.toma){
     if(!meds.length)return 'Todavía no tienes medicamentos. Añádelos en el menú, en Medicamentos.';
     const frs=q.fr==='todas'?FR.map(f=>f[0]):[q.fr||frAhora()];
-    const hechos=[],bloq=[];
+    const hechos=[],bloq=[],grupo=[];
     for(const k of frs){
       const ms=meds.filter(m=>medFr(m).includes(k));
       if(ms.length&&!tomaDe(hoyStr,k)&&cerrado(hoyStr,k)){bloq.push(k);continue}
-      if(ms.length&&!tomaDe(hoyStr,k)){guardar('e',{id:uid(),tipo:'toma',ts:Date.now(),dia:hoyStr,franja:k,meds:ms.map(m=>m.id)});hechos.push(frN(k).toLowerCase())}
+      if(ms.length&&!tomaDe(hoyStr,k)){grupo.push({id:uid(),tipo:'toma',ts:Date.now(),dia:hoyStr,franja:k,meds:ms.map(m=>m.id)});hechos.push(frN(k).toLowerCase())}
     }
     animoUlt='ok';
+    if(grupo.length&&!guardarGrupo('e',grupo))return errorEscritura;
     if(!hechos.length&&bloq.length){animoUlt='calma';return msgCerrado(hoyStr,bloq[0])}
     if(!hechos.length)return q.fr&&q.fr!=='todas'&&!meds.some(m=>medFr(m).includes(q.fr))?`No tienes pastillas de la ${frN(q.fr).toLowerCase()}.`:'Esas pastillas ya estaban apuntadas. ¡Muy bien!';
     const pen=pendientesAun(),todo=!pendientesHoy().length;
@@ -1068,7 +1200,7 @@ function hablarNav(txt,k){
 }
 // Habla con la voz del personaje; devuelve cuando termina
 function hablar(txt,k='lola'){
-  if(aj.voz==='no')return new Promise(r=>setTimeout(r,Math.min(2500,500+txt.length*25)));
+  if(aj.voz==='no')return Promise.resolve();
   const b=VOZ[k]||VOZ.lola,v={...b,rate:Math.max(.7,b.rate*(aj.vel==='despacio'?.88:1))};
   if(tts){
     tts.stop?.();
@@ -1121,7 +1253,7 @@ function ponCara(c,ms=7000){cara=c;pinta();clearTimeout(tCara);if(c!=='normal')t
 function decir(txt,animo){
   $('resp').textContent=txt;
   const tras=pjTras,tok=++decirTok;pjTras=null;
-  const fin=()=>{hablandoL=false;document.body.classList.remove('habla');ponCara(animo||'normal');
+  const fin=()=>{if(tok!==decirTok)return;hablandoL=false;document.body.classList.remove('habla');ponCara(animo||'normal');
     if(tras&&tok===decirTok&&!escuchando&&aj.pj!=='no'&&aj.voz!=='no')amigoDice(tras);else if(tok===decirTok)sigueCharla()};
   hablandoL=true;document.body.classList.add('habla');pinta();
   hablar(txt,'lola').finally(fin);
@@ -1142,47 +1274,279 @@ const CH_SI=/^(si|si (es|esta) (correcto|bien)|si (correcto|vale)|correcto|exact
 const CH_NO=/^(no|no es (correcto|eso|asi)|esta mal|incorrecto|no no)$/;
 function oye(f){
   const t=sinAc(f);
-  if(pendiente&&CH_SI.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('si').click();return}
+  if(pendiente&&/^(vale|bien|claro|de acuerdo)$/.test(t)){
+    decir('Para guardar, di sí o pulsa el botón Sí. Si hay un error, di no.');return
+  }
+  if(pendiente&&/^(si|si lola|si por favor|si guardalo|si apuntalo|guardalo|apuntalo|si es correcto|si esta bien|si correcto|si vale|correcto|exacto|eso es)$/.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('si').click();return}
   if(pendiente&&CH_NO.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('no').click();return}
-  if(charla&&ADIOS.test(t)){$('oido').textContent='Has dicho: «'+f+'»';charla=false;terminaCharla('¡Hasta luego! '+cierre());return}
+  if(charla&&ADIOS.test(t)){olvidarHilo();cerrarConf();$('oido').textContent='Has dicho: «'+f+'»';charla=false;terminaCharla('¡Hasta luego! '+cierre());return}
   procesar(f);
 }
 function terminaCharla(txt){charla=false;silencios=0;document.body.classList.remove('charla');if(txt)decir(txt)}
 function escuchaSola(){
-  if(!charla||!dict||escuchando||hablandoL||document.hidden||!$('ini').hidden||!$('quien').hidden||!$('cajon').hidden)return;
+  if(!$('edicionVoz').hidden||!charla||!dict||escuchando||hablandoL||document.hidden||!$('ini').hidden||!$('quien').hidden||!$('cajon').hidden)return;
   frase='';dict.start().then(()=>estadoMic(true)).catch(()=>terminaCharla());
 }
 // El botón «Hablar» de las otras pantallas lleva con Lola y ya se pone a escuchar
 $('fab').addEventListener('click',()=>setTimeout(()=>{if(dict&&!escuchando)$('mic').click()},60));
 function sigueCharla(){if(charla)setTimeout(escuchaSola,350)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&charla){terminaCharla();try{dict?.stop()}catch{}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){terminaCharla();olvidarHilo();cerrarConf();pararDictado()}});
+// Memoria efímera. Solo conserva el tema, nunca lecturas ni conversaciones.
+let hilo=null, turnoLola=0;
+function olvidarHilo(){franjaSolicitada=null;hilo=null;turnoLola++}
+const temasLola=[
+ ['sis','tensión',/\b(tension|presion|tensiometro)\b/],
+ ['pulso','pulso',/\b(pulso|pulsaciones|latidos|frecuencia cardiaca)\b/],
+ ['oxi','oxígeno',/\b(oxigeno|saturacion|pulsioximetro|oximetro)\b/],
+ ['glu','azúcar',/\b(azucar|glucosa|glucemia|glucometro)\b/],
+ ['ins','insulina',/\binsulina\b/]
+];
+function dialogoLola(texto){
+ const t=limpiar(texto.replace(/[¿?¡!;]|[.,](?!\d)/g,' ')).trim().replace(/\s+/g,' ').replace(/^(?:oye )?lola /,'');
+ const previo=hilo?.persona===actual && Date.now()<hilo.hasta?hilo:null;
+ hilo=null;
+ const recordar=(tema,modo,fecha)=>{hilo={tema,modo,fecha,persona:actual,hasta:Date.now()+90000}};
+ const resp=mensaje=>({mensaje});
+ const cifras=t.match(/\d+(?:\.\d+)?/g)||[];
+ const temas=temasLola.filter(x=>x[2].test(t));
+ const med=/\b(pastillas?|medicinas?|medicacion|medicamentos?|comprimidos?|capsulas?|tomado|tome|tomar|tomo|pinchado|pinchar)\b/.test(t);
+ if(/^(cancelar?|olvidalo|dejalo|para|no|mejor no|no lo apuntes)$/.test(t))return resp('De acuerdo, lo dejamos aquí.');
+ if(/\b(no|nunca|tampoco|sin|olvide|olvidado|olvido|dudo|duda|creo que|quizas|a lo mejor)\b/.test(t)&&(med||temas.length||cifras.length||/borr|quita|desha/.test(t)))
+   return resp('No he cambiado nada. Si quieres, podemos repasar lo que hay apuntado.');
+ if((med||/\b(insulina|unidades)\b/.test(t))&&/\b(debo|puedo|puede|deberia|cuantas|dosis|cuanto|repito|me pongo)\b/.test(t))
+   return resp('No puedo decidir una dosis. Consulta la pauta que te han dado o pregunta a tu profesional sanitario.');
+ if(med&&(!temas.length||/pastilla|medic/.test(t))&&(/[?¿]/.test(texto)||/\b(que me toca|que me queda|que me falta|tengo que tomar|me toca|pendiente|quedan|faltan)\b/.test(t)))
+   return resp(/tomado|tome/.test(t)?'Puedes comprobar lo que has marcado en el pastillero. No he cambiado nada.':responder('qué me toca'));
+ const seguimiento=previo?.modo==='consulta'&&/^(y )?(hoy|ayer|anteayer|antes de ayer|el anterior|la anterior|la de ayer|el de ayer)$/.test(t);
+ const consulta=seguimiento||(!cifras.length&&temas.length&&(/[?¿]/.test(texto)||/\b(ultim[oa]|cuanto|como|que tenia|que tengo|dime|consulta|recuerdas|ayer|anteayer|hoy|tenia|registre|marco|di)\b/.test(t)||previo?.modo==='consulta'&&/^y /.test(t)));
+ if(consulta){
+   const fecha=/anteayer|antes de ayer/.test(t)?2:/ayer/.test(t)?1:/hoy/.test(t)?0:/^y /.test(t)?previo?.fecha:null;
+   const d=new Date();if(fecha!=null)d.setDate(d.getDate()-fecha);
+   const nombre=fecha==null?'':['hoy','ayer','anteayer'][fecha];
+   const lista=seguimiento?[previo.tema]:temas;
+   if(lista.length===1)recordar(lista[0],'consulta',fecha);
+   return resp(lista.map(([k,n])=>{
+     const registros=entries.filter(e=>e.tipo==='lectura'&&e[k]!=null&&(fecha==null||dia(new Date(e.ts))===dia(d))).sort((a,b)=>b.ts-a.ts);
+     const e=registros[/^(y )?(el|la) anterior$/.test(t)?1:0];
+     if(!e)return 'No encuentro un registro de '+n+(nombre?' de '+nombre:'')+' para esa consulta.';
+     const cuando=nombre|| (dia(new Date(e.ts))===dia(new Date())?'hoy':'el '+new Date(e.ts).toLocaleDateString('es-ES'));
+     return 'Tengo apuntado '+cuando+' a las '+hhmm(e.ts)+', '+n+' '+e[k]+(k==='sis'&&e.dia!=null?' con '+e.dia:k==='oxi'?' por ciento':k==='ins'?' unidades':'')+'.';
+   }).join(' '));
+ }
+ if(/\b(ayer|anteayer|anoche|manana por la|voy a tomar|voy a pinchar)\b/.test(t)&&(med||temas.length||cifras.length))return resp('No lo he apuntado. Por voz solo registro lo que acabas de hacer.');
+ if(cifras.length&&(/[¿?]/.test(texto)||/\b(es normal|esta bien|es malo|es bueno|que significa|como ves)\b/.test(t)))return resp('No he guardado esa cifra. Puedo leer tus registros, pero no valorar el resultado.');
+ if(previo?.modo==='dato'&&/^(?:me ha dado |me sale |marca )?\d{1,3}(?:(?: con | y |\/| )\d{1,3})?$/.test(t)&&cifras.length===(previo.tema[0]==='sis'?2:1))
+   return {frase:previo.tema[1]+' '+cifras.join(' con ')};
+ if(temas.length===1&&temas[0][0]==='sis'&&cifras.length===1&&!/alta|baja|maxima|minima|pulso/.test(t)) {recordar(temas[0],'dato');return resp('Para la tensión necesito los dos números. ¿Me dices la alta y la baja?')} if(temas.length===1&&!/pastilla|medic/.test(t)&&temas[0][0]!=='ins'&&!cifras.length&&!/resumen|borra|deshacer/.test(t)){
+   recordar(temas[0],'dato');
+   return resp(temas[0][0]==='sis'?'¿Qué dos números marca el tensiómetro? Dime primero la alta y luego la baja.':'¿Qué número marca el aparato para el '+temas[0][1]+'?');
+ }
+ if(temas.length===1&&cifras.length===(temas[0][0]==='sis'?2:1)&&!APROX.test(t)&&!med&&temas[0][0]!=='ins'&&!/alta|baja|maxima|minima|unidades|borrar|deshacer|pinch|insulin/.test(t)&&/^\d{2,3}(?: con \d{2,3})? (?:de |de la |de el )?\w+$/.test(t))
+   return {frase:temas[0][1]+' '+cifras.join(' con ')};
+ if(/^(me siento sol[ao]|estoy triste|estoy sol[ao]|estoy de bajon)$/.test(t))return resp('Siento que te sientas así. ¿Te apetece llamar a alguien de confianza y hablar un ratito?');
+ return {};
+}
+
+
+// Una confirmación pertenece a una persona, un día y un borrador concretos.
+let revision=null;
+const camposLectura=['sis','dia','pulso','oxi','glu','ins'];
+function descripcionLectura(r){
+ const a=[];
+ if(r.sis!=null&&r.dia!=null)a.push('tensión '+r.sis+' con '+r.dia);
+ if(r.pulso!=null)a.push('pulso '+r.pulso);
+ if(r.oxi!=null)a.push('oxígeno '+r.oxi);
+ if(r.glu!=null)a.push('azúcar '+r.glu);
+ if(r.ins!=null)a.push('insulina '+r.ins);
+ return a.join(' y ');
+}
+function normalizarOido(frase){
+ return limpiar(frase.replace(/[.,](?!\d)|[;:¡!¿?]/g,' ')).trim().replace(/\s+/g,' ')
+ .replace(/^(?:oye )?lola /,'')
+ .replace(/\b(\d+) sobre (\d+)\b/g,'$1 con $2')
+ .replace(/\b(?:o xigeno|oxigenacion|saturando)\b/g,'oxigeno')
+ .replace(/\b(?:tensiometro|la tension arterial)\b/g,'tension')
+ .replace(/\b(?:glucometro|glicemia)\b/g,'glucosa')
+ .replace(/\b(?:pulsioximetro|oximetro)\b/g,'saturacion');
+}
+function contextoValido(){
+ return revision&&revision.pid===actual&&revision.dia===dia(new Date())&&Date.now()<revision.hasta;
+}
+function nuevaRevision(r,q,asp){
+ const lectura=camposLectura.some(k=>r[k]!=null);
+ const repetida=lectura&&entries.some(e=>e.tipo==='lectura'&&Math.abs(Date.now()-e.ts)<90000&&camposLectura.every(k=>(e[k]??null)===(r[k]??null)));
+ const borrarId=q.deshacer?[...entries].sort((a,b)=>b.ts-a.ts)[0]?.id:null;
+ const franja=!asp&&!lectura&&q.toma?(q.fr||frAhora()):null;
+ revision={pid:actual,dia:dia(new Date()),hasta:Date.now()+120000,r:lectura?{...r}:null,repetida,borrarId,franja,meds:franja?JSON.stringify(meds):null};
+ return repetida;
+}
+function autorizarRegistro(){
+ if(!pendiente||cambiando||!$('edicionVoz').hidden)return;pararDictado();
+ const t=pendiente,rev=revision;
+ const distinto=!contextoValido()||rev.franja&&(rev.meds!==JSON.stringify(meds)||(entender(t).fr||frAhora())!==rev.franja)||
+   rev.borrarId&&rev.borrarId!==[...entries].sort((a,b)=>b.ts-a.ts)[0]?.id;
+ cerrarConf();olvidarHilo();
+ if(distinto){decir('Para evitar errores necesito que vuelvas a decirme el dato.');return}
+ animoUlt='ok';const respuesta=responder(t);decir(respuesta,animoUlt);
+}
+function rectificar(t){
+ if(!contextoValido()||!revision.r)return null;
+ const r={...revision.r};
+ const limpio=t.replace(/^(?:(?:no|perdon|perdona|corrige|cambia|me he equivocado|queria decir|es|era|son|eran|en realidad|mejor|he dicho|sino|la|el) )+/,'');
+ const dato=limpio.match(/^(?:(alta|baja|maxima|minima|pulso|pulsaciones|azucar|glucosa|oxigeno|saturacion|insulina|tension) (?:es |era |a |son |de )?)?(\d{1,3})(?: (?:con |y )?(\d{1,3}))?$/);
+ if(!dato)return null;
+ const [,nombre,a,b]=dato;
+ const ks=camposLectura.filter(k=>r[k]!=null);
+ const k=nombre?({alta:'sis',maxima:'sis',baja:'dia',minima:'dia',pulso:'pulso',pulsaciones:'pulso',azucar:'glu',glucosa:'glu',oxigeno:'oxi',saturacion:'oxi',insulina:'ins',tension:'sis'})[nombre]:ks.length===1?ks[0]:null;
+ if(b&&(!nombre||nombre==='tension')&&r.sis!=null&&r.dia!=null){r.sis=+a;r.dia=+b}
+ else if(!b&&nombre!=='tension'&&k&&r[k]!=null)r[k]=+a;
+ else return null;
+ if(ks.includes('ins')&&k!=='ins'&&ks.length===1)return null;
+ return descripcionLectura(r);
+}
+function prepararEntrada(txt){
+ const t=normalizarOido(txt);
+ const numeros=t.match(/\d+(?:\.\d+)?/g)||[];
+ if(pendiente&&/^(repite|repite por favor|otra vez|que has (dicho|entendido|oido)|me lo repites)$/.test(t)&&contextoValido()){
+   decir(revision.pregunta);return {fin:true};
+ }
+ if(pendiente&&contextoValido()&&revision.r&&!/[¿?]/.test(txt)&&!/^no \d/.test(t)){
+   const corregido=rectificar(t);
+   if(corregido){cerrarConf();return {texto:corregido}}
+ }
+ const parar=mensaje=>{cerrarConf();olvidarHilo();decir(mensaje,'normal');return {fin:true}};
+ if(numeros.length&&/\b(a las|a la una|de las) \d+/.test(t))
+   return parar('Por voz uso la hora actual. Para evitar confundirla con la medición, dime solo los valores de ahora.');
+ if(numeros.length&&/\b(es buen[oa]|es normal|antes tenia|antes me|tendre|andara|aproximad\w*|sobre los|y pico|por ahi|estara|puede ser|lo normal|me parece|deberia|o bien)\b/.test(t))
+   return parar('No lo he apuntado. Para guardar una lectura necesito el dato exacto que acabas de medir.');
+ if(/\bmi (madre|padre|marido|mujer|espos[oa]|hij[oa]|niet[oa]|herman[oa]|amig[oa]|vecin[oa])\b/.test(t)&&numeros.length)
+   return parar('Parece que es de otra persona. Abre su perfil antes de apuntarlo.');
+ if(/\b(no se si|no recuerdo|no me acuerdo|creo|quiza|igual era|diria|mas o menos|aproximad\w*|puede que|ciento y pico|y pico|y algo|y tantos|unos|unas)\b/.test(t)&&numeros.length)
+   return parar('No lo he apuntado. ¿Me lees el número exacto del aparato?');
+ if(/\b(anteayer|ayer|anoche|semana pasada|otro dia|hace \d+ (horas|dias)|manana me|voy a|me voy a|tendre que|tendria que)\b/.test(t)&&numeros.length)
+   return parar('No lo he apuntado como una medición de ahora.');
+ if(/\b(borra|deshaz|deshacer|me he equivocado|quita lo ultimo)\b/.test(t)&&numeros.length)
+   return parar('No he borrado ni apuntado nada. Dime de nuevo la medición completa.');
+ if(/\b(no|nunca|tampoco|sin|aun no|olvide|olvidado)\b/.test(t)&&/\b(tom\w*|pastill\w*|pinch\w*|puesto|insulina|unidades|medicin\w*|medicacion|inyeccion|borra\w*)\b/.test(t))
+   return parar('No he cambiado nada. Puedes revisar el historial cuando quieras.');
+ const pastillas=resolverPastillero(t,txt);
+ if(pastillas.mensaje){cerrarConf();hilo=null;decir(pastillas.mensaje);return {fin:true}}
+ if(pastillas.texto){hilo=null;return pastillas}
+ if(/\b(tomado|tome|tomo|tomao)\b/.test(t)&&/\b(cafe|agua|zumo|te|leche|desayuno ligero|cerveza|infusion|caldo)\b/.test(t)&&!numeros.length)
+   return parar('De acuerdo. No he marcado ninguna toma de medicamentos.');
+ if(/\b(pastill\w*|medicacion|medicinas?|medicamentos?|comprimidos?)\b/.test(t)&&/\b(comprar|comprado|buscar|voy a|quiero|necesito|preparar|preparado|recoger|faltan en casa)\b/.test(t))
+   return parar('No he marcado ninguna toma. Puedes consultar el pastillero.');
+ if(!/[?¿]/.test(txt)&&! /\b(no|ayer|anoche|antes|nunca)\b/.test(t)&&numeros.length&&/\b(pulsioximetro|oximetro|maquina de la tension|saturacion)\b/.test(t)&&numeros.length===1&&/\d+ de (pulso|pulsaciones)\b/.test(t))return {texto:'pulso '+numeros[0]};
+ if(numeros.length===1&&/pinchado el dedo/.test(t)&&/azucar|glucosa/.test(t)&&!/\b(no|ayer|nunca|insulina|unidades|duda)\b/.test(t)&&!/[?¿]/.test(txt)&&/^\d{2,3}$/.test(numeros[0]))return {texto:'azúcar '+numeros[0]};
+ if(numeros.length&&/\d+ (?:coma|punto) \d+|\d+[.,]\d+/.test(t))
+   return parar('He oído un decimal. Escríbelo en el formulario para que quede exacto.');
+ if(numeros.length&&/\b(?:y media|y medio|media unidad|medio punto)\b/.test(t))
+   return parar('Para guardar una fracción con precisión, usa el formulario.');
+ if(numeros.length&&/\b(?:unidades?|insulina|pinch\w*)\b/.test(t)&&/\b(cuanto|cuanta|cuantas|debo|deberia|puedo|me toca|tengo que|me pongo|y si)\b/.test(t))
+   return parar('No he marcado esa dosis. No puedo decidir cuánta insulina necesitas.');
+ return {};
+}
+// Comprueba que cada número oído tiene una sola función en el borrador.
+function comprobarLectura(txt,r){
+ const t=normalizarOido(txt),claves=camposLectura.filter(k=>r[k]!=null);
+ if(!claves.length)return '';
+ const ns=t.match(/\d+/g)||[];
+ if(claves.length!==ns.length||ns.some(n=>n.length>3))
+   return 'No sé a qué corresponde cada cifra. Dime una medición cada vez, por ejemplo, pulso setenta y dos.';
+ if((r.sis==null)!==(r.dia==null)||r.sis!=null&&r.sis<=r.dia)
+   return 'Para evitar errores dime otra vez la tensión, primero la alta y luego la baja.';
+ const cifras=ns.map(Number);
+ for(const k of claves){
+   let i=cifras.indexOf(r[k]);
+   if(i<0&&(k==='sis'||k==='dia'))i=cifras.indexOf(r[k]/10);
+   if(i<0)return 'No distingo bien los números. ¿Los repites de uno en uno?';
+   cifras.splice(i,1);
+ }
+ const etiquetas={pulso:/\b(pulso|pulsaciones|latidos|frecuencia cardiaca)\b/,oxi:/\b(oxigeno|saturacion|saturo)\b/,glu:/\b(azucar|glucosa|glucemia)\b/,sis:/\b(tension|presion|maxima|minima)\b/,ins:/\b(insulina|unidades|pinchado)\b/};
+ if(Object.entries(etiquetas).some(([k,re])=>re.test(t)&&r[k]==null))
+   return 'Me falta una cifra. Vamos por partes. Dime primero una medición completa.';
+ return '';
+}
+
+// Una toma imprecisa no debe marcar el pastillero de la hora actual.
+let franjaSolicitada=null;
+function resolverPastillero(t,original){
+ const solicitud=franjaSolicitada;franjaSolicitada=null;
+ const frase=window.diccionarioLola?.(t);
+ const cuando=/^(?:las? de |por |de |del )?(?:la |el )?(manana|tarde|noche|comida|cena|desayuno|merienda|mediodia)$/;
+ if(solicitud&&solicitud.pid===actual&&Date.now()<solicitud.hasta&&cuando.test(t)){
+    const hora=t.match(cuando)[1];
+    return {texto:'me he tomado las de la '+(/manana|desayuno/.test(hora)?'mañana':/noche|cena/.test(hora)?'noche':'tarde')};
+ }
+ if(frase==='qué me toca'||/\b(que|cuales) (pastillas|medicinas|medicamentos) me (tocan|faltan|quedan)\b/.test(t))
+   return {mensaje:responder('qué me toca')};
+ if(/\b(no|antes(?! de acostarme)|nunca|ayer|anoche|duda|creo|olvid\w*|sin|tampoco|quizas|manana por la|no se|no recuerdo|voy a|debo|deberia|tengo que|comprar)\b/.test(t)||/[?¿]/.test(original))return {};
+ if(/\b(tomado|tome|tomao|tomo|tomar)\b/.test(t)&&/\b(temperatura|fiebre|caldito|cafes?|zumo|agua|infusion|sopa|vaso|leche|te)\b/.test(t.replace(/con (el |un )?(cafe|agua|zumo|te|vaso de agua)/g,'')))
+   return {mensaje:'No he marcado ninguna toma de medicamentos.'};
+ if(frase?.startsWith('me he tomado')&&!/\d/.test(t))return {texto:frase};
+ if(/\b(tension|presion|pulso|azucar|glucosa|oxigeno|saturacion|insulina|pinchado)\b/.test(t))return {};
+ if(/\b(tome|tomado|tomao|tomar|pastillas|medicacion|medicinas?)\b/.test(t)){
+   if(/\b(tome|tomado|tomao)\b/.test(t)&&/\b(pastillas?|medicacion|medicinas?|comprimidos?|capsulas?|me las|las de)\b/.test(t)&&!/\d/.test(t)){
+     franjaSolicitada={pid:actual,hasta:Date.now()+60000};
+     return {mensaje:'¿Qué pastillero has tomado? Dime mañana, tarde o noche.'};
+   }
+   return {mensaje:'No he marcado ninguna toma. Dime, por ejemplo, «me he tomado las de la mañana».'};
+ }
+ return {};
+}
+
 function procesar(txt){
   txt=txt.trim();if(!txt)return;if(!procesar.viaCerebro)oidoOriginal=txt;
   $('oido').textContent='Has dicho: «'+txt+'»';
+  const turno=++turnoLola, persona=actual;
+  if(!procesar.viaCerebro){
+    const entrada=prepararEntrada(txt);if(entrada.fin)return;
+    if(entrada.texto)txt=entrada.texto;
+    const paso=dialogoLola(txt);
+    if(paso.mensaje){cerrarConf();decir(paso.mensaje,'normal');return}
+    if(paso.frase)txt=paso.frase;
+  }
   const q=entender(txt),asp=aspectoVoz(txt),r=asp?{}:q.r,p=asp?[asp.m.nombre+': '+{redonda:'pastilla redonda',ovalada:'pastilla ovalada',alargada:'pastilla alargada',capsula:'cápsula'}[asp.pi.f]+' '+[asp.pi.c,asp.pi.c2].filter(Boolean).map(h=>(PI_COL.find(c=>c[0]===h)||[,''])[1].toLowerCase()).filter(Boolean).join(' y ')]:[];
+  const problema=comprobarLectura(txt,r);
+  if(problema){cerrarConf();decir(problema);return}
   if(r.sis!=null)p.push(`Tensión ${r.sis} / ${r.dia??'—'}`);else if(r.dia!=null)p.push(`Tensión baja ${r.dia}`);
   if(r.pulso!=null)p.push(`Pulso ${r.pulso}`);
   if(r.oxi!=null)p.push(`Oxígeno ${r.oxi} %`);
   if(r.glu!=null)p.push(`Azúcar ${r.glu}`);
   if(r.ins!=null)p.push(`Insulina ${r.ins} unidades`);
-  if(!p.length&&q.toma&&meds.length)p.push(q.fr==='todas'?'Todas las pastillas de hoy':`Pastillas de la ${frN(q.fr||frAhora()).toLowerCase()}`);
-  if(!p.length&&q.deshacer)p.push('Borrar lo último apuntado');
+  if(!asp&&!p.length&&q.toma&&!q.fr&&meds.length){cerrarConf();decir('Dime qué pastillero has tomado, por ejemplo, las de la mañana.');return}if(!p.length&&q.toma&&meds.length)p.push(q.fr==='todas'?'Todas las pastillas de hoy':`Pastillas de la ${frN(q.fr||frAhora()).toLowerCase()}`);
+  if(q.deshacer&&(p.length||q.toma)){cerrarConf();decir('No he borrado ni apuntado nada. Dime una sola cosa cada vez.');return}
+  if(!p.length&&q.deshacer){
+    const u=[...entries].sort((a,b)=>b.ts-a.ts)[0];
+    if(!u){cerrarConf();decir('No hay nada que borrar.');return}
+    p.push('Borrar el registro del '+fmt(u.ts)+' '+(u.tipo==='lectura'?descripcionLectura(u):'pastillero de la '+frN(u.franja)));
+  }
   if(Object.keys(r).length&&APROX.test(limpiar(txt))){cerrarConf();decir('Para apuntarlo bien necesito el número exacto que pone el aparato. ¿Me lo dices?');return}
   const raros=fueraLim(r);
   if(raros.length){cerrarConf();decir('Perdona, creo que no he oído bien '+raros.map(k=>NOMV[k]).join(' ni ')+'. ¿Me lo repites despacito?');return}
   if(p.length){
-    pendiente=txt;
+    const repetida=nuevaRevision(r,q,asp);
+    pendiente=txt;cerrarEditor();$('editarCifras').hidden=!revision.r;
+    if(repetida)p.unshift('Ya hay una lectura igual de hace un momento.');
+    if(revision.franja){
+      const lista=meds.filter(m=>revision.franja==='todas'||medFr(m).includes(revision.franja)).map(m=>m.nombre);
+      if(lista.length)p.push('Incluye '+lista.join(', '));
+    }
     $('confTxt').innerHTML=p.map(esc).join('<br>');
     if(asp)$('confTxt').insertAdjacentHTML('beforeend','<br><span class="pill grande f-'+asp.pi.f+'" style="--c:'+asp.pi.c+';--c2:'+(asp.pi.c2||asp.pi.c)+';display:inline-block"></span>');
     $('conf').hidden=false;document.body.classList.add('confirma');$('oido').textContent='';
-    decir('Has dicho: '+p.join(', ').replace(' / ',' con ')+'. ¿Es correcto?');
+    revision.pregunta=(repetida?'':'Has dicho: ')+p.join(', ').replace(' / ',' con ')+(repetida?'. ¿Quieres guardar otra medición igual?':'. ¿Es correcto?');
+    decir(revision.pregunta);
     $('si').focus({preventScroll:true});
   }else{cerrarConf();animoUlt='ok';const r=responder(txt);
-    const rapido=!procesar.viaCerebro&&/^Perdona, no te he entendido/.test(r)&&window.diccionarioLola?.(txt);
-    if(rapido){procesar.viaCerebro=true;try{procesar(rapido)}finally{procesar.viaCerebro=false}return}
+    const rapido=!procesar.viaCerebro&&/^Perdona, no te he entendido/.test(r)&&window.diccionarioLola?.(normalizarOido(txt));
+    if(rapido){
+      const nums=s=>s.match(/\d+/g)?.join(' ')||'';
+      if(nums(normalizarOido(txt))!==nums(rapido)){decir('Para no mezclar los números, dime una sola medición.');return}
+      procesar.viaCerebro=true;try{procesar(rapido)}finally{procesar.viaCerebro=false}return}
     if(/^Perdona, no te he entendido/.test(r)&&window.cerebro?.listo&&!procesar.viaCerebro){
       decir('Un momentito, que lo pienso…','escucha');
-      window.cerebro.traducir(txt).then(f=>{if(f){procesar.viaCerebro=true;try{procesar(f)}finally{procesar.viaCerebro=false}}else{aprende('no entendida',txt);decir(r,'normal')}}).catch(()=>{aprende('no entendida',txt);decir(r,'normal')});
+      window.cerebro.traducir(limpiar(txt)).then(f=>{if(turno!==turnoLola||persona!==actual)return;if(f){procesar.viaCerebro=true;try{procesar(f)}finally{procesar.viaCerebro=false}}else{aprende('no entendida',txt);decir(r,'normal')}}).catch(()=>{if(turno!==turnoLola||persona!==actual)return;aprende('no entendida',txt);decir(r,'normal')});
       return}
     if(/^Perdona, no te he entendido/.test(r))aprende('no entendida',oidoOriginal||txt);decir(r,animoUlt)}
 }
@@ -1193,22 +1557,61 @@ function pintaAprende(){const e=$('aprN');if(!e)return;let n=0;try{n=JSON.parse(
 $('aprCopiar').addEventListener('click',async()=>{let a=[];try{a=JSON.parse(localStorage.getItem('sd_aprende')||'[]')}catch{}const txt='Frases para enseñar a Lola:\n'+a.map(x=>'- ['+x.tipo+'] '+x.t).join('\n');try{await navigator.clipboard.writeText(txt);aviso('Copiadas. Pégalas en un mensaje para quien mejora a Lola.')}catch{aviso('No se han podido copiar.')}});
 $('aprBorrar').addEventListener('click',()=>{try{localStorage.removeItem('sd_aprende')}catch{}pintaAprende();aviso('Frases borradas.')});
 pintaAprende();
-function cerrarConf(){pendiente=null;$('conf').hidden=true;document.body.classList.remove('confirma')}
-$('si').addEventListener('click',()=>{if(pendiente){const t=pendiente;cerrarConf();animoUlt='ok';const r=responder(t);decir(r,animoUlt)}});
-$('no').addEventListener('click',()=>{aprende('corregida',oidoOriginal||pendiente);cerrarConf();$('oido').textContent='';decir(charla?'Vale, no lo apunto. Dímelo otra vez.':'Vale, no lo apunto. Pulsa sobre mí y dímelo otra vez.')});
+// Edición del borrador. Nunca escribe en el historial sin volver a confirmar.
+function pararDictado(){
+ frase='';dict?.cancelar?.();estadoMic(false);
+}
+function cerrarEditor(){
+ $('edicionVoz').hidden=true;$('editarCifras').hidden=true;
+ $('confTxt').hidden=false;$('botonesConf').hidden=false;
+ $('numerosVoz').replaceChildren();$('errorVoz').textContent='';
+}
+$('editarCifras').onclick=()=>{
+ if(!contextoValido()||!revision.r){cerrarConf();decir('Se ha cerrado la revisión. Dime la lectura de nuevo.');return}
+ terminaCharla();pararDictado();tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
+ $('confTxt').hidden=true;$('botonesConf').hidden=true;$('editarCifras').hidden=true;
+ $('edicionVoz').hidden=false;
+ const panel=$('numerosVoz');panel.replaceChildren();
+ for(const k of camposLectura.filter(k=>revision.r[k]!=null)){
+   const label=document.createElement('label'),input=document.createElement('input');
+   label.textContent=({sis:'Alta',dia:'Baja',pulso:'Pulso',oxi:'Oxígeno %',glu:'Azúcar',ins:'Insulina (u)'})[k];
+   input.type='text';input.inputMode='numeric';input.maxLength=3;input.autocomplete='off';
+   input.value=revision.r[k];input.dataset.campo=k;input.onfocus=()=>input.select();
+   label.appendChild(input);panel.appendChild(label);
+ }
+ panel.querySelector('input')?.focus();
+};
+$('revisarVoz').onclick=()=>{
+ if(!contextoValido()||!revision.r){cerrarConf();decir('La revisión ha caducado. Dime de nuevo la lectura.');return}
+ const r={};
+ for(const input of $('numerosVoz').querySelectorAll('input')){
+   const k=input.dataset.campo,v=input.value.trim();
+   if(!/^\d{1,3}$/.test(v)||numOk(k,v)==null){
+     $('errorVoz').textContent='Revisa '+NOMV[k]+'. No se ha guardado nada.';input.focus();return
+   }
+   r[k]=+v;
+ }
+ if(r.sis!=null&&r.sis<=r.dia){$('errorVoz').textContent='Revisa el orden de la alta y la baja.';return}
+ cerrarConf();procesar(descripcionLectura(r));
+};
+$('abortarVoz').onclick=()=>{cerrarConf();decir('De acuerdo, no lo apunto.')};
+
+function cerrarConf(){cerrarEditor();revision=null;pendiente=null;$('conf').hidden=true;document.body.classList.remove('confirma')}
+$('si').addEventListener('click',autorizarRegistro);
+$('no').addEventListener('click',()=>{pararDictado();aprende('corregida',oidoOriginal||pendiente);cerrarConf();$('oido').textContent='';decir(charla?'Vale, no lo apunto. Dímelo otra vez.':'Vale, no lo apunto. Pulsa sobre mí y dímelo otra vez.')});
 function estadoMic(on){
   escuchando=on;document.body.classList.toggle('escucha',on);pinta();
 
 }
 $('mic').addEventListener('click',()=>{
-  if(!dict){aviso('El micrófono no está disponible aquí. Ábrelo en Chrome o en la app de Claude.');return}
+  if(!$('edicionVoz').hidden)return;if(!dict){aviso('El micrófono necesita una conexión segura. Puedes escribir tus datos.');return}
   if(escuchando){terminaCharla();dict.stop().catch(()=>{});return}
   charla=true;silencios=0;document.body.classList.add('charla');decirTok++;hablandoL=false;document.body.classList.remove('habla');window.vozPiper?.parar?.();
   frase='';$('oido').textContent='';tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
   dict.start().then(()=>estadoMic(true)).catch(e=>{
     estadoMic(false);
-    if(e?.code==='not_granted'||e==='not_granted'||e?.message==='not_granted'){dict=null;aviso('Sin permiso de micrófono. Puedes escribirlo.')}
-    else aviso('No se pudo abrir el micrófono.');
+    if(e?.code==='not_granted'||e==='not_granted'||e?.message==='not_granted'){terminaCharla();aviso('Activa el permiso del micrófono y vuelve a pulsar. También puedes escribir.')}
+    else if(e?.message!=='cancelado'){terminaCharla();aviso('No se pudo preparar el dictado. La primera vez hace falta descargarlo. Puedes escribir los datos.')} 
   });
 });
 
@@ -1218,7 +1621,7 @@ $('fLec').addEventListener('submit',e=>{
   const n=i=>$(i).value===''?null:+$(i).value;
   const o={id:uid(),tipo:'lectura',ts:Date.now(),pulso:n('lPulso'),oxi:n('lOxi'),sis:n('lSis'),dia:n('lDia'),glu:n('lGlu'),ins:n('lIns'),nota:$('lNota').value.trim()};
   if([o.pulso,o.oxi,o.sis,o.dia,o.glu,o.ins].every(v=>v==null)){aviso('Escribe al menos un valor');return}
-  e.target.reset();guardar('e',o);aviso('Guardado hoy a las '+hhmm(o.ts));
+  if(!guardar('e',o))return;e.target.reset();aviso('Guardado hoy a las '+hhmm(o.ts));
 });
 /* ---------- Añadir medicamentos con una foto ---------- */
 let sampleF=null;
@@ -1270,7 +1673,7 @@ $('fotoRes').addEventListener('click',e=>{
     const nombre=$('cN'+i).value.trim();if(!nombre){aviso('Falta el nombre');return}
     const franjas=[...document.querySelectorAll(`input[data-c="${i}"]:checked`)].map(x=>x.value);
     if(!franjas.length){aviso('Marca mañana, tarde o noche');return}
-    guardar('m',{id:uid(),nombre,dosis:$('cD'+i).value.trim(),franjas,pi:leePi('piC'+i)});
+  if(!guardar('m',{id:uid(),nombre,dosis:$('cD'+i).value.trim(),franjas,pi:leePi('piC'+i)}))return;
     aviso('¡'+nombre+' añadido al pastillero!');
   }
   candidatos.forEach((c,j)=>{if($("cN"+j)){c.nombre=$("cN"+j).value;c.dosis=$("cD"+j).value;c.franjas=[...document.querySelectorAll(`input[data-c="${j}"]:checked`)].map(x=>x.value);c.pi=leePi('piC'+j)}});
@@ -1336,7 +1739,7 @@ $('fMed').addEventListener('submit',e=>{
   e.preventDefault();
   const franjas=['fManana','fTarde','fNoche'].filter(i=>$(i).checked).map(i=>$(i).value);
   if(!franjas.length){aviso('Elige al menos un pastillero');return}
-  guardar('m',{id:uid(),nombre:$('mNombre').value.trim(),dosis:$('mDosis').value.trim(),franjas,pi:$('piMano')?.dataset.tocado?leePi('piMano'):autoPi()});
+  if(!guardar('m',{id:uid(),nombre:$('mNombre').value.trim(),dosis:$('mDosis').value.trim(),franjas,pi:$('piMano')?.dataset.tocado?leePi('piMano'):autoPi()}))return;
   e.target.reset();$('selMano').innerHTML=selPi('piMano');$('fotoPiRes').textContent=FOTO_PI_AYUDA;aviso('Medicamento añadido');
 });
 document.addEventListener('click',e=>{
@@ -1375,8 +1778,8 @@ $('cajonYa').addEventListener('click',()=>{
   if(tm){borrar('e',tm.id,'Pastillas devueltas al cajetín.');return}
   const ms=meds.filter(m=>medFr(m).includes(k)).map(m=>m.id);
   document.querySelectorAll(`button.comp[data-dia="${d}"][data-fr="${k}"]`).forEach(x=>x.classList.add('go'));
-  setTimeout(()=>{guardar('e',{id:uid(),tipo:'toma',ts:Date.now(),dia:d,franja:k,meds:ms});aviso('¡Tomadas a las '+hhmm(Date.now())+'!');
-    if(aj.pj!=='no'&&aj.voz!=='no')amigoDice(pendientesHoy().length?'pastilla:toma':'pastilla:todo')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
+  const titular=actual;setTimeout(()=>{if(actual!==titular||tomaDe(d,k))return;if(!guardar('e',{id:uid(),tipo:'toma',ts:Date.now(),dia:d,franja:k,meds:ms})){render();return}aviso('¡Tomadas a las '+hhmm(Date.now())+'!');
+    if(aj.pj!=='no'&&aj.voz!=='no')amigoDice(pendientesHoy().length?'pastilla:toma':'pastilla:todo')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180);
 });
 $('copiar').addEventListener('click',async()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -1464,7 +1867,7 @@ const PREG={
   r:t=>{if(SI.test(t))return['¡Perfecto!','medico'];return['','medCorr']}},
  medCorr:{q:()=>'Vale. ¿Qué pastilla quieres cambiar? La quito y me la dices otra vez.',rap:()=>medsSesion.map(m=>m.nombre),campo:'Nombre de la pastilla',
   r:t=>{const m=medsSesion.find(x=>t.includes(limpiar(x.nombre)));if(!m)return['','medCorr'];
-   borrar('m',m.id);medsSesion=medsSesion.filter(x=>x!==m);return['Quitada.','medN0']}},
+   if(!borrar('m',m.id))return ['No he podido quitarlo.','medN0'];medsSesion=medsSesion.filter(x=>x!==m);return['Quitada.','medN0']}},
  medN0:{q:()=>'Dime otra vez el nombre de la pastilla.',campo:'Nombre de la pastilla',r:(t,o)=>{const n=nombreMed(o);if(!n)return['','medN0'];med={nombre:n};return[n+'.','medC']}},
  medico:{q:()=>'Última pregunta'+nomL()+': ¿cómo se llama tu médico o tu centro de salud? Si no quieres decírmelo, dime «paso».',rap:['Paso'],campo:'Ej.: Dra. López',
   r:(t,o)=>{if(NO.test(t)){return['','fin']}ficha.medico=o.trim().slice(0,80);return['Apuntado.','fin']}},
@@ -1478,7 +1881,7 @@ function dosisDicha(m){const d=limpiar(m.dosis),x=d.match(/^(una|un|1|media|dos|
   const forma=(x?.[2]||'pastilla').replace(/^capsula/,'cápsula').replace(/^inhalacion/,'inhalación');if(x&&x[3])return cap((x[1]==='1'?'una':x[1])+' '+forma+' de '+m.nombre+' de '+x[3]);return m.nombre+', '+m.dosis.toLowerCase()}
 function medDicho(m){const d=dosisDicha(m),x=d.match(/^(.+?) de (.+) de (\S+)$/);return x&&!d.startsWith(m.nombre+',')?x[2]+' de '+x[3]+', '+x[1].toLowerCase():d}
 function guardaMed(n){const h=hhmmDe(n),o={id:uid(),nombre:med.nombre,dosis:med.dosis||'',hora:h,franjas:[franjaDe(n)],pi:med.caps?{c:'#ffffff',c2:'',f:'capsula'}:null};
-  guardar('m',o);medsSesion.push(o);const e=medDicho(med);
+  if(!guardar('m',o))return [errorEscritura,'medN0'];medsSesion.push(o);const e=medDicho(med);
   return[e+' a '+horaDicha(h)+'. Apuntada.','medMas']}
 // ---- pintar y hablar
 function pintaIni(){
@@ -1592,7 +1995,7 @@ render();
   if(dict){
     dict.onPartial(({text})=>{const t=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(t);else $('oido').textContent='«'+t+'»'});
     dict.onFinal(({text})=>{frase=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(frase);else $('oido').textContent='«'+frase+'»'});
-    dict.onState(({state})=>{if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';silencios=0;capturaVoz?capturaVoz.fin(f):oye(f)}else if(was&&!capturaVoz&&!charla)aviso('No te he oído. Pulsa sobre mí y habla cerca del móvil.');else if(was&&!capturaVoz&&charla){if(++silencios>=2)terminaCharla('Aquí estoy cuando me necesites. Pulsa sobre mí para hablar.');else setTimeout(escuchaSola,300)}}});
+    dict.onState(({state})=>{if(state==='dudosa'){estadoMic(false);frase='';if(capturaVoz){micIniOff();capturaVoz=null;aviso('No te he oído bien. Repite la respuesta.');return}cerrarConf();olvidarHilo();decir('No he entendido bien si has dicho que no. No he guardado nada. ¿Me lo repites?');return}if(state==='cancelled'){estadoMic(false);frase='';return}if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';silencios=0;capturaVoz?capturaVoz.fin(f):oye(f)}else if(was&&!capturaVoz&&!charla)aviso('No te he oído. Pulsa sobre mí y habla cerca del móvil.');else if(was&&!capturaVoz&&charla){if(++silencios>=2)terminaCharla('Aquí estoy cuando me necesites. Pulsa sobre mí para hablar.');else setTimeout(escuchaSola,300)}}});
   }
 })();
 (async()=>{try{tts=await window.claude?.use?.('tts')}catch{}})();
