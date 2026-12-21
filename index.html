@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-b5d4YKk0jyYmUp4GYj/wNqOZ//yYTuk5B+LuT0bEd14=' 'sha256-XmlRO2TWQDJ/9EoPYaRMuzErHt2h1MYb0Q3qts4W3pM=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-yArdXdMHpmi46eGnotg8ayJVI1w2+7CuGcg10N14YAU=' 'sha256-nrPNFtcSB8BcjEzxqEFUim5K6xw/DFmJWaUYZbHbM+M=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -570,7 +570,7 @@ body.inicio #fab{display:none!important}
           r.onresult=e=>{let medio='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:x[0].transcript.trim()});else medio+=x[0].transcript}if(medio.trim())P({text:medio.trim()})};
           r.onerror=ev=>{const er=ev.error||'mic';
             if(!empezado){ko(/not-allowed|service-not-allowed/.test(er)?{code:'not_granted'}:new Error(er));return}
-            const t={'no-speech':'No te he oído. Pulsa sobre Lola y habla cerca del móvil.','network':'Para entenderte, el móvil necesita internet.','audio-capture':'No encuentro el micrófono del móvil.','not-allowed':'Falta el permiso del micrófono. Dalo en los ajustes del navegador.'}[er];
+            const t={'network':'Para entenderte, el móvil necesita internet.','audio-capture':'No encuentro el micrófono del móvil.','not-allowed':'Falta el permiso del micrófono. Dalo en los ajustes del navegador.'}[er];
             if(t)try{window.aviso(t)}catch(e){}};
           r.onend=()=>{r=null;S({state:'idle'})};
           r.start();
@@ -837,6 +837,7 @@ const ICO_FR={manana:'☀️',tarde:'🌤️',noche:'🌙'};
 const enVentana=k=>{const h=new Date().getHours();return h>=VENT[k][0]&&h<VENT[k][1]};
 // En la casilla del pastillero: una sola pastilla y «+N» si hay más (al abrirla salen todas)
 const unaPastilla=ms=>ms.length?pildora(ms[0],meds.indexOf(ms[0]))+(ms.length>1?`<span class="mas">+${ms.length-1}</span>`:''):'';
+function pendientesAun(){const h=new Date().getHours();return pendientesHoy().filter(([k])=>h<VENT[k][1])}
 function pendientesHoy(){const d=dia(new Date());return FR.filter(([k])=>meds.some(m=>medFr(m).includes(k))&&!tomaDe(d,k))}
 
 /* ---------- Pintar ---------- */
@@ -910,14 +911,32 @@ function draw(){
 const ro=new ResizeObserver(draw);ro.observe($('graf'));
 
 /* ---------- Voz: entender lo que se dice ---------- */
-const NUM={cero:0,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100};
+// Números dichos con palabras → cifras: «ciento veintiocho» → 128, «setenta y dos» → 72, «doscientos diez» → 210
+const NUM_U={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
+const NUM_D={treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90};
+const NUM_C={cien:100,ciento:100,doscientos:200,doscientas:200,trescientos:300,trescientas:300,cuatrocientos:400,quinientos:500};
+function numPalabras(t){
+  const w=t.split(/(\s+)/),out=[];let i=0;
+  const pal=j=>w[j]&&w[j].trim()?w[j]:null,sig=j=>{j++;while(j<w.length&&!w[j].trim())j++;return j};
+  while(i<w.length){
+    const a=pal(i);
+    if(!a||!(a in NUM_C||a in NUM_D||a in NUM_U)||((a==='un'||a==='uno'||a==='una')&&!(pal(sig(i))in NUM_C))){out.push(w[i]);i++;continue}
+    let v=0,j=i,usado=false;
+    if(pal(j)in NUM_C){v+=NUM_C[pal(j)];j=sig(j);usado=true}
+    if(pal(j)in NUM_D){v+=NUM_D[pal(j)];usado=true;const y=sig(j);if(pal(y)==='y'&&pal(sig(y))in NUM_U&&NUM_U[pal(sig(y))]<10){v+=NUM_U[pal(sig(y))];j=sig(sig(y))}else j=sig(j)}
+    else if(pal(j)in NUM_U&&(usado||!['un','uno','una'].includes(pal(j)))){v+=NUM_U[pal(j)];j=sig(j);usado=true}
+    if(!usado){out.push(w[i]);i++;continue}
+    out.push(String(v));
+    // conserva el espacio que había antes de la palabra siguiente
+    let k=j-1;while(k>i&&!w[k].trim())k--;i=k+1;
+  }
+  return out.join('');
+}
+// Valores que no son exactos («y pico», «unos», «más o menos»…): mejor preguntar que apuntar mal
+const APROX=/\by (pico|tantos|algo)\b|\bmas o menos\b|\b(unos|unas|sobre|casi|alrededor de|aproximadamente|por ahi|poco mas de|poco menos de)\s+(de\s+)?\d|\d+\s+(y pico|o asi|mas o menos|o por ahi|y algo)\b/;
 function limpiar(t){
   t=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d)[.,](\d)/g,'$1.$2');
-  // "ciento veinte" -> 120, "setenta y dos" -> 72
-  t=t.replace(/\b(ciento|cien)\s+(\w+)(?:\s+y\s+(\w+))?/g,(m,a,b,c)=>NUM[b]!=null?String(100+NUM[b]+(c&&NUM[c]!=null?NUM[c]:0)):m);
-  t=t.replace(/\b(veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\s+y\s+(\w+)/g,(m,a,b)=>NUM[b]!=null?String(NUM[a]+NUM[b]):m);
-  t=t.replace(/\b[a-z]+\b/g,w=>NUM[w]!=null&&!['una','uno'].includes(w)?String(NUM[w]):w);
-  return t;
+  return numPalabras(t);
 }
 function entender(original){
   const t=limpiar(original),r={};let m;
@@ -992,23 +1011,27 @@ function responder(txt){
     animoUlt='ok';
     if(!hechos.length&&bloq.length){animoUlt='calma';return msgCerrado(hoyStr,bloq[0])}
     if(!hechos.length)return q.fr&&q.fr!=='todas'&&!meds.some(m=>medFr(m).includes(q.fr))?`No tienes pastillas de la ${frN(q.fr).toLowerCase()}.`:'Esas pastillas ya estaban apuntadas. ¡Muy bien!';
-    const pen=pendientesHoy();
+    const pen=pendientesAun(),todo=!pendientesHoy().length;
     animoUlt=pen.length?'ok':'genial';pjTras=pen.length?'pastilla:toma':'pastilla:todo';
-    return `¡Muy bien! He vaciado el pastillero de la ${hechos.join(' y de la ')}.`+(pen.length?` Luego te queda el de la ${pen.map(f=>f[1].toLowerCase()).join(' y el de la ')}. `:' ¡Ya te lo has tomado todo por hoy! ')+cierre();
+    return `¡Muy bien! He vaciado el pastillero de la ${hechos.join(' y de la ')}.`+(pen.length?` Luego te queda el de la ${pen.map(f=>f[1].toLowerCase()).join(' y el de la ')}. `:todo?' ¡Ya te lo has tomado todo por hoy! ':' ')+cierre();
   }
   if(q.pregunta){
-    const pen=pendientesHoy();
+    const pen=pendientesAun();
     if(!meds.length)return 'Todavía no tienes medicamentos apuntados.';
+    if(!pen.length&&pendientesHoy().length){animoUlt='normal';return 'Por hoy ya no te queda ningún pastillero por abrir. '+cierre()}
     if(!pen.length){animoUlt='genial';pjTras='pastilla:todo';return '¡Hoy ya te lo has tomado todo! '+cierre()}
     animoUlt='ok';pjTras='pastilla:toca';
-    return pen.map(([k,n])=>`De la ${n.toLowerCase()}: ${meds.filter(m=>medFr(m).includes(k)).map(m=>m.nombre).join(', ')}.`).join(' ');
+    return pen.map(([k,n])=>`De la ${n.toLowerCase()}: ${[...new Set(meds.filter(m=>medFr(m).includes(k)).map(m=>m.nombre))].join(', ')}.`).join(' ');
   }
   if(q.resumen){
     const u=ultimaLec(),pen=pendientesHoy();
     return (u?`Tu última medición fue a las ${hhmm(u.ts)}`+(u.sis?`: tensión ${u.sis} con ${u.dia}`:'')+(u.pulso?`, pulso ${u.pulso}`:'')+(u.oxi?`, oxígeno ${u.oxi}%`:'')+(u.glu?`, azúcar ${u.glu}`:'')+(u.ins?`, insulina ${u.ins} unidades`:'')+'.':'Aún no tienes mediciones.')+(meds.length?(pen.length?` Te falta el pastillero de la ${pen.map(f=>f[1].toLowerCase()).join(' y el de la ')}.`:' Y ya te has tomado todas las pastillas de hoy.'):'');
   }
+  {const t0=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!¡?¿]/g,'').trim(),nom=(ficha.nombre||'').trim();
+   if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|que tal|hey|oye)( lola)?( que tal( estas)?)?$/.test(t0)){animoUlt='genial';return '¡Hola'+(nom?', '+nom:'')+'! Aquí estoy. Cuéntame: ¿te has tomado la tensión, el azúcar o las pastillas?'}
+   if(/^(gracias|muchas gracias|vale|vale gracias|muy bien|perfecto|genial|de nada)( lola)?$/.test(t0)){animoUlt='genial';return '¡De nada! ¿Quieres apuntar algo más?'}}
   animoUlt='normal';
-  return 'Perdona, no te he entendido bien. Prueba a decir: «tensión 130 con 80 y pulso 72», «azúcar 120», «me he pinchado 8 unidades» o «me he tomado las de la mañana».';
+  return charla?'Perdona, no te he entendido bien. Puedo apuntarte la tensión, el azúcar, el oxígeno o las pastillas.':'Perdona, no te he entendido bien. Prueba a decir: «tensión 130 con 80 y pulso 72», «azúcar 120», «me he pinchado 8 unidades» o «me he tomado las de la mañana».';
 }
 
 /* ---------- Voz: micrófono y altavoz ---------- */
@@ -1087,7 +1110,7 @@ const FRASES_PJ={
   'pastilla:toca':['¡Aquí te espero, en el pastillero!','¡Yo te las guardo hasta entonces!']
 };
 const azar=a=>a[Math.floor(Math.random()*a.length)];
-function cierre(){const h=new Date().getHours();return h<13?azar(['¡Seguimos con el día!','¡A por el día!']):h<20?azar(['¡A disfrutar de la tarde!','¡Seguimos con la tarde!']):azar(['Ahora a dormir más tranquilos. ¡Que pases buena noche!','¡Que descanses y pases buena noche!'])}
+function cierre(){if(typeof charla!=='undefined'&&charla)return '';const h=new Date().getHours();return h<13?azar(['¡Seguimos con el día!','¡A por el día!']):h<20?azar(['¡A disfrutar de la tarde!','¡Seguimos con la tarde!']):azar(['Ahora a dormir más tranquilos. ¡Que pases buena noche!','¡Que descanses y pases buena noche!'])}
 function saludo(){const h=new Date().getHours();return (h<13?'¡Buenos días':h<20?'¡Buenas tardes':'¡Buenas noches')+(ficha.nombre?', '+ficha.nombre:'')+'! Soy Lola. Pulsa sobre mí y háblame.'}
 function pinta(){
   const sv=document.querySelector('#mic svg');if(!sv)return;
@@ -1114,14 +1137,14 @@ $('resp').textContent=saludo();
 /* ---------- Conversación seguida: tocas una vez y Lola escucha, contesta y vuelve a escuchar ---------- */
 let charla=false,silencios=0;
 const sinAc=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!¡?¿]/g,'').replace(/\s+/g,' ').trim();
-const ADIOS=/^(adios|hasta luego|hasta manana|hasta otra|nada mas|ya esta|eso es todo|ya no quiero nada|(vale |pues )?(muchas )?gracias( lola)?( (eso es todo|nada mas|ya esta|adios))?)$/;
+const ADIOS=/^((vale |pues |bueno )?((muchas )?gracias( lola)?,? )?(adios|hasta luego|hasta manana|hasta otra|nada mas|ya esta|eso es todo|ya no quiero nada|no gracias|no nada mas|no eso es todo)( lola)?( adios)?)$/;
 const CH_SI=/^(si|si (es|esta) (correcto|bien)|si (correcto|vale)|correcto|exacto|eso es|vale|de acuerdo|claro|bien)$/;
 const CH_NO=/^(no|no es (correcto|eso|asi)|esta mal|incorrecto|no no)$/;
 function oye(f){
   const t=sinAc(f);
   if(pendiente&&CH_SI.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('si').click();return}
   if(pendiente&&CH_NO.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('no').click();return}
-  if(charla&&ADIOS.test(t)){$('oido').textContent='Has dicho: «'+f+'»';terminaCharla('¡Hasta luego! '+cierre());return}
+  if(charla&&ADIOS.test(t)){$('oido').textContent='Has dicho: «'+f+'»';charla=false;terminaCharla('¡Hasta luego! '+cierre());return}
   procesar(f);
 }
 function terminaCharla(txt){charla=false;silencios=0;document.body.classList.remove('charla');if(txt)decir(txt)}
@@ -1129,6 +1152,8 @@ function escuchaSola(){
   if(!charla||!dict||escuchando||hablandoL||document.hidden||!$('ini').hidden||!$('quien').hidden||!$('cajon').hidden)return;
   frase='';dict.start().then(()=>estadoMic(true)).catch(()=>terminaCharla());
 }
+// El botón «Hablar» de las otras pantallas lleva con Lola y ya se pone a escuchar
+$('fab').addEventListener('click',()=>setTimeout(()=>{if(dict&&!escuchando)$('mic').click()},60));
 function sigueCharla(){if(charla)setTimeout(escuchaSola,350)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&charla){terminaCharla();try{dict?.stop()}catch{}}});
 function procesar(txt){
@@ -1142,6 +1167,7 @@ function procesar(txt){
   if(r.ins!=null)p.push(`Insulina ${r.ins} unidades`);
   if(!p.length&&q.toma&&meds.length)p.push(q.fr==='todas'?'Todas las pastillas de hoy':`Pastillas de la ${frN(q.fr||frAhora()).toLowerCase()}`);
   if(!p.length&&q.deshacer)p.push('Borrar lo último apuntado');
+  if(Object.keys(r).length&&APROX.test(limpiar(txt))){cerrarConf();decir('Para apuntarlo bien necesito el número exacto que pone el aparato. ¿Me lo dices?');return}
   const raros=fueraLim(r);
   if(raros.length){cerrarConf();decir('Perdona, creo que no he oído bien '+raros.map(k=>NOMV[k]).join(' ni ')+'. ¿Me lo repites despacito?');return}
   if(p.length){
@@ -1176,7 +1202,6 @@ function estadoMic(on){
 }
 $('mic').addEventListener('click',()=>{
   if(!dict){aviso('El micrófono no está disponible aquí. Ábrelo en Chrome o en la app de Claude.');return}
-  cerrarConf();
   if(escuchando){terminaCharla();dict.stop().catch(()=>{});return}
   charla=true;silencios=0;document.body.classList.add('charla');decirTok++;hablandoL=false;document.body.classList.remove('habla');window.vozPiper?.parar?.();
   frase='';$('oido').textContent='';tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
@@ -1567,7 +1592,7 @@ render();
   if(dict){
     dict.onPartial(({text})=>{const t=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(t);else $('oido').textContent='«'+t+'»'});
     dict.onFinal(({text})=>{frase=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(frase);else $('oido').textContent='«'+frase+'»'});
-    dict.onState(({state})=>{if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';silencios=0;capturaVoz?capturaVoz.fin(f):oye(f)}else if(was&&!capturaVoz&&charla){if(++silencios>=2)terminaCharla('Aquí estoy cuando me necesites. Pulsa sobre mí para hablar.');else setTimeout(escuchaSola,300)}}});
+    dict.onState(({state})=>{if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';silencios=0;capturaVoz?capturaVoz.fin(f):oye(f)}else if(was&&!capturaVoz&&!charla)aviso('No te he oído. Pulsa sobre mí y habla cerca del móvil.');else if(was&&!capturaVoz&&charla){if(++silencios>=2)terminaCharla('Aquí estoy cuando me necesites. Pulsa sobre mí para hablar.');else setTimeout(escuchaSola,300)}}});
   }
 })();
 (async()=>{try{tts=await window.claude?.use?.('tts')}catch{}})();
