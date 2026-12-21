@@ -1,5 +1,5 @@
 // Permite abrir la app sin conexión. El cerebro (modelo) lo guarda WebLLM por su cuenta.
-const CACHE = "lola-v5";
+const CACHE = "lola-v7";
 const BASE = ["./", "index.html", "proteccion.js", "cerebro.js", "diccionario.js", "voz-piper.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE))); self.skipWaiting(); });
@@ -17,7 +17,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   // Librería de voz (esm.sh) y su motor: copia guardada para que Lola hable sin conexión
-  if (/^(esm\.sh|cdn\.jsdelivr\.net)$/.test(u.hostname)) {
+  if (/^(esm\.sh|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(u.hostname)) {
     e.respondWith(caches.open(CACHE).then((k) => k.match(r).then((m) => m || fetch(r).then((res) => { if (res.ok) k.put(r, res.clone()); return res; }))));
     return;
   }

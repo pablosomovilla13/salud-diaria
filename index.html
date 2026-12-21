@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-hfkQj11sEQ/P9LPlbDV7dy6Tdm7Q7dI9dvmyf68qRkQ=' 'sha256-VSDosvF80NFzcm9OCQNhu3CLq56MAzOTRaPG7ghfTdg=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-b5d4YKk0jyYmUp4GYj/wNqOZ//yYTuk5B+LuT0bEd14=' 'sha256-XmlRO2TWQDJ/9EoPYaRMuzErHt2h1MYb0Q3qts4W3pM=' 'sha256-Ggxk4WmR8AzznEaECmqLKnmArT84RdCzc41XLeUagLE=' https://esm.sh https://cdn.jsdelivr.net blob: 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' https://esm.sh https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -568,7 +568,10 @@ body.inicio #fab{display:none!important}
           let empezado=false;
           r.onstart=()=>{empezado=true;S({state:'listening'});ok()};
           r.onresult=e=>{let medio='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)F({text:x[0].transcript.trim()});else medio+=x[0].transcript}if(medio.trim())P({text:medio.trim()})};
-          r.onerror=ev=>{if(!empezado)ko(new Error(ev.error||'mic'))};
+          r.onerror=ev=>{const er=ev.error||'mic';
+            if(!empezado){ko(/not-allowed|service-not-allowed/.test(er)?{code:'not_granted'}:new Error(er));return}
+            const t={'no-speech':'No te he oído. Pulsa sobre Lola y habla cerca del móvil.','network':'Para entenderte, el móvil necesita internet.','audio-capture':'No encuentro el micrófono del móvil.','not-allowed':'Falta el permiso del micrófono. Dalo en los ajustes del navegador.'}[er];
+            if(t)try{window.aviso(t)}catch(e){}};
           r.onend=()=>{r=null;S({state:'idle'})};
           r.start();
         }catch(e){ko(e)}
@@ -576,6 +579,12 @@ body.inicio #fab{display:none!important}
       stop(){try{r&&r.stop()}catch(e){}return Promise.resolve()}
     });
   }
+  // Los móviles solo dejan sonar la voz si antes se ha tocado la pantalla: al primer toque se desbloquea
+  function desbloquea(){
+    try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+    try{window.vozPiper&&window.vozPiper.desbloquea&&window.vozPiper.desbloquea()}catch(e){}
+  }
+  addEventListener('pointerdown',desbloquea,{capture:true});
   const d=dictado();
   window.claude={use:async n=>n==='dictation'?d:null};
   // Pide al navegador que no borre los datos guardados por falta de espacio
@@ -1090,7 +1099,7 @@ function decir(txt,animo){
   $('resp').textContent=txt;
   const tras=pjTras,tok=++decirTok;pjTras=null;
   const fin=()=>{hablandoL=false;document.body.classList.remove('habla');ponCara(animo||'normal');
-    if(tras&&tok===decirTok&&!escuchando&&aj.pj!=='no'&&aj.voz!=='no')amigoDice(tras)};
+    if(tras&&tok===decirTok&&!escuchando&&aj.pj!=='no'&&aj.voz!=='no')amigoDice(tras);else if(tok===decirTok)sigueCharla()};
   hablandoL=true;document.body.classList.add('habla');pinta();
   hablar(txt,'lola').finally(fin);
 }
@@ -1099,9 +1108,29 @@ function amigoDice(clave){
   const todos=document.querySelectorAll(`svg[data-k="${k}"]`);
   aviso(NOM[k]+': '+fr);
   todos.forEach(x=>x.classList.add('hablando'));
-  setTimeout(()=>hablar(fr,k).finally(()=>todos.forEach(x=>x.classList.remove('hablando'))),250);
+  setTimeout(()=>hablar(fr,k).finally(()=>{todos.forEach(x=>x.classList.remove('hablando'));sigueCharla()}),250);
 }
 $('resp').textContent=saludo();
+/* ---------- Conversación seguida: tocas una vez y Lola escucha, contesta y vuelve a escuchar ---------- */
+let charla=false,silencios=0;
+const sinAc=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!¡?¿]/g,'').replace(/\s+/g,' ').trim();
+const ADIOS=/^(adios|hasta luego|hasta manana|hasta otra|nada mas|ya esta|eso es todo|ya no quiero nada|(vale |pues )?(muchas )?gracias( lola)?( (eso es todo|nada mas|ya esta|adios))?)$/;
+const CH_SI=/^(si|si (es|esta) (correcto|bien)|si (correcto|vale)|correcto|exacto|eso es|vale|de acuerdo|claro|bien)$/;
+const CH_NO=/^(no|no es (correcto|eso|asi)|esta mal|incorrecto|no no)$/;
+function oye(f){
+  const t=sinAc(f);
+  if(pendiente&&CH_SI.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('si').click();return}
+  if(pendiente&&CH_NO.test(t)){$('oido').textContent='Has dicho: «'+f+'»';$('no').click();return}
+  if(charla&&ADIOS.test(t)){$('oido').textContent='Has dicho: «'+f+'»';terminaCharla('¡Hasta luego! '+cierre());return}
+  procesar(f);
+}
+function terminaCharla(txt){charla=false;silencios=0;document.body.classList.remove('charla');if(txt)decir(txt)}
+function escuchaSola(){
+  if(!charla||!dict||escuchando||hablandoL||document.hidden||!$('ini').hidden||!$('quien').hidden||!$('cajon').hidden)return;
+  frase='';dict.start().then(()=>estadoMic(true)).catch(()=>terminaCharla());
+}
+function sigueCharla(){if(charla)setTimeout(escuchaSola,350)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&charla){terminaCharla();try{dict?.stop()}catch{}}});
 function procesar(txt){
   txt=txt.trim();if(!txt)return;if(!procesar.viaCerebro)oidoOriginal=txt;
   $('oido').textContent='Has dicho: «'+txt+'»';
@@ -1140,7 +1169,7 @@ $('aprBorrar').addEventListener('click',()=>{try{localStorage.removeItem('sd_apr
 pintaAprende();
 function cerrarConf(){pendiente=null;$('conf').hidden=true;document.body.classList.remove('confirma')}
 $('si').addEventListener('click',()=>{if(pendiente){const t=pendiente;cerrarConf();animoUlt='ok';const r=responder(t);decir(r,animoUlt)}});
-$('no').addEventListener('click',()=>{aprende('corregida',oidoOriginal||pendiente);cerrarConf();$('oido').textContent='';decir('Vale, no lo apunto. Pulsa sobre mí y dímelo otra vez.')});
+$('no').addEventListener('click',()=>{aprende('corregida',oidoOriginal||pendiente);cerrarConf();$('oido').textContent='';decir(charla?'Vale, no lo apunto. Dímelo otra vez.':'Vale, no lo apunto. Pulsa sobre mí y dímelo otra vez.')});
 function estadoMic(on){
   escuchando=on;document.body.classList.toggle('escucha',on);pinta();
 
@@ -1148,8 +1177,9 @@ function estadoMic(on){
 $('mic').addEventListener('click',()=>{
   if(!dict){aviso('El micrófono no está disponible aquí. Ábrelo en Chrome o en la app de Claude.');return}
   cerrarConf();
-  if(escuchando){dict.stop().catch(()=>{});return}
-  frase='';$('oido').textContent='';tts?.stop?.();window.vozPiper?.parar?.();
+  if(escuchando){terminaCharla();dict.stop().catch(()=>{});return}
+  charla=true;silencios=0;document.body.classList.add('charla');decirTok++;hablandoL=false;document.body.classList.remove('habla');window.vozPiper?.parar?.();
+  frase='';$('oido').textContent='';tts?.stop?.();window.vozPiper?.parar?.();try{speechSynthesis.cancel()}catch{}
   dict.start().then(()=>estadoMic(true)).catch(e=>{
     estadoMic(false);
     if(e?.code==='not_granted'||e==='not_granted'||e?.message==='not_granted'){dict=null;aviso('Sin permiso de micrófono. Puedes escribirlo.')}
@@ -1537,7 +1567,7 @@ render();
   if(dict){
     dict.onPartial(({text})=>{const t=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(t);else $('oido').textContent='«'+t+'»'});
     dict.onFinal(({text})=>{frase=(frase+' '+text).trim();if(capturaVoz)capturaVoz.parcial(frase);else $('oido').textContent='«'+frase+'»'});
-    dict.onState(({state})=>{if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';capturaVoz?capturaVoz.fin(f):procesar(f)}}});
+    dict.onState(({state})=>{if(state==='listening')estadoMic(true);else if(state==='idle'){const was=escuchando;estadoMic(false);if(capturaVoz&&!frase){micIniOff();capturaVoz=null}if(was&&frase){const f=frase;frase='';silencios=0;capturaVoz?capturaVoz.fin(f):oye(f)}else if(was&&!capturaVoz&&charla){if(++silencios>=2)terminaCharla('Aquí estoy cuando me necesites. Pulsa sobre mí para hablar.');else setTimeout(escuchaSola,300)}}});
   }
 })();
 (async()=>{try{tts=await window.claude?.use?.('tts')}catch{}})();

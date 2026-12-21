@@ -12,8 +12,16 @@ const PERFIL = {
 };
 const B = "https://esm.sh/@diffusionstudio/vits-web@1.0.3/es2022/";
 
-let lib = null, audio = null, turno = 0;
-const V = (window.vozPiper = { listo: false, puede: (k) => V.listo && k in PERFIL });
+let lib = null, turno = 0, ctx = null, fuente = null;
+const V = (window.vozPiper = { listo: false, puede: (k) => V.listo && !!ctx && k in PERFIL });
+// Un solo «altavoz» para toda la app: se abre al primer toque en la pantalla (si no, el móvil no deja sonar nada)
+V.desbloquea = function () {
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== "running") ctx.resume();
+    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
+  } catch {}
+};
 
 // La librería fija siempre el hablante 0 y la velocidad: se carga una copia que deja elegirlos.
 async function cargar() {
@@ -30,6 +38,11 @@ async function preparar() {
     lib = await cargar();
     // Descarga (o lee la copia guardada) y comprueba que genera audio de verdad
     await lib.predict({ text: "Hola.", voiceId: VOZ_ID, speakerId: 1 });
+    // Prueba de velocidad: si el móvil tarda demasiado en preparar una frase, mejor la voz del propio móvil
+    const t0 = performance.now();
+    await lib.predict({ text: "Buenos días, ¿qué tal estás hoy?", voiceId: VOZ_ID, speakerId: 1 });
+    const ms = performance.now() - t0;
+    if (ms > 2500) { console.warn("Voz Piper demasiado lenta en este móvil (" + Math.round(ms) + " ms): se usa la del móvil"); return; }
     V.listo = true;
   } catch (e) { console.warn("Voz Piper no disponible:", e?.message || e); }
 }
@@ -39,16 +52,17 @@ const genera = (text, k, despacio) => {
   return lib.predict({ text, voiceId: VOZ_ID, speakerId: p.sp, lengthScale: (despacio ? 1.07 : 0.97) * p.tono });
 };
 
-function suena(wav, mio, tono) {
+async function suena(wav, mio, tono) {
+  if (mio !== turno || !ctx) return;
+  if (ctx.state !== "running") { try { await ctx.resume(); } catch {} }
+  let buf; try { buf = await ctx.decodeAudioData(await wav.arrayBuffer()); } catch { return; }
+  if (mio !== turno) return;
   return new Promise((ok) => {
-    if (mio !== turno) return ok();
-    const url = URL.createObjectURL(wav);
-    audio = new Audio(url);
-    audio.preservesPitch = false; audio.mozPreservesPitch = false; audio.webkitPreservesPitch = false;
-    audio.playbackRate = tono || 1;
-    const fin = () => { URL.revokeObjectURL(url); ok(); };
-    audio.onended = fin; audio.onerror = fin;
-    audio.play().catch(fin);
+    const s = ctx.createBufferSource(); s.buffer = buf;
+    s.playbackRate.value = tono || 1;      // más rápido = más agudo (voces de niño)
+    s.connect(ctx.destination); fuente = s;
+    s.onended = () => { if (fuente === s) fuente = null; ok(); };
+    s.start(0);
   });
 }
 
@@ -73,7 +87,7 @@ V.hablar = async function (frases, k, despacio) {
     await suena(wav, mio, tono);
   }
 };
-V.parar = function (interno) { if (!interno) turno++; try { audio?.pause(); } catch {} };
+V.parar = function (interno) { if (!interno) turno++; try { fuente?.stop(); } catch {} fuente = null; };
 
 // Empieza a preparar la voz cuando la app ya está abierta
 if (document.readyState === "complete") setTimeout(preparar, 1500);
