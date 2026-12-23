@@ -110,7 +110,9 @@
   }
   function parar() { fuentes.forEach(s => { try { s.stop(); } catch (e) {} }); fuentes = []; if (cortaCtx) cortaCtx();
     turno++; try { audio.pause(); } catch (e) {} if (corta) corta(true); }
-  window.vozLola = Object.freeze({ hablar, parar, tiene: s => !!MAPA[norm(s)], todo, piezas, de: (k, s) => !!(AMIGOS[k] && AMIGOS[k][norm(s)]) });
+  // ¿deja el móvil que suene sin haber tocado la pantalla? (la app instalada suele poder)
+  function permitido() { try { const a = new Audio('voz-lola/34.mp3'); a.volume = .01; return Promise.race([Promise.resolve(a.play()).then(() => { a.pause(); return true; }, () => false), new Promise(r => setTimeout(() => r(false), 1200))]); } catch (e) { return Promise.resolve(false); } }
+  window.vozLola = Object.freeze({ permitido, hablar, parar, tiene: s => !!MAPA[norm(s)], todo, piezas, de: (k, s) => !!(AMIGOS[k] && AMIGOS[k][norm(s)]) });
   // ¿está grabado entero? (sin contar el nombre de la persona)
   function todo(fr, nombre) {
     for (let i = 0; i < fr.length;) { let u = 0; for (let j = Math.min(fr.length, i + 4); j > i; j--) if (MAPA[norm(quitaNombre(fr.slice(i, j).join(' '), nombre))]) { u = j - i; break; } if (!u && piezas(fr[i])) u = 1; if (!u) return false; i += u; }

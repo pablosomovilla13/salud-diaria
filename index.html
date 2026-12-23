@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-CTW/hmkwlgWRcL7CeUctbfQTLFyFzmlOiWIuIlN/YLw=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-tlDQDeAD7eAi9kry7qJNA1xDmIS60sJD3JrTL3czkvU=' 'sha256-nn0x7RG4JNHbN12mipo4SBKw7AEi2j6AY0IzqVmn7a0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -558,6 +558,31 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 .gLee{margin:2px 0 10px;min-height:1.4em;font-size:17px;font-weight:700;text-align:center}.gLee b{font-size:21px}
 .gExt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;border-top:2px solid var(--line);padding-top:10px;text-align:center;font-size:15px;font-weight:700}.gExt b{display:block;font:800 21px/1.25 "Baloo 2",sans-serif}
 .big span{font-size:15px}
+/* Saludo: nada escrito hasta que esté listo; si el móvil no deja hablar, se la toca */
+#casa.espera .burb{display:none!important}
+#casa.tocame{cursor:pointer}#casa.tocame .burb{background:#1f5fc4;border-color:#1f5fc4;color:#fff;animation:sale .6s var(--muelle) backwards,llama 1.8s .8s ease-in-out infinite}
+#casa.tocame .burb:after{background:#1f5fc4;border-color:#1f5fc4}
+@keyframes llama{50%{transform:scale(1.05)}}
+/* Botón Apuntar: como las casillas de la primera pantalla */
+body #fab{--c:#ff8a2a;--s:#c85500;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));gap:4px;min-height:84px;padding:4px 24px 4px 8px;border:0!important;border-radius:30px;color:#3d1b00!important;background:radial-gradient(circle at 24% 45%,color-mix(in srgb,var(--c) 40%,#fff) 0,color-mix(in srgb,var(--c) 78%,#fff) 26%,var(--c) 58%)!important;box-shadow:0 8px 0 var(--s),0 14px 22px rgba(60,20,0,.28)!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .12s}
+body #fab:active{transform:translateY(7px);box-shadow:0 1px 0 var(--s),0 3px 8px rgba(60,20,0,.28)!important}
+body #fab:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+body #fab svg{width:84px!important;height:84px!important;margin:-14px 0 0 -4px}
+body #fab b{font:800 clamp(26px,7.4vw,32px)/1 "Baloo 2",sans-serif}
+.cuerpo{padding-bottom:calc(130px + env(safe-area-inset-bottom))!important}
+/* Historial: qué quiero ver */
+.gQue{margin:0 0 8px;font:800 21px "Baloo 2",sans-serif}
+#gVer{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#gVer button{min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);font:800 18px Nunito,sans-serif}
+#gVer button[aria-pressed=true]{background:#1c6410;border-color:#1c6410;color:#fff}
+#gVer button[aria-pressed=true]:before{content:"✓ "}
+#gPer[hidden],#gNav[hidden],#graficas[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#casa.tocame .burb,body #fab{animation:none;transition:none}}
+/* Apuntar: un cuadrado con Lola sobresaliendo (el nombre queda para los lectores de pantalla) */
+body #fab{width:88px;height:88px;min-height:0;padding:0;justify-content:center;border-radius:28px;overflow:visible;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 40%,#fff) 0,color-mix(in srgb,var(--c) 78%,#fff) 40%,var(--c) 78%)!important}
+body #fab b{display:none}
+body #fab svg{width:104px!important;height:104px!important;margin:-26px -8px 0;flex:none;display:block}
+body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ffb566 72%,var(--c) 96%)!important}
 </style>
 </head>
 <body>
@@ -577,7 +602,7 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 
 <!-- PANTALLA PRINCIPAL: VOZ -->
 <section class="scr on" id="voz"><div class="w">
-<div class="casa" id="casa" data-paso="saludo">
+<div class="casa espera" id="casa" data-paso="saludo">
 <i class="nube n1"></i><i class="nube n2"></i><i class="nube n3"></i>
 <div class="casaTop">
 <button id="mic" aria-label="Lola. Toca para hablar"><span data-pj="lola" data-cls="pers"></span></button>
@@ -654,11 +679,13 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 <section class="scr" id="hist">
 <div class="cab" style="background:var(--azu)"><div class="w"><span data-pj="gota"></span><div><h2>Historial</h2><p>Tus mediciones y tomas</p></div></div></div>
 <div class="w cuerpo">
+<p class="gQue">¿Qué quieres ver?</p>
+<div id="gVer" role="group" aria-label="Qué quieres ver"></div>
 <div id="gPer" role="group" aria-label="Periodo"><button type="button" data-per="dia" aria-pressed="true">Día</button><button type="button" data-per="semana">Semana</button><button type="button" data-per="mes">Mes</button><button type="button" data-per="anio">Año</button></div>
-<div class="gNav"><button type="button" id="gAnt" aria-label="Anterior">‹</button><h3 id="gTit" aria-live="polite"></h3><button type="button" id="gSig" aria-label="Siguiente">›</button></div>
+<div class="gNav" id="gNav"><button type="button" id="gAnt" aria-label="Anterior">‹</button><h3 id="gTit" aria-live="polite"></h3><button type="button" id="gSig" aria-label="Siguiente">›</button></div>
 <div id="graficas"></div>
 <button type="button" id="excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Excel para el médico</button>
-<p class="note gBajo">Lleva todas tus medidas, las medias y las pastillas. Siempre está al día.</p><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<p class="note gBajo">Lleva siempre todas tus medidas, las medias y las pastillas. Está al día.</p><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
 <h3>Registro</h3></div>
 <table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Nota</th><th></th></tr></thead><tbody id="tabla"></tbody></table><button type="button" class="b alt" id="masHist" hidden>Ver más registros</button>
 </div>
@@ -750,7 +777,7 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 
 <div class="card"><h3>Tus datos</h3>
 <p class="note" style="margin-top:0">Para llevárselos al médico: se copian y se pueden pegar en un correo o en Excel.</p>
-<button class="b" type="button" id="ajCopiar" style="background:var(--azu)">Copiar todos mis datos</button>
+<button class="b" type="button" id="ajCopiar" style="background:var(--azu)">Excel con todos mis datos</button>
 <details class="peligro"><summary>Borrar todos mis datos</summary>
 <p>Se borran todas tus mediciones, tomas, medicamentos y tu ficha. No se puede deshacer.</p>
 <button class="b" type="button" id="borrarTodo" style="background:#c62f45">Borrar todos mis datos</button>
@@ -770,7 +797,7 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 <div id="iniCuerpo"></div>
 <div class="iniBtns"><button type="button" class="b alt" id="iniAtras">‹ Atrás</button><button type="button" class="b" id="iniSig">Siguiente ›</button></div>
 </div>
-<button id="fab" data-ir="voz" aria-label="Volver a hablar con Lola"><span data-pj="lolaMini"></span><b>Apuntar</b></button>
+<button id="fab" data-ir="voz" aria-label="Apuntar con Lola"><span data-pj="lolaMini"></span><b>Apuntar</b></button>
 <div id="msg" role="status"></div>
 
 <script>
@@ -992,7 +1019,7 @@ async function cargaPersonas(){
 async function abreBase(b,txt){
   base=b;estTxt=txt;await cargaPersonas();await cargar(scope(b,actual),txt);
   const p=personas.find(x=>x.id===actual);if(!p||p.nombre!==ficha.nombre)guardaPersona(actual,ficha.nombre);else pintaPersonas();
-  preguntaQuien();
+  preguntaQuien();casa.lista=true;
 }
 // Al abrir la app con dos o más personas: un botón grande para cada una
 function preguntaQuien(){
@@ -1182,7 +1209,7 @@ function pintarVista(vista){
   $('listaMeds').innerHTML=meds.length?meds.map((m,i)=>`<div class="dose"><div><b>${pildora(m,i)} ${esc(m.nombre)}</b><small>${esc(m.dosis||'')}${m.hora?' · a las '+esc(m.hora):''} · ${FR.filter(f=>medFr(m).includes(f[0])).map(f=>f[1]).join(', ')}</small></div><button class="b alt" data-delmed="${esc(m.id)}">Quitar</button></div>`).join(''):'<p class="note">Todavía no hay medicamentos.</p>';
 
   }else if(vista==='hist'){
-    ordenHist=[...entries].sort((a,b)=>b.ts-a.ts);
+    ordenHist=entries.filter(gFiltra).sort((a,b)=>b.ts-a.ts);
     $('tabla').replaceChildren();masRegistros();draw();
   }
 }
@@ -1191,9 +1218,9 @@ function masRegistros(){
   const todas=ordenHist.slice(mostrados,mostrados+50);
   mostrados+=todas.length;
   const html=todas.length?todas.map(e=>{
-    const det=e.tipo==='lectura'?[e.pulso!=null&&'Pulso '+e.pulso,e.oxi!=null&&'O₂ '+e.oxi+'%',e.sis!=null&&'Tensión '+e.sis+'/'+(e.dia??'–'),e.glu!=null&&'Azúcar '+e.glu,e.ins!=null&&'Insulina '+e.ins+' u'].filter(Boolean).join(' · '):e.franja?'Pastillero de '+frN(e.franja)+': '+(e.meds||[]).map(medN).join(', '):medN(e.med)+(e.hora?' ('+e.hora+')':'');
-    return `<tr><td data-l="Fecha">${esc(fmt(e.ts))}</td><td data-l="Tipo">${e.tipo==='lectura'?'Medición':'Toma'}</td><td data-l="Detalle">${esc(det)}</td><td data-l="Nota">${esc(e.nota||'')}</td><td data-l=""><button data-del="${esc(e.id)}">Borrar</button></td></tr>`}).join('')
-    :'<tr><td colspan="5">Sin registros todavía.</td></tr>';
+    const det=e.tipo==='lectura'?[e.pulso!=null&&gVe('pulso')&&'Pulso '+e.pulso,e.oxi!=null&&gVe('oxi')&&'Oxígeno '+e.oxi+'%',e.sis!=null&&gVe('ten')&&'Tensión '+e.sis+'/'+(e.dia??'–'),e.glu!=null&&gVe('glu')&&'Azúcar '+e.glu,e.ins!=null&&gVe('ins')&&'Insulina '+e.ins+' u'].filter(Boolean).join(' · '):e.franja?'Pastillero de '+frN(e.franja)+': '+(e.meds||[]).map(medN).join(', '):medN(e.med)+(e.hora?' ('+e.hora+')':'');
+    return `<tr><td data-l="Fecha">${esc(fmt(e.ts))}</td><td data-l="Tipo">${e.tipo==='lectura'?'Medición':'Toma'}</td><td data-l="Detalle">${esc(det)}</td><td data-l="Nota">${esc(e.nota||'')}</td><td data-l="">${gTiene(e).every(gVe)?`<button data-del="${esc(e.id)}">Borrar</button>`:""}</td></tr>`}).join('')
+    :'<tr><td colspan="5">'+(gVer.size?'No hay registros de esto.':'Sin registros todavía.')+'</td></tr>';
   $('tabla').insertAdjacentHTML('beforeend',html);
   $('masHist').hidden=mostrados>=ordenHist.length;
   $('masHist').textContent='Ver más registros ('+mostrados+' de '+ordenHist.length+')';
@@ -1208,6 +1235,15 @@ const G_MED=[
   {id:'pulso',n:'Pulsaciones',u:'por minuto',s:[['pulso','Pulsaciones','--gPul']]}];
 const G_PER=[['dia','Día'],['semana','Semana'],['mes','Mes'],['anio','Año']];
 const G_NOM={dia:'del día',semana:'de la semana',mes:'del mes',anio:'del año'};
+// Qué se quiere ver: vacío = todo
+const G_VER=[['ten','Tensión'],['glu','Azúcar'],['ins','Insulina'],['oxi','Oxígeno'],['pulso','Pulso'],['pas','Pastillas']],gVer=new Set();
+const gVe=k=>!gVer.size||gVer.has(k);
+const gTiene=e=>e.tipo==='toma'?['pas']:[e.sis!=null&&'ten',e.glu!=null&&'glu',e.ins!=null&&'ins',e.oxi!=null&&'oxi',e.pulso!=null&&'pulso'].filter(Boolean);
+const gFiltra=e=>!gVer.size||gTiene(e).some(gVe);
+function gPintaVer(){$('gVer').innerHTML='<button type="button" data-ver="" aria-pressed="'+!gVer.size+'">Todo</button>'+G_VER.map(([k,n])=>'<button type="button" data-ver="'+k+'" aria-pressed="'+gVer.has(k)+'">'+n+'</button>').join('')}
+$('gVer').addEventListener('click',e=>{const b=e.target.closest('[data-ver]');if(!b)return;const k=b.dataset.ver;
+  if(!k)gVer.clear();else{gVer.has(k)?gVer.delete(k):gVer.add(k);if(gVer.size===G_VER.length)gVer.clear()}
+  mostrados=0;vistasPendientes.add('hist');pintarVista('hist');$('gVer').querySelector('[data-ver="'+k+'"]').focus({preventScroll:true})});
 let gPer='dia',gFecha=new Date(),gPuntos={};
 const gNum=(v,k)=>v==null?'–':(k==='ins'?Math.round(v*10)/10:Math.round(v)).toLocaleString('es-ES');
 const gMedia=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
@@ -1257,11 +1293,12 @@ function gDibuja(m,D){
 }
 const gTotal=(m)=>m.suma?(gPer==='dia'?'Total del día':'Media al día'):'Media '+G_NOM[gPer];
 function draw(){
-  const caja=$('graficas');if(!caja||!$('hist').classList.contains('on')||!caja.clientWidth)return;
+  const caja=$('graficas');if(!caja||!$('hist').classList.contains('on'))return;
   const [a,b]=gRango(gPer,gFecha),ahora=Date.now();gPuntos={};
   $('gPer').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.per===gPer));
+  gPintaVer();const soloPas=gVer.size===1&&gVer.has('pas');$('gPer').hidden=soloPas;$('gNav').hidden=soloPas;caja.hidden=soloPas;if(soloPas)return;
   $('gTit').textContent=gTitulo(a,b);$('gSig').disabled=+b>ahora;
-  const hay=G_MED.filter(m=>entries.some(e=>e.tipo==='lectura'&&m.s.some(s=>e[s[0]]!=null)));
+  const hay=G_MED.filter(m=>gVe(m.id)&&entries.some(e=>e.tipo==='lectura'&&m.s.some(s=>e[s[0]]!=null)));
   caja.innerHTML=hay.length?hay.map(m=>{
     const D=m.s.map(s=>gDatos(gPer,gFecha,s[0],m.suma)),d=D[0],k=m.s[0][0],v=x=>D.map((q,i)=>gNum(q[x],m.s[i][0])).join(' / ');
     if(!D.some(q=>q.cuantas))return `<div class="card gC"><h3>${m.n}</h3><p class="gNada">Sin mediciones ${G_NOM[gPer]}.</p></div>`;
@@ -1269,7 +1306,7 @@ function draw(){
 ${m.s.length>1?'<p class="gLey">'+m.s.map(s=>`<span><i style="background:var(${s[2]})"></i>${s[1]}</span>`).join('')+'</p>':''}
 ${gDibuja(m,D)}<p class="gLee" data-gl="${m.id}" aria-live="polite">Toca la gráfica para ver cada número</p>
 <p class="gExt"><span>Más baja<b>${v('min')}</b></span><span>Más alta<b>${v('max')}</b></span><span>${m.suma?'Pinchazos':'Mediciones'}<b>${Math.max(...D.map(q=>q.cuantas))}</b></span></p></div>`}).join('')
-    :'<div class="card gC"><p class="gNada">Aquí saldrán tus gráficas cuando apuntes la primera medida.</p></div>';
+    :'<div class="card gC"><p class="gNada">'+(gVer.size?'Todavía no hay nada apuntado de esto.':'Aquí saldrán tus gráficas cuando apuntes la primera medida.')+'</p></div>';
 }
 function gLee(svg,i){
   const id=svg.dataset.g,P=gPuntos[id],m=G_MED.find(x=>x.id===id),q=P?.[i];if(!q)return;svg.dataset.i=i;
@@ -1579,7 +1616,7 @@ const CASA={
   oxi:{pj:'gota',tit:'Dime tu oxígeno',ej:'Por ejemplo: «noventa y seis»'},
   libre:{pj:'lola',tit:'Dime qué te has medido',ej:'Por ejemplo: «azúcar ciento diez»'}
 };
-const casa={paso:'saludo',k:null,falta:null,datos:{},tok:0,silencio:0,fallos:0,ultimo:null,sinPulso:false,sinIns:false,cola:[],suelto:null,oido:''};
+const casa={paso:'saludo',k:null,falta:null,datos:{},tok:0,silencio:0,fallos:0,ultimo:null,sinPulso:false,sinIns:false,cola:[],suelto:null,oido:'',lista:false,suena:false,toca:null};
 const casaQuieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('quieto');
 const casaPausa=ms=>new Promise(r=>setTimeout(r,ms));
 const casaPregunta='¿Qué quieres apuntar?';
@@ -1588,7 +1625,7 @@ function casaCalla(){decirTok++;hablandoL=false;document.body.classList.remove('
 // Lola habla y mueve la boca. Termina siempre (aunque el móvil no deje sonar la voz)
 function casaDice(txt,max=12000,k='lola'){
   casaCalla();const t=decirTok;$('resp').textContent=txt;
-  const suena=aj.voz!=='no'&&navigator.userActivation?.hasBeenActive!==false;
+  const suena=aj.voz!=='no'&&(casa.suena||navigator.userActivation?.hasBeenActive!==false);
   hablandoL=true;document.body.classList.add('habla');pinta();
   return Promise.race([suena?hablar(txt,k):casaPausa(Math.min(2600,500+txt.length*40)),casaPausa(max)]).catch(()=>{}).then(()=>{
     if(t!==decirTok)return false;hablandoL=false;document.body.classList.remove('habla');pinta();return true});
@@ -1604,13 +1641,26 @@ function casaMueve(cambia){
 function casaPaso(p){casa.paso=p;$('casa').dataset.paso=p}
 async function casaSaluda(){
   const tok=++casa.tok;dict?.cancelar?.();estadoMic(false);casaCierraPanel();casaPaso('saludo');casa.ultimo=null;$('casaHecho').hidden=true;casaTexto();
-  while(!$('ini').hidden||!$('quien').hidden){await casaPausa(250);if(tok!==casa.tok)return}
+  // un solo saludo: espera a que estén los datos, a que acabe la conversación del principio y a que se vea la pantalla
+  const c=$('casa'),espera=()=>!casa.lista||!$('ini').hidden||!$('quien').hidden||document.hidden;casa.toca=null;c.classList.remove('tocame');c.classList.add('espera');
+  do{await casaPausa(60);if(tok!==casa.tok)return}while(espera());
+  // el móvil no deja sonar nada hasta el primer toque: si es así, Lola espera a que la toquen y entonces saluda con su voz
+  if(aj.voz!=='no'&&navigator.userActivation?.hasBeenActive===false&&!casa.suena)casa.suena=!!await window.vozLola?.permitido?.();
+  if(tok!==casa.tok)return;c.classList.remove('espera');
+  if(aj.voz!=='no'&&navigator.userActivation?.hasBeenActive===false&&!casa.suena){
+    $('resp').textContent='Tócame para empezar';c.classList.add('tocame');vidaEntra($('mic'));tinte();
+    await new Promise(r=>casa.toca=r);if(tok!==casa.tok)return;c.classList.remove('tocame');
+    $('resp').textContent=saludo();ponCara('ok',2600);
+    await Promise.all([casaDice(saludo(),4500),casaPausa(1500)]);
+    if(tok===casa.tok&&casa.paso==='saludo')casaElige(casaPregunta,true);return;
+  }
   $('resp').textContent=saludo();ponCara('ok',2600);vidaEntra($('mic'));tinte();
   await Promise.all([casaDice(saludo(),3600),casaPausa(2300)]);
   if(tok===casa.tok&&casa.paso==='saludo')casaElige(casaPregunta,true);
 }
 // Enseña las 4 opciones. Si hay frase, Lola la dice
 function casaElige(frase,habla){
+  casa.toca=null;$('casa').classList.remove('espera','tocame');
   casa.tok++;casa.k=null;casa.datos={};casa.falta=null;dict?.cancelar?.();estadoMic(false);casaCierraPanel();casaPinta();setTimeout(tinte,0);
   const antes=casa.paso;
   casaMueve(()=>casaPaso('elige'));
@@ -1735,6 +1785,7 @@ $('dicVolver').addEventListener('click',casaVuelve);
 $('dicNo').addEventListener('click',()=>{casa.tok++;casaCalla();dict?.cancelar?.();estadoMic(false);casaSinEso()});
 $('hechoMal').addEventListener('click',()=>{const u=casa.ultimo;if(!u)return;casa.ultimo=null;$('casaHecho').hidden=true;if(borrar('e',u.id,''))casaAbre(u.k,$('hechoMal'))});
 $('opc').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||casa.paso!=='elige')return;b.dataset.op==='pas'?casaPastillas(b):casaAbre(b.dataset.op,b)});
+$('casa').addEventListener('click',e=>{if(!casa.toca)return;e.stopPropagation();const r=casa.toca;casa.toca=null;r()},true);
 // Tocar a Lola: si está saludando, pasa a las opciones; si no, escucha cualquier medida
 function casaLola(){if(casa.paso==='saludo')casaElige(casaPregunta,true);else if(casa.paso==='elige')casaAbre('libre',$('mic'));return true}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&casa.paso==='escucha'&&casa.k!=='pas'){casaSale();casaCalla();casaElige()}});
@@ -2810,7 +2861,7 @@ function abreIni(){iniConv=null;iniMudo=0;iniSinMic=false;est='hola';eco='';pila
 async function cierraIni(hecho){
   iniTok++;capturaVoz=null;try{dict?.stop?.()?.catch?.(()=>{})}catch{}tts?.stop?.();window.vozLola?.parar?.();
   ficha.listo=hecho||ficha.listo;ficha.visto=true;$('ini').hidden=true;document.body.classList.remove('inicio');
-  pintaFicha();render();ir('voz');casaSaluda();
+  pintaFicha();render();ir('voz');casaElige(casaPregunta,true);
   try{await store?.put('p',ficha)}catch{}
 }
 $('iniSig').addEventListener('click',()=>{if(est==='fin'){cierraIni(true);return}const v=$('iniResp')?.value.trim();if(!v){aviso('Contéstame con un botón.');return}responde(v)});
@@ -2839,7 +2890,7 @@ async function cargar(s,txt){
       ficha={...FICHA0,nombre:txtOk(p.nombre,30),alergias:txtOk(p.alergias,120),medico:txtOk(p.medico,80),enfermedades:Array.isArray(p.enfermedades)?p.enfermedades.filter(x=>typeof x==='string').slice(0,12).map(x=>x.slice(0,40)):[],mide:Array.isArray(p.mide)?p.mide.filter(x=>['ten','oxi','glu'].includes(x)):[],horas:hh,listo:p.listo===true,visto:p.visto===true};pintaFicha();if(!hablandoL&&$('conf').hidden)casaTexto()}
   }catch{$('estado').textContent='No se pudieron cargar los datos guardados.'}
   render();
-  if(actual==='yo'&&!ficha.visto&&!ficha.listo&&!localStorage.getItem('sd_ini'))setTimeout(()=>{if($('ini').hidden&&$('conf').hidden&&$('quien').hidden){try{localStorage.setItem('sd_ini','1')}catch{}abreIni()}},600);
+  if(actual==='yo'&&!ficha.visto&&!ficha.listo&&!localStorage.getItem('sd_ini'))setTimeout(()=>{if($('ini').hidden&&$('conf').hidden&&$('quien').hidden){try{localStorage.setItem('sd_ini','1')}catch{}abreIni()}},0);
 }
 // Si algo quedó guardado solo en este navegador, se pasa a la cuenta privada y se borra de aquí
 async function migrar(s){
@@ -2859,7 +2910,7 @@ $('fFicha').addEventListener('submit',async e=>{e.preventDefault();
   ficha={...ficha,nombre:$('fiNombre').value.trim().slice(0,30),alergias:$('fiAlergias').value.trim().slice(0,120),medico:$('fiMedico').value.trim().slice(0,80),enfermedades:$('fiEnf').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>x.slice(0,40))};
   pintaFicha();casaTexto();
   try{await store?.put('p',ficha);aviso(ficha.nombre?'¡Hecho, '+ficha.nombre+'! Ficha guardada.':'Ficha guardada.')}catch{aviso('No se pudo guardar. Revisa la conexión.')}});
-$('ajCopiar').addEventListener('click',()=>$('copiar').click());
+$('ajCopiar').addEventListener('click',()=>$('excel').click());
 $('probarVoz').addEventListener('click',()=>{if(aj.voz==='no'){aviso('Lola está en silencio. Elige «Habla en voz alta».');return}decir('¡Hola'+(ficha.nombre?', '+ficha.nombre:'')+'! Así es como te hablo. ¿Te gusta?')});
 async function borrarTodo(b){
   if(!b.dataset.seguro){b.dataset.seguro='1';b.textContent='¿Seguro? Pulsa otra vez para borrarlo todo';setTimeout(()=>{delete b.dataset.seguro;b.textContent='Borrar todos mis datos'},6000);return}
@@ -2895,6 +2946,6 @@ render();
 </script>
 <script src="diccionario.js"></script>
 <script src="voz-lola.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;const b=document.body,rec=()=>{if(/\b(charla|escucha|habla|confirma)\b/.test(b.className))return setTimeout(rec,2000);location.reload()};rec()});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;/* la página ya llega nueva de internet: solo se recarga si es vieja, y con la app fuera de la vista */fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v24"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
