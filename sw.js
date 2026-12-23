@@ -1,9 +1,10 @@
 // Permite abrir la app sin conexión (la app entera ocupa muy poco).
-const CACHE = "lola-v15";
-const VOZ = Array.from({length:56},(_,i)=>"voz-lola/"+String(i+1).padStart(2,"0")+".mp3");
+const CACHE = "lola-v18";
+const VOZ = Array.from({length:83},(_,i)=>"voz-lola/"+String(i+1).padStart(2,"0")+".mp3").concat(Array.from({length:111},(_,i)=>"voz-lola/n"+String(i+1).padStart(2,"0")+".mp3"),["c01","c02","c03","c04","c05","c06","g01","g02","g03","a01","a02","a03","p01","p02","p03","p04","p05"].map(n=>"voz-lola/"+n+".mp3"));
+const PELO = ["lola","corazon","gota","azucar","pastilla","hoja","b-nar","b-roj","b-azu","b-ama","b-ver"].map(n=>"munecos/"+n+".webp");
 const BASE = ["./", "index.html", "proteccion.js", "diccionario.js", "voz-lola.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
-self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE.concat(VOZ))).then(()=>self.skipWaiting())); });
+self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASE.concat(PELO,VOZ))).then(()=>self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
   // Borra las copias antiguas (también las voces y el dictado que ya no se usan, para liberar espacio)
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^lola-v[0-9]+/.test(k) && k !== CACHE).map((k) => caches.delete(k)))));
