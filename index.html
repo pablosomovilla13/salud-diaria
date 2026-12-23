@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-/4dpEg9N3EbQFL+i+C2MzHlyL/9zDYSmQCce9yjxEdw=' 'sha256-jIXB/OpDrkzroMTjSWdqD39STFdX64u8Vt3AXy+h4o4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-D/5ipH6nJIBHzYJ0Dr1IncaVz1Ux6SzKvVniw4GX2I8=' 'sha256-5iuyWR7Ljmz8IApPfgGANFDIZYlgKzL+G8nsy31GeVc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -584,23 +584,23 @@ body #fab b{display:none}
 body #fab svg{width:104px!important;height:104px!important;margin:-26px -8px 0;flex:none;display:block}
 body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ffb566 72%,var(--c) 96%)!important}
 /* Citas médicas */
-#ciNueva{--s:#064a43;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;margin:0 0 24px;border:0;border-radius:26px;background:#0b7a6e;color:#fff;font:800 25px "Baloo 2",sans-serif;box-shadow:0 7px 0 var(--s);transition:transform .12s,box-shadow .12s}
+#ciNueva{--s:#c48a00;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;margin:0 0 24px;border:0;border-radius:26px;background:#ffc62b;color:#3d2a00;font:800 25px "Baloo 2",sans-serif;box-shadow:0 7px 0 var(--s);transition:transform .12s,box-shadow .12s}
 #ciNueva:active{transform:translateY(6px);box-shadow:0 1px 0 var(--s)}#ciNueva svg{width:30px;height:30px}
-#ciProx{margin-bottom:20px;border:3px solid #0b7a6e}#ciProx small{display:block;font-size:17px;font-weight:700}#ciProx b{display:block;font:800 28px/1.15 "Baloo 2",sans-serif;overflow-wrap:anywhere}#ciProx span{font-size:19px;font-weight:700;overflow-wrap:anywhere}
+#ciProx{margin-bottom:20px;border:3px solid #ffc62b}#ciProx small{display:block;font-size:17px;font-weight:700}#ciProx b{display:block;font:800 28px/1.15 "Baloo 2",sans-serif;overflow-wrap:anywhere}#ciProx span{font-size:19px;font-weight:700;overflow-wrap:anywhere}
 #ciCal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:18px}
 #ciCal i{font:800 17px/32px Nunito,sans-serif;text-align:center;opacity:.8}
 #ciCal button{min-width:0;padding:0;height:50px;border:2px solid transparent;border-radius:14px;background:var(--card);color:var(--ink);font:800 20px "Baloo 2",sans-serif}
-#ciCal .hoy{border-color:#1f8f82}#ciCal .con{background:#0b7a6e;color:#fff}
+#ciCal .hoy{border-color:#d99b00}#ciCal .con{background:#ffc62b;color:#3d2a00}
 #ciCal [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:-1px}
-#ciDia .card{margin-bottom:22px}#ciDia h3,#ciTit{margin:0 0 8px;font-size:23px}#ciDia p,#ciLista p{font-size:18px}#ciDia .card>.b{width:100%;min-height:58px;margin-top:12px;background:#0b7a6e;font-size:20px}
+#ciDia .card{margin-bottom:22px}#ciDia h3,#ciTit{margin:0 0 8px;font-size:23px}#ciDia p,#ciLista p{font-size:18px}#ciDia .card>.b{width:100%;min-height:58px;margin-top:12px;font-size:20px}
 .ciC{padding:14px 0;border-bottom:2px solid var(--line)}.ciT b{display:block;font:800 23px/1.2 "Baloo 2",sans-serif;overflow-wrap:anywhere}.ciT span{font-size:18px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 .ciB{display:flex;gap:10px;margin-top:10px}.ciB .b{flex:1;font-size:18px}
 #ciViejas{margin-top:22px}#ciViejas summary{min-height:48px;font:800 20px/48px "Baloo 2",sans-serif;cursor:pointer}
 #ciF{box-sizing:border-box;width:min(520px,100vw);max-width:none;max-height:100dvh;margin:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border:0;border-radius:28px;background:var(--bg,Canvas);color:var(--ink);overflow:auto}
 #ciF::backdrop{background:rgba(8,16,32,.6)}
 #ciF h2{margin:0 0 12px;font:800 29px "Baloo 2",sans-serif}
-#ciMic{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:10px 18px;border:0;border-radius:24px;background:#0b7a6e;color:#fff;font:800 20px/1.2 Nunito,sans-serif;text-align:left;box-shadow:0 6px 0 #064a43}#ciMic[hidden]{display:none}
-#ciMic svg{flex:none;width:38px;height:38px}#ciMic[data-estado=oye]{background:#c22336;box-shadow:0 6px 0 #7d1220}#ciMic[data-estado=oye] svg{animation:llama 1s ease-in-out infinite}
+#ciMic{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:10px 18px;border:0;border-radius:24px;background:#ffc62b;color:#3d2a00;font:800 20px/1.2 Nunito,sans-serif;text-align:left;box-shadow:0 6px 0 #c48a00}#ciMic[hidden]{display:none}
+#ciMic svg{flex:none;width:38px;height:38px}#ciMic[data-estado=oye]{background:#c22336;color:#fff;box-shadow:0 6px 0 #7d1220}#ciMic[data-estado=oye] svg{animation:llama 1s ease-in-out infinite}
 #ciOido{min-height:24px;margin:14px 0 8px;font-size:17px;font-weight:700;overflow-wrap:anywhere}
 #ciF label{display:block;margin-bottom:12px;font:800 18px Nunito,sans-serif}
 #ciF input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:56px;margin-top:5px;padding:8px 12px;border:2px solid light-dark(#7a8699,#8b98ad);border-radius:16px;background:var(--card);color:var(--ink);font:700 20px Nunito,sans-serif}
@@ -613,7 +613,22 @@ body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ff
 #usuD{box-sizing:border-box;width:min(440px,calc(100vw - 32px));margin:auto;padding:24px 20px;border:0;border-radius:26px;background:var(--bg,Canvas);color:var(--ink)}#usuD::backdrop{background:rgba(8,16,32,.6)}
 #usuD h2{margin:0;font:800 28px/1.2 "Baloo 2",sans-serif;overflow-wrap:anywhere}#usuD p{font-size:19px;line-height:1.4}#usuD .b{width:100%;min-height:64px;margin-top:12px;font-size:21px}#usuNo{background:#1c6410}#usuSi{background:#b3263b}
 /* Aviso de cita al saludar */
-#casa.avisa[data-paso=saludo] .burb{font-size:clamp(22px,6.2vw,28px)!important;line-height:1.25;border-color:#0b7a6e;animation:none}
+#casa.avisa[data-paso=saludo] .burb{font-size:clamp(22px,6.2vw,28px)!important;line-height:1.25;border-color:#ffc62b;animation:none}
+
+body[data-scr=citas] #menuBtn{color:#3d2a00}#citas .cab p,.mi[data-ir=citas] small{opacity:1}
+#ciNueva{padding:8px 16px;line-height:1.1}#ciNueva svg{flex:none}#ciTit[hidden],#ciLista[hidden]{display:none}
+/* Día y hora: una debajo de otra; algunos móviles (iPhone) no respetan el ancho de estas casillas si no se les quita su aspecto propio */
+.ciDos{grid-template-columns:minmax(0,1fr);gap:0}.ciDos label{min-width:0}
+#ciF input[type=date],#ciF input[type=time]{-webkit-appearance:none;appearance:none;max-width:100%;height:56px;line-height:normal;text-align:left}
+#ciF input::-webkit-date-and-time-value{text-align:left;margin:0}
+
+/* Citas: una pregunta cada vez */
+#ciF [hidden]{display:none!important}#ciF h2{font-size:23px;margin-bottom:6px}
+#ciP{margin:0;font:800 clamp(30px,8.6vw,38px)/1.12 "Baloo 2",sans-serif}#ciEj{margin:6px 0 16px;font-size:19px;font-weight:700}
+#ciMic{min-height:92px;font-size:22px}#ciMic svg{width:46px;height:46px}#ciOido:empty{display:none}
+#ciRes{margin:18px 0 0;padding:0;list-style:none}#ciRes li{display:flex;gap:10px;padding:9px 0;border-top:2px solid var(--line);font:800 23px/1.25 "Baloo 2",sans-serif;overflow-wrap:anywhere}#ciRes li:before{content:"✓";color:light-dark(#1c6410,#7ed66f)}
+#ciOk{width:100%;min-height:72px;margin-top:16px;font-size:25px}.ciPie{grid-template-columns:1fr 1fr;margin-top:14px}.ciPie .b{min-height:60px;padding:6px 10px;font-size:19px}
+#ciProx{border:0}#ciProx.hay{border:3px solid #ffc62b}#ciProx p{margin:0;font-size:20px;font-weight:700}#ciProx .ciC{padding:0;border:0}#ciProx .ciT b{font-size:29px}#ciProx .ciT span{font-size:20px}
 </style>
 </head>
 <body>
@@ -627,7 +642,7 @@ body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ff
 <button class="mi" data-ir="hoy" style="background:var(--roj)"><span data-pj="corazon"></span><span>Hoy<small>Tus constantes del día</small></span></button>
 <button class="mi" data-ir="meds" style="background:var(--ver)"><span data-pj="pastilla"></span><span>Medicamentos<small>Tu pastillero</small></span></button>
 <button class="mi" data-ir="hist" style="background:var(--azu)"><span data-pj="gota"></span><span>Historial<small>Todo lo apuntado</small></span></button>
-<button class="mi" data-ir="citas" style="background:#0b7a6e"><span data-pj="azucar"></span><span>Citas<small>Tu calendario de médicos</small></span></button>
+<button class="mi" data-ir="citas" style="background:#ffc62b;color:#3d2a00"><span data-pj="azucar"></span><span>Citas<small>Tu calendario de médicos</small></span></button>
 <section class="personas" aria-label="Personas que usan la app"><h3>¿Quién usa la app?</h3><div id="personas"></div></section>
 <div class="pieMenu"><p class="note" id="estado">Cargando datos…</p><button class="tuerca" type="button" data-ir="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </nav>
@@ -730,14 +745,14 @@ body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ff
 <button class="b alt" type="button" id="cajonCerrar">Cerrar</button></div></div>
 
 <section class="scr" id="citas">
-<div class="cab" style="background:#0b7a6e"><div class="w"><span data-pj="azucar"></span><div><h2>Citas</h2><p>Tu calendario de médicos</p></div></div></div>
+<div class="cab" style="background:#ffc62b;color:#3d2a00"><div class="w"><span data-pj="azucar"></span><div><h2>Citas</h2><p>Tu calendario de médicos</p></div></div></div>
 <div class="w cuerpo">
-<button type="button" id="ciNueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Apuntar una cita</button>
-<div class="card" id="ciProx" hidden></div>
+<button type="button" id="ciNueva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg><span id="ciNuevaT">Apuntar una cita</span></button>
+<div class="card" id="ciProx"></div>
 <div class="gNav"><button type="button" id="ciAnt" aria-label="Mes anterior">‹</button><h3 id="ciMes" aria-live="polite"></h3><button type="button" id="ciSig" aria-label="Mes siguiente">›</button></div>
 <div id="ciCal"></div>
 <div id="ciDia" aria-live="polite"></div>
-<h3 id="ciTit">Próximas citas</h3>
+<h3 id="ciTit">Más citas</h3>
 <div id="ciLista"></div>
 <details id="ciViejas" hidden><summary>Citas pasadas</summary><div id="ciPasadas"></div></details>
 </div>
@@ -745,13 +760,21 @@ body #fab{background:radial-gradient(circle at 50% 40%,#fff6e6 0,#ffe3bd 48%,#ff
 <dialog id="ciF" aria-labelledby="ciFT">
 <form id="ciForm" novalidate>
 <h2 id="ciFT"></h2>
+<div id="ciHab">
+<p id="ciP" aria-live="polite"></p><p id="ciEj"></p>
 <button type="button" id="ciMic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="13" rx="3.5" fill="currentColor"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500V22M8.5 22h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="ciEst" role="status"></span></button>
 <p id="ciOido"></p>
-<label>¿Con quién?<input id="ciQ" maxlength="60" autocomplete="off" placeholder="Cardiólogo, análisis…"></label>
-<div class="ciDos"><label>Día<input id="ciD" type="date"></label><label>Hora<input id="ciH" type="time"></label></div>
-<label>Lugar o nota<input id="ciL" maxlength="80" autocomplete="off" placeholder="Si quieres"></label>
+<ul id="ciRes"></ul>
+</div>
+<div id="ciCampos">
+<label>¿Con quién?<input id="ciQ" maxlength="60" autocomplete="off" placeholder="Por ejemplo: cardiólogo"></label>
+<label>Día<input id="ciD" type="date"></label>
+<label>Hora<input id="ciH" type="time"></label>
+<label>Lugar<input id="ciL" maxlength="80" autocomplete="off" placeholder="Si quieres"></label>
+</div>
 <p id="ciMal" role="alert"></p>
-<div class="ciPie"><button type="button" class="b alt" id="ciNo">Cancelar</button><button type="submit" class="b" id="ciOk">Guardar</button></div>
+<button type="submit" class="b" id="ciOk">Guardar</button>
+<div class="ciPie"><button type="button" class="b alt" id="ciNo">Cancelar</button><button type="button" class="b alt" id="ciModo">Escribirlo</button></div>
 </form>
 </dialog>
 <section class="scr" id="meds">
@@ -2089,7 +2112,7 @@ function tinte(){
 }
 /* ---------- Citas médicas: calendario, lista y apuntar hablando o escribiendo ----------
    Se guardan en el móvil, separadas para cada usuario, como el resto de datos. */
-let citas=[],ciMesV=null,ciDiaV='',ciEdita=null,ciTok=0;
+let citas=[],ciMesV=null,ciDiaV='',ciEdita=null,ciTok=0,ciPen={},ciFalta='q',ciSinH=false,ciFallos=0;
 const CI_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const ciFecha=f=>new Date(f+'T12:00:00');
 const ciFechaOk=f=>/^\d{4}-\d\d-\d\d$/.test(f||'')&&!isNaN(ciFecha(f))&&dia(ciFecha(f))===f;
@@ -2110,44 +2133,53 @@ function citasPinta(){
   if(!$('citas').classList.contains('on'))return;
   const hoy=new Date(),hs=dia(hoy),M=ciMesV||=new Date(hoy.getFullYear(),hoy.getMonth(),1),y=M.getFullYear(),m=M.getMonth();
   const fut=citas.filter(c=>!ciPasada(c)).sort(ciOrden),pas=citas.filter(ciPasada).sort(ciOrden).reverse(),p=fut[0];
-  $('ciProx').hidden=!p;if(p)$('ciProx').innerHTML='<small>Tu próxima cita</small><b>'+esc(p.q)+'</b><span>'+esc(ciCap(ciLarga(p.f)))+(p.h?', a las '+esc(p.h):'')+(p.l?'<br>'+esc(p.l):'')+'</span>';
+  $('ciProx').innerHTML=p?'<small>Tu próxima cita</small>'+ciFila(p,true):'<p>No tienes citas apuntadas.</p>';$('ciProx').classList.toggle('hay',!!p);
   $('ciMes').textContent=ciCap(CI_MES[m])+' '+y;
   let h=['L','M','X','J','V','S','D'].map(x=>'<i aria-hidden="true">'+x+'</i>').join('')+'<i></i>'.repeat((M.getDay()+6)%7);
   for(let d=1,n=new Date(y,m+1,0).getDate();d<=n;d++){const f=dia(new Date(y,m,d)),k=citas.filter(c=>c.f===f).length;
     h+='<button type="button" data-cd="'+f+'" class="'+(k?'con':'')+(f===hs?' hoy':'')+'" aria-pressed="'+(f===ciDiaV)+'" aria-label="'+d+' de '+CI_MES[m]+(f===hs?', hoy':'')+(k?', '+k+(k>1?' citas':' cita'):'')+'">'+d+'</button>'}
   $('ciCal').innerHTML=h;
-  const del=ciDiaV?citas.filter(c=>c.f===ciDiaV).sort(ciOrden):[];
-  $('ciDia').innerHTML=ciDiaV?'<div class="card"><h3>'+esc(ciCap(ciLarga(ciDiaV)))+'</h3>'+(del.map(c=>ciFila(c)).join('')||'<p>No hay ninguna cita.</p>')+'<button type="button" class="b" data-cn="'+ciDiaV+'">Apuntar una cita este día</button></div>':'';
-  $('ciLista').innerHTML=fut.length?fut.map(c=>ciFila(c,true)).join(''):'<p>No tienes citas apuntadas.</p>';
-  $('ciViejas').hidden=!pas.length;$('ciPasadas').innerHTML=pas.slice(0,100).map(c=>ciFila(c,true)).join('');
+  const del=ciDiaV?citas.filter(c=>c.f===ciDiaV).sort(ciOrden):[];if(!del.length)ciDiaV='';
+  $('ciDia').innerHTML=ciDiaV?'<div class="card"><h3>'+esc(ciCap(ciLarga(ciDiaV)))+'</h3>'+del.map(c=>ciFila(c)).join('')+'</div>':'';
+  const mas=fut.slice(1);$('ciTit').hidden=$('ciLista').hidden=!!ciDiaV||!mas.length;
+  $('ciLista').innerHTML=mas.map(c=>ciFila(c,true)).join('');
+  $('ciViejas').hidden=!pas.length||!!ciDiaV;$('ciPasadas').innerHTML=pas.slice(0,100).map(c=>ciFila(c,true)).join('');
 }
 const ciMueve=n=>{const a=ciMesV||new Date();ciMesV=new Date(a.getFullYear(),a.getMonth()+n,1);ciDiaV='';citasPinta()};
 $('ciAnt').addEventListener('click',()=>ciMueve(-1));$('ciSig').addEventListener('click',()=>ciMueve(1));
 $('citas').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='ciNueva')ciAbre({},true);
-  else if(d.cn)ciAbre({f:d.cn},true);
-  else if(d.cd){ciDiaV=ciDiaV===d.cd?'':d.cd;citasPinta();$('ciCal').querySelector('[data-cd="'+d.cd+'"]').focus({preventScroll:true})}
+  else if(d.cd){ // un día con cita la enseña; un día libre sirve para apuntar una
+    if(citas.some(c=>c.f===d.cd)){ciDiaV=ciDiaV===d.cd?'':d.cd;citasPinta();$('ciCal').querySelector('[data-cd="'+d.cd+'"]').focus({preventScroll:true});if(ciDiaV)$('ciDia').scrollIntoView({block:'nearest'})}
+    else if(d.cd<dia(new Date()))aviso('Ese día ya ha pasado.');else ciAbre({f:d.cd},true)}
   else if(d.ci){const c=citas.find(x=>x.id===d.ci);if(c)ciAbre(c,false,c.id)}
   else if(d.cx){const c=citas.find(x=>x.id===d.cx),quien=actual;if(c&&ciEscribe([],c.id))aviso('Cita borrada.',()=>{if(quien===actual)ciEscribe([c])})}
 });
 /* ---- Ventana para apuntar ---- */
 function ciPon(x){if(x.q)$('ciQ').value=x.q;if(x.f)$('ciD').value=x.f;if(x.h)$('ciH').value=x.h;if(x.l)$('ciL').value=x.l}
 function ciEstado(e,t){$('ciMic').dataset.estado=e;$('ciEst').textContent=t}
-function ciAbre(x,habla,id){
-  ciEdita=id||null;$('ciForm').reset();$('ciMal').textContent=$('ciOido').textContent='';$('ciFT').textContent=id?'Cambiar la cita':'Nueva cita';$('ciNo').textContent='Cancelar';
-  ciPon(x);ciEstado('quieto','Toca aquí y dímelo');$('ciMic').hidden=!dict?.abrir;if(!$('ciF').open)$('ciF').showModal();$('ciF').scrollTop=0;
-  if(habla)ciPregunta();else $('ciMic').focus();
+const CI_PREG={q:['¿Con quién es la cita?','Por ejemplo: «con el cardiólogo»'],dia:['¿Qué día es la cita?','Por ejemplo: «el quince de enero»'],mes:['¿De qué mes?','Por ejemplo: «enero»'],hora:['¿A qué hora es la cita?','Por ejemplo: «a las diez y media»'],fin:['¿Está bien así?','Di «sí» o toca Guardar']};
+const ciQueFalta=()=>!$('ciQ').value.trim()?'q':!$('ciD').value?(ciPen.d?'mes':'dia'):!$('ciH').value&&!ciSinH?'hora':'fin';
+function ciVista(){ // hablando: una pregunta y lo que ya se sabe; escribiendo: las casillas
+  const e=$('ciF').classList.contains('escribe'),q=$('ciQ').value.trim(),f=$('ciD').value,h=$('ciH').value,l=$('ciL').value.trim();ciFalta=ciQueFalta();
+  $('ciHab').hidden=e;$('ciCampos').hidden=!e;$('ciP').textContent=CI_PREG[ciFalta][0];$('ciEj').textContent=CI_PREG[ciFalta][1];
+  $('ciRes').innerHTML=[q,f?ciCap(ciLarga(f)):ciPen.d?'Día '+ciPen.d:'',h?'A las '.replace('las',+h.slice(0,2)%12===1?'la':'las')+h:ciSinH?'Sin hora':'',l].filter(Boolean).map(t=>'<li>'+esc(t)+'</li>').join('');
+  $('ciOk').hidden=!e&&ciFalta!=='fin';$('ciModo').hidden=e?!dict?.abrir:false;$('ciModo').textContent=e?'Decírselo a Lola':ciFalta==='fin'?'Cambiar algo':'Escribirlo';
 }
-// Lola pregunta lo que falta y escucha
-async function ciPregunta(){
-  const q=$('ciQ').value.trim(),f=$('ciD').value,h=$('ciH').value;
-  const t=!f&&!h?'Dime con quién es la cita, qué día y a qué hora.':!f?'¿Qué día es la cita?':!h?'¿A qué hora es la cita?':!q?'¿Con quién es la cita?':'';
-  if(!t||!dict?.abrir)return;
-  const tok=++ciTok;casaCalla();dict.cancelar?.();ciEstado('habla',t);
-  if(aj.voz!=='no')await Promise.race([hablar(t,'lola').catch(()=>{}),casaPausa(7000)]);
+function ciEscribir(on){$('ciF').classList.toggle('escribe',on);ciVista()}
+function ciAbre(x,habla,id){
+  ciEdita=id||null;ciPen={d:x.d,m:x.m};ciSinH=false;ciFallos=0;$('ciForm').reset();$('ciMal').textContent=$('ciOido').textContent='';$('ciFT').textContent=id?'Cambiar la cita':'Nueva cita';
+  ciPon(x);ciEstado('quieto','Toca aquí y dímelo');ciEscribir(!habla||!dict?.abrir);if(!$('ciF').open)$('ciF').showModal();$('ciF').scrollTop=0;
+  if($('ciF').classList.contains('escribe'))$('ciFT').focus?.();else{$('ciMic').focus();ciPregunta()}
+}
+// Lola pregunta una sola cosa y escucha
+async function ciPregunta(antes=''){
+  ciVista();const tok=++ciTok,t=CI_PREG[ciFalta][0];casaCalla();dict.cancelar?.();ciEstado('habla','Lola está hablando');
+  if(aj.voz!=='no')await Promise.race([hablar((antes?antes+' ':'')+t,'lola').catch(()=>{}),casaPausa(9000)]);else await casaPausa(700);
   if(tok===ciTok&&$('ciF').open)ciOye();
 }
+function ciNoEntiendo(){if(++ciFallos<3)return ciPregunta('Perdona, no te he entendido bien.');ciFallos=0;ciEstado('quieto','Toca aquí y dímelo')}
 function ciOye(){
   casaCalla();const tok=++ciTok;$('ciOido').textContent='';ciEstado('abre','Un momento…');
   dict.abrir({
@@ -2155,29 +2187,38 @@ function ciOye(){
     parcial(t){if(tok===ciTok)$('ciOido').textContent='«'+t+'»'},
     fin({texto,estado,error}){
       if(tok!==ciTok)return;ciEstado('quieto','Toca aquí y dímelo');
-      if(!texto){if(estado!=='cancelado')$('ciOido').textContent=/not-allowed/.test(error||'')?'Falta dar permiso al micrófono. También puedes escribirlo.':error==='network'?'Para entenderte, el móvil necesita internet. Puedes escribirlo.':'No te he oído. También puedes escribirlo.';return}
-      $('ciOido').textContent='He oído: «'+texto+'»';
-      const antes=$('ciD').value+$('ciH').value+$('ciQ').value,x=ciEntiende(texto,new Date(),{hora:!!$('ciD').value&&!$('ciH').value,dia:!$('ciD').value});
-      // al contestar solo el día o la hora no se cambia lo que ya estaba puesto
-      if($('ciQ').value&&!/\bcon\b/.test(sinAc(texto)))delete x.q;
-      ciPon(x);$('ciMal').textContent='';
-      if($('ciD').value&&$('ciH').value&&$('ciQ').value){ciEstado('quieto','Mira si está bien y pulsa Guardar');$('ciOk').focus()}
-      else if(antes!==$('ciD').value+$('ciH').value+$('ciQ').value)ciPregunta();
-      else ciEstado('quieto','No te he entendido. Toca y dímelo otra vez');
+      if(texto){$('ciOido').textContent='He oído: «'+texto+'»';return ciRecibe(texto)}
+      if(estado==='cancelado')return;
+      if(estado==='silencio'&&ciFallos++<2)return setTimeout(()=>{if(tok===ciTok&&$('ciF').open)ciOye()},300);
+      ciFallos=0;$('ciOido').textContent=/not-allowed/.test(error||'')?'Falta dar permiso al micrófono. Puedes escribirlo.':error==='network'?'Para entenderte, el móvil necesita internet. Puedes escribirlo.':'No te he oído.';
     }
   });
 }
+function ciRecibe(texto){
+  const t=limpiar(texto),que=ciFalta;
+  if(/^(cancelar?|dejalo|salir|volver|atras)$/.test(t))return $('ciF').close();
+  if(que==='fin'){if(SI.test(t)||/^guarda/.test(t))return $('ciForm').requestSubmit();if(/^(no|mal|esta mal|cambia\w*)\b/.test(t)&&t.split(' ').length<4)return ciEscribir(true)}
+  if(/^(no (lo |me )?(se|acuerdo)|no me acuerdo|ni idea|no hay)\b/.test(t)){ // sin saberlo también se puede apuntar, menos el día
+    if(que==='q')$('ciQ').value='Cita médica';else if(que==='hora')ciSinH=true;else return ciNoEntiendo();ciFallos=0;return ciPregunta()}
+  const como=()=>['ciQ','ciD','ciH','ciL'].map(i=>$(i).value).join('|')+ciPen.d+ciPen.m,antes=como(),
+    x=ciEntiende(texto,new Date(),{hora:que==='hora',dia:que==='dia',con:que==='q',...($('ciD').value?{}:ciPen)});
+  if(que!=='q'&&!/\bcon\b/.test(t))delete x.q; // al contestar el día o la hora no cambia el médico
+  ciPen=x.f?{}:x.mal?{}:{d:x.d??ciPen.d,m:x.m??ciPen.m};ciPon(x);if(x.h)ciSinH=false;
+  if(antes===como()||x.mal)return ciNoEntiendo();
+  ciFallos=0;ciPregunta();
+}
 function ciCalla(){ciTok++;casaCalla();dict?.cancelar?.()}
-$('ciMic').addEventListener('click',()=>{if($('ciMic').dataset.estado==='oye'){dict.stop();return ciEstado('abre','Un momento…')}ciOye()});
+$('ciMic').addEventListener('click',()=>{if($('ciMic').dataset.estado==='oye'){dict.stop();return ciEstado('abre','Un momento…')}ciFallos=0;ciOye()});
+$('ciModo').addEventListener('click',()=>{const e=$('ciF').classList.contains('escribe');ciCalla();ciEstado('quieto','Toca aquí y dímelo');$('ciMal').textContent='';ciEscribir(!e);if(e)ciPregunta()});
 $('ciForm').addEventListener('input',()=>{if($('ciMic').dataset.estado!=='quieto'){ciCalla();ciEstado('quieto','Toca aquí y dímelo')}});
 $('ciNo').addEventListener('click',()=>$('ciF').close());
-$('ciF').addEventListener('close',ciCalla);
+$('ciF').addEventListener('close',()=>{if(!$('ciF').open)ciCalla()});
 $('ciForm').addEventListener('submit',e=>{
   e.preventDefault();const f=$('ciD').value;ciCalla();ciEstado('quieto','Toca aquí y dímelo');
   if(!ciFechaOk(f)){$('ciMal').textContent='Falta el día de la cita.';$('ciD').focus();return}
   if($('ciH').validity.badInput){$('ciMal').textContent='Revisa la hora.';$('ciH').focus();return}
   if(!ciEscribe([{id:ciEdita||uid(),f,h:$('ciH').value,q:$('ciQ').value.trim(),l:$('ciL').value.trim()}])){$('ciMal').textContent='No se ha podido guardar.';return}
-  const d=ciFecha(f);ciMesV=new Date(d.getFullYear(),d.getMonth(),1);ciDiaV=f;$('ciF').close();ir('citas');aviso('Cita apuntada: '+ciLarga(f)+'.');
+  const d=ciFecha(f);ciMesV=new Date(d.getFullYear(),d.getMonth(),1);ciDiaV='';$('ciF').close();ir('citas');aviso('Cita apuntada: '+ciLarga(f)+'.');
   if(aj.voz!=='no')hablar('¡Apuntado!','lola').catch(()=>{});
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('ciF').open){ciCalla();ciEstado('quieto','Toca aquí y dímelo')}});
@@ -2214,8 +2255,18 @@ function ciEntiende(texto,ahora=new Date(),pide={}){
   else if(m=busca(/\b(?:dentro de|en) (\d{1,2}|una?) (dias?|semanas?|mes(?:es)?)\b/)){const n=+m[1]||1;
     if(m[2][0]==='m'){const y=hoy.getFullYear(),k=hoy.getMonth()+n;r.f=dia(new Date(y,k,Math.min(hoy.getDate(),new Date(y,k+1,0).getDate()),12))}else r.f=dia(mas(n*(m[2][0]==='s'?7:1)))}
   else{
+    // el mes por su cuenta: «en enero», «este mes», «el mes que viene»
+    let me=null,este=false;
+    if(m=busca(/\b(?:de |del |en )?(?:el )?(?:mes que viene|proximo mes|mes proximo|mes siguiente)\b/)||pide.d&&busca(/\b(?:del |el )?(?:que viene|proximo|siguiente)\b/))me=(hoy.getMonth()+1)%12;
+    else if(m=busca(/\b(?:de |en )?este mes\b/)||pide.d&&busca(/\b(?:de |en )?(?:este|el mismo)\b/)){me=hoy.getMonth();este=true}
+    else if(m=busca(new RegExp('\\b(?:(?:de|en|para|a) )?(?:el mes de )?'+MES+'\\b')))me=m[1]==='setiembre'?8:CI_MES.indexOf(m[1]);
+    else if(pide.d&&pide.m==null&&(m=busca(/^(?:de |del |el )?(\d{1,2})$/))){if(+m[1]>=1&&+m[1]<=12)me=+m[1]-1}
     const s=busca(/\b(domingo|lunes|martes|miercoles|jueves|viernes|sabado)(?: (?:de )?(la )?(?:semana )?(?:que viene|proxim[oa])| (de la semana que viene))?\b/),n=busca(/\b(?:el |dia )+(\d{1,2})\b/)||s&&busca(/\b(\d{1,2})\b/)||pide.dia&&busca(/^(\d{1,2})$/);
-    if(n&&+n[1]>=1&&+n[1]<=31){for(let k=0;k<12&&!r.f;k++){const x=new Date(hoy.getFullYear(),hoy.getMonth()+k,+n[1],12);if(x.getDate()===+n[1]&&x>=hoy&&(!s||x.getDay()===CI_DIA[s[1]]||k===11))r.f=dia(x)}}
+    const dn=n&&+n[1]>=1&&+n[1]<=31?+n[1]:null;
+    if(!s||me!=null){const D=dn??pide.d,K=me??pide.m;
+      if(D&&K!=null){if(!este||D>=hoy.getDate())pon(0,K,D);if(!r.f)r.mal=true} // ese día no existe o ya ha pasado
+      else if(D)r.d=D;else if(K!=null)r.m=K}
+    else if(dn){for(let k=0;k<12&&!r.f;k++){const x=new Date(hoy.getFullYear(),hoy.getMonth()+k,+n[1],12);if(x.getDate()===+n[1]&&x>=hoy&&(!s||x.getDay()===CI_DIA[s[1]]||k===11))r.f=dia(x)}}
     else if(s){const d=CI_DIA[s[1]];r.f=dia(/semana/.test(s[0])?mas(7-(hoy.getDay()+6)%7+(d+6)%7):mas((d-hoy.getDay()+7)%7||7))}
   }
   // con quién y dónde: lo que queda, con sus acentos
@@ -2223,7 +2274,7 @@ function ciEntiende(texto,ahora=new Date(),pide={}){
   const pela=a=>{while(a.length&&CI_FUERA.test(a[0].w))a.shift();while(a.length&&(CI_FUERA.test(a[a.length-1].w)||a[a.length-1].w==='en'))a.pop();return a};
   const i=g.findIndex((x,j)=>x.w==='en'&&g[j+1]);let q=pela(i<0?g:g.slice(0,i)),l=i<0?[]:pela(g[i+1].w==='ayunas'?g.slice(i):g.slice(i+1));
   if(!q.length){const k=l.findIndex((x,j)=>j&&x.w==='con'&&l[j+1]);if(k>0){q=pela(l.slice(k));l=pela(l.slice(0,k))}} // «en el hospital con el cardiólogo»
-  if(!q.length&&l.length&&l[0].w!=='en'){q=l;l=[]}
+  if(!q.length&&l.length&&l[0].w!=='en'&&pide.con!==false){q=l;l=[]}
   const une=a=>ciCap(a.map(x=>x.o).join(' '));
   if(q.length&&!/^\d+$/.test(q[0].w))r.q=une(q).slice(0,60);if(l.length)r.l=une(l).slice(0,80);
   return r;
@@ -2232,7 +2283,7 @@ function ciEntiende(texto,ahora=new Date(),pide={}){
 function ciDeLola(f){
   const t=sinAc(f);if(!/\bcitas?\b/.test(t))return false;
   const x=ciEntiende(f),ver=!x.f&&!x.h&&/\b(que|cual|cuando|cuales|mis|ver|ensena|ensename|proxima)\b/.test(t)&&!/\b(apunt\w*|anota\w*|pon|ponme|nueva)\b/.test(t);
-  ir('citas');if(!ver)setTimeout(()=>{if(!$('citas').classList.contains('on'))return;ciAbre(x,true);$('ciOido').textContent='He oído: «'+f+'»'},350);return true;
+  ir('citas');if(!ver)setTimeout(()=>{if($('citas').classList.contains('on'))ciAbre(x,true)},350);return true;
 }
 /* ---- Lola recuerda las citas de hoy y de mañana al saludar ---- */
 // hora como se dice: «a las once menos cuarto de la mañana»
@@ -2280,7 +2331,7 @@ $('usuLista').addEventListener('click',e=>{const b=e.target.closest('[data-fuera
   usuFuera=p.id;const n=(p.id===actual?ficha.nombre||p.nombre:p.nombre)||'este usuario sin nombre';
   $('usuQ').textContent=n==='este usuario sin nombre'?'¿Eliminar '+n+'?':'¿Eliminar a '+n+'?';$('usuD').showModal();$('usuNo').focus()});
 $('usuNo').addEventListener('click',()=>$('usuD').close());
-$('usuD').addEventListener('close',()=>{usuFuera=null});
+$('usuD').addEventListener('close',()=>{if(!$('usuD').open)usuFuera=null});
 $('usuSi').addEventListener('click',async()=>{const pid=usuFuera;$('usuD').close();if(pid)await eliminaUsuario(pid)});
 async function eliminaUsuario(pid){
   if(!pidOk(pid)||cambiando||base!==ls||personas.length<2||!personas.some(p=>p.id===pid))return false;
@@ -3222,6 +3273,6 @@ render();
 </script>
 <script src="diccionario.js"></script>
 <script src="voz-lola.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;/* la página ya llega nueva de internet: solo se recarga si es vieja, y con la app fuera de la vista */fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v26"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;/* la página ya llega nueva de internet: solo se recarga si es vieja, y con la app fuera de la vista */fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v27"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
