@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JM78+lXbEZKtjL7ba7MLRGUx3O+44RJn8sLnwF96LA8=' 'sha256-sgovh/0rrdt6w8cJuPrYfhDDiNYgzaEGDkSidHhTOjg=' 'sha256-pFbDb3cYQzE0vfNU5EMvmKJhuHceas0UDs85WcvCPGs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JM78+lXbEZKtjL7ba7MLRGUx3O+44RJn8sLnwF96LA8=' 'sha256-sgovh/0rrdt6w8cJuPrYfhDDiNYgzaEGDkSidHhTOjg=' 'sha256-O1TTAqx+B1ZHB128hz1Pg2RojQ0sMp0jua8oLSXQ5hk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -2476,6 +2476,6 @@ queueMicrotask(()=>abreBase(ls,'🔒 Tus datos se guardan solo en este móvil. N
 }
 </script>
 <script src="voz-lola.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v29"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v30"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
