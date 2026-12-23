@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-wTLFZNvFiJjrAfhaAhl7/xOfv/KqMieVTnPqQxix7eo=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-CTW/hmkwlgWRcL7CeUctbfQTLFyFzmlOiWIuIlN/YLw=' 'sha256-rhJjH72x51JhX2bbM7gaHYb/xCkNBBxZURda3BOVkVQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -538,6 +538,26 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 @media(max-width:350px){.op.hecho small{font-size:28px;padding:2px 10px 0}#casaHecho b{font-size:20px}}
 .op[data-op=ten].hecho small{font-size:clamp(25px,8vw,38px);padding:4px 9px 2px;letter-spacing:-.02em;word-spacing:-.14em}
 @media(max-height:700px) and (max-width:759px){#casaHecho b{font-size:19px;line-height:1.1}#casaHecho{padding-block:3px}.casa{gap:7px}#opc{gap:12px 12px}#casa:not([data-paso=saludo]) .burb{font-size:17px!important}#casaHecho:not([hidden])~#opc .op svg{width:9dvh;height:9dvh}}
+/* Historial: gráficas */
+:root{--gSis:light-dark(#d92c43,#ef5b6d);--gDia:light-dark(#6a4fd8,#8f78f5);--gGlu:light-dark(#a86a00,#f0b429);--gIns:light-dark(#0f7a6c,#35c2ae);--gOxi:light-dark(#1f6fe0,#6aa8ff);--gPul:light-dark(#c4510a,#ff9550)}
+#excel{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:22px;background:#1c6410;color:#fff;font:800 clamp(20px,5.6vw,24px) "Baloo 2",sans-serif;box-shadow:0 6px 0 #0f3f08}
+#excel:active{transform:translateY(5px);box-shadow:0 1px 0 #0f3f08}#excel svg{width:30px;height:30px;flex:none}
+.gBajo{margin:12px 0 18px;font-size:16px}
+#gPer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+#gPer button{min-height:54px;padding:0;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:800 clamp(17px,4.8vw,20px) Nunito,sans-serif}
+#gPer button[aria-pressed=true]{background:#1f5fc4;border-color:#1f5fc4;color:#fff}
+.gNav{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.gNav h3{flex:1;margin:0;text-align:center;font-size:clamp(18px,5.2vw,23px);line-height:1.2}
+.gNav button{flex:none;width:54px;height:54px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:800 28px/1 Nunito,sans-serif}.gNav button:disabled{opacity:.35}
+#graficas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:22px}
+.gC h3{margin:0;font-size:22px}.gNada{margin:6px 0 2px;font-size:18px}
+.gMed{display:flex;align-items:center;gap:12px;margin:0 0 4px}.gMed b{font:800 clamp(38px,11vw,48px)/1.1 "Baloo 2",sans-serif}.gMed span{font-size:16px;font-weight:700;line-height:1.25}
+.gLey{display:flex;gap:18px;margin:0 0 2px;font-size:16px;font-weight:800}.gLey i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.gSvg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:pointer}.gSvg text{font:700 14px Nunito,sans-serif;fill:var(--ink)}
+.gSvg .gr{stroke:var(--ink);opacity:.14}.gSvg .cur{stroke:var(--ink);stroke-width:1.5;opacity:.5}.gSvg .pt{stroke:var(--card);stroke-width:2}
+.gLee{margin:2px 0 10px;min-height:1.4em;font-size:17px;font-weight:700;text-align:center}.gLee b{font-size:21px}
+.gExt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;border-top:2px solid var(--line);padding-top:10px;text-align:center;font-size:15px;font-weight:700}.gExt b{display:block;font:800 21px/1.25 "Baloo 2",sans-serif}
+.big span{font-size:15px}
 </style>
 </head>
 <body>
@@ -634,10 +654,12 @@ body:has(#dicta[data-k=pas]:not([hidden]):not(.sale)) #menuBtn{color:#fff}
 <section class="scr" id="hist">
 <div class="cab" style="background:var(--azu)"><div class="w"><span data-pj="gota"></span><div><h2>Historial</h2><p>Tus mediciones y tomas</p></div></div></div>
 <div class="w cuerpo">
-<div class="card"><svg class="graf" id="graf" role="img" aria-label="Gráfico de los últimos 14 días"></svg>
-<p class="note"><b style="color:var(--roj)">●</b> Tensión alta · <b style="color:var(--mor)">●</b> Tensión baja · <b style="color:var(--nar)">●</b> Pulso · <b style="color:var(--azu)">●</b> Oxígeno · <b style="color:#e8a500">●</b> Azúcar</p></div>
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-<h3>Registro</h3><button class="b alt" id="copiar">Copiar en CSV</button></div>
+<div id="gPer" role="group" aria-label="Periodo"><button type="button" data-per="dia" aria-pressed="true">Día</button><button type="button" data-per="semana">Semana</button><button type="button" data-per="mes">Mes</button><button type="button" data-per="anio">Año</button></div>
+<div class="gNav"><button type="button" id="gAnt" aria-label="Anterior">‹</button><h3 id="gTit" aria-live="polite"></h3><button type="button" id="gSig" aria-label="Siguiente">›</button></div>
+<div id="graficas"></div>
+<button type="button" id="excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Excel para el médico</button>
+<p class="note gBajo">Lleva todas tus medidas, las medias y las pastillas. Siempre está al día.</p><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<h3>Registro</h3></div>
 <table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th>Nota</th><th></th></tr></thead><tbody id="tabla"></tbody></table><button type="button" class="b alt" id="masHist" hidden>Ver más registros</button>
 </div>
 </section>
@@ -1086,6 +1108,7 @@ const horaFr=k=>ficha.horas?.[k]?' · '+ficha.horas[k]:'';
 const frN=k=>FR.find(f=>f[0]===k)?.[1]||'';
 const medN=id=>meds.find(m=>m.id===id)?.nombre||'Medicamento';
 const ultimaLec=()=>ultimoDe(null);
+function hoyLec(){const h=dia(new Date()),r={ts:0,h:{}};for(const e of entries)if(e.tipo==='lectura'&&dia(new Date(e.ts))===h){r.ts=Math.max(r.ts,e.ts);for(const k of ['sis','pulso','oxi','glu','ins'])if(e[k]!=null&&!(r.h[k]>e.ts)){r.h[k]=e.ts;r[k]=e[k];if(k==='sis')r.dia=e.dia}}return r.ts?r:null}
 function ultimoDe(k){let ultimo;for(const e of entries)if(e.tipo==='lectura'&&(!k||e[k]!=null)&&(!ultimo||e.ts>ultimo.ts))ultimo=e;return ultimo}
 const DIAS_N=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const nomDia=ds=>{const d=new Date(ds+'T12:00:00'),h=dia(new Date());return ds===h?'hoy':DIAS_N[d.getDay()]+' '+d.getDate()};
@@ -1129,10 +1152,10 @@ function pintarVista(vista){
   ].filter(([pj])=>mide({corazon:'ten',gota:'oxi',azucar:'glu'}[pj])).map(([pj,c,s,v,l])=>`<div class="res" style="background:${c}"><button class="tq" data-hablar="${pj}" aria-label="Hablar con ${NOM[pj]}">${pjRes[pj]}<b>${esc(v)}</b><span>${l}</span></button><button class="ver" data-ir="${s}">Ver ›</button></div>`).join('');
 
   }else if(vista==='hoy'){
-  const u=ultimaLec();
-  $('ultima').innerHTML=[['Pulso',u?.pulso,'lpm','pul','var(--nar)'],['Oxígeno',u?.oxi,'%','oxi','var(--azu)'],['Tensión',u&&u.sis?u.sis+'/'+(u.dia??'–'):null,'mmHg','ten','var(--roj)'],['Azúcar',u?.glu,'mg/dL','glu','#e8a500'],['Insulina',u?.ins,'unidades','ins','var(--mor)']]
-    .filter(([,,,k])=>mide({pul:'ten',ten:'ten',oxi:'oxi',glu:'glu',ins:'glu'}[k])).map(([n,v,un,k,c])=>`<div style="background:${c}"><span>${n}</span><b>${v!=null&&v!==''?esc(v):'–'}</b><span>${un}</span></div>`).join('');
-  $('ultimaFecha').textContent=u?'Última medición: '+fmt(u.ts):'Aún no hay mediciones. Díselas a Lola o apúntalas aquí.';
+  const u=hoyLec(),ult=ultimaLec();
+  $('ultima').innerHTML=[['Pulso',u?.pulso,'lpm','pul','var(--nar)'],['Oxígeno',u?.oxi,'%','oxi','var(--azu)'],['Tensión',u&&u.sis?u.sis+'/'+(u.dia??'–'):null,'mmHg','ten','var(--roj)'],['Azúcar',u?.glu,'mg/dL','glu','#e8a500'],['Insulina',u?.ins!=null?String(u.ins).replace('.',','):null,'unidades','ins','var(--mor)']]
+    .filter(([,v,,k])=>v!=null||mide({pul:'ten',ten:'ten',oxi:'oxi',glu:'glu',ins:'glu'}[k])).map(([n,v,un,k,c])=>`<div style="background:${c}"><span>${n}</span><b>${v!=null&&v!==''?esc(v):'–'}</b><span>${un}${v!=null?' · '+hhmm(u.h[{pul:'pulso',ten:'sis'}[k]||k]):''}</span></div>`).join('');
+  $('ultimaFecha').textContent=ult?'Última medición: '+fmt(ult.ts):'Aún no hay mediciones. Díselas a Lola o apúntalas aquí.';
 
   $('dosis').innerHTML=meds.length?FR.map(([k,n,c])=>{
     const ms=meds.filter(m=>medFr(m).includes(k));if(!ms.length)return '';
@@ -1175,21 +1198,154 @@ function masRegistros(){
   $('masHist').hidden=mostrados>=ordenHist.length;
   $('masHist').textContent='Ver más registros ('+mostrados+' de '+ordenHist.length+')';
 }
-function draw(){
-  if(!$('hist').classList.contains('on'))return;
-  const svg=$('graf'),W=svg.clientWidth||600,H=220,p=30;
-  if(!svg.clientWidth)return;
-  const desde=Date.now()-14*864e5;
-  const L=entries.filter(e=>e.tipo==='lectura'&&e.ts>=desde).sort((a,b)=>a.ts-b.ts);
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  if(!L.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" font-size="15">Sin mediciones en los últimos 14 días</text>`;return}
-  const x=t=>p+(W-2*p)*(t-desde)/(Date.now()-desde),y=v=>H-p-(H-2*p)*(v-40)/(300-40);
-  const serie=(k,c)=>{const pts=L.filter(e=>e[k]!=null).map(e=>[x(e.ts),y(+e[k])]);return pts.length?`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${pts.map(q=>q.join(',')).join(' ')}"/>`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.5" fill="${c}"/>`).join(''):''};
-  const grid=[60,100,140,180,220,260].map(v=>`<line x1="${p}" x2="${W-p}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="2" y="${y(v)+4}" font-size="11" fill="currentColor" opacity=".6">${v}</text>`).join('');
-  svg.innerHTML=grid+serie('sis','#ff4f5e')+serie('dia','#8f6cf0')+serie('pulso','#ff7a1a')+serie('oxi','#2f8fff')+serie('glu','#e8a500');
+/* ---------- Historial: gráficas del día, la semana, el mes y el año, con sus medias ----------
+   Una gráfica por medida (cada una con su escala). Solo enseña números: ni juzga ni aconseja. */
+const G_MED=[
+  {id:'ten',n:'Tensión',u:'',s:[['sis','Alta','--gSis'],['dia','Baja','--gDia']]},
+  {id:'glu',n:'Azúcar',u:'mg/dL',s:[['glu','Azúcar','--gGlu']]},
+  {id:'ins',n:'Insulina',u:'unidades',suma:true,s:[['ins','Insulina','--gIns']]},
+  {id:'oxi',n:'Oxígeno',u:'%',s:[['oxi','Oxígeno','--gOxi']]},
+  {id:'pulso',n:'Pulsaciones',u:'por minuto',s:[['pulso','Pulsaciones','--gPul']]}];
+const G_PER=[['dia','Día'],['semana','Semana'],['mes','Mes'],['anio','Año']];
+const G_NOM={dia:'del día',semana:'de la semana',mes:'del mes',anio:'del año'};
+let gPer='dia',gFecha=new Date(),gPuntos={};
+const gNum=(v,k)=>v==null?'–':(k==='ins'?Math.round(v*10)/10:Math.round(v)).toLocaleString('es-ES');
+const gMedia=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function gRango(per,f){
+  const y=f.getFullYear(),m=f.getMonth(),d=f.getDate(),l=d-((f.getDay()+6)%7);
+  return per==='dia'?[new Date(y,m,d),new Date(y,m,d+1)]:per==='semana'?[new Date(y,m,l),new Date(y,m,l+7)]:per==='mes'?[new Date(y,m,1),new Date(y,m+1,1)]:[new Date(y,0,1),new Date(y+1,0,1)];
 }
-const ro=new ResizeObserver(draw);ro.observe($('graf'));
-
+function gMueve(n){const f=gFecha,y=f.getFullYear(),m=f.getMonth(),d=f.getDate();gFecha=gPer==='dia'?new Date(y,m,d+n):gPer==='semana'?new Date(y,m,d+7*n):gPer==='mes'?new Date(y,m+n,1):new Date(y+n,0,1);draw()}
+function gTitulo(a,b){
+  const t=(d,o)=>d.toLocaleDateString('es-ES',o),hoy=dia(new Date());let s;
+  if(gPer==='dia'){const ay=new Date();ay.setDate(ay.getDate()-1);s=(dia(a)===hoy?'Hoy, ':dia(a)===dia(ay)?'Ayer, ':'')+t(a,{weekday:'long',day:'numeric',month:'long'})}
+  else if(gPer==='semana'){const z=new Date(b.getFullYear(),b.getMonth(),b.getDate()-1);s='Del '+a.getDate()+(a.getMonth()!==z.getMonth()?' de '+t(a,{month:'long'}):'')+' al '+t(z,{day:'numeric',month:'long'})}
+  else s=gPer==='mes'?t(a,{month:'long',year:'numeric'}):String(a.getFullYear());
+  return s[0].toUpperCase()+s.slice(1);
+}
+// Reparte las mediciones: en el día, cada una en su hora; en semana y mes, una media por día; en el año, una por mes
+function gDatos(per,f,k,suma){
+  const [a,b]=gRango(per,f),L=entries.filter(e=>e.tipo==='lectura'&&e[k]!=null&&e.ts>=+a&&e.ts<+b).sort((x,y)=>x.ts-y.ts),V=L.map(e=>+e[k]);
+  const dias={};for(const e of L)(dias[dia(new Date(e.ts))]??=[]).push(+e[k]);
+  const td=Object.values(dias).map(v=>v.reduce((x,y)=>x+y,0));
+  const n=per==='dia'?24:per==='semana'?7:per==='mes'?Math.round((b-a)/864e5):12,g={};
+  if(per!=='dia')for(const e of L){const d=new Date(e.ts),i=per==='semana'?(d.getDay()+6)%7:per==='mes'?d.getDate()-1:d.getMonth();(g[i]??=[]).push(e)}
+  const pts=per==='dia'?L.map(e=>{const d=new Date(e.ts);return{x:d.getHours()+d.getMinutes()/60,v:+e[k],n:1,ts:e.ts}}):Object.entries(g).map(([i,es])=>{
+    const v=es.map(e=>+e[k]),tot=v.reduce((x,y)=>x+y,0),nd=new Set(es.map(e=>dia(new Date(e.ts)))).size;
+    return{x:+i+.5,v:suma?tot/nd:tot/v.length,n:es.length,ts:es[0].ts}});
+  return{pts,n,media:suma?(per==='dia'?(V.length?td[0]:null):gMedia(td)):gMedia(V),min:V.length?Math.min(...(suma&&per!=='dia'?td:V)):null,max:V.length?Math.max(...(suma&&per!=='dia'?td:V)):null,cuantas:V.length};
+}
+const gCuando=ts=>{const d=new Date(ts);return gPer==='dia'?hhmm(ts):gPer==='anio'?d.toLocaleDateString('es-ES',{month:'long'}):d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})};
+function gEscala(vs,cero){
+  let a=cero?0:Math.min(...vs),b=Math.max(...vs);if(b-a<(cero?4:10)){if(cero)b=a+4;else{const c=(a+b)/2;a=c-6;b=c+6}}
+  const p=[1,2,5,10,20,25,50,100,200].find(s=>Math.ceil(b/s)-Math.floor(a/s)<=4)||500;return[Math.floor(a/p)*p,Math.ceil(b/p)*p,p];
+}
+function gDibuja(m,D){
+  const W=Math.max(260,Math.min(900,($('graficas').clientWidth||340)-32)),H=190,iz=40,de=12,ar=14,ab=28,n=D[0].n;
+  const vs=D.flatMap(d=>d.pts.map(p=>p.v));let [lo,hi,paso]=gEscala(vs,m.suma);if(m.id==='oxi'&&hi>100)hi=100;
+  const X=x=>iz+(W-iz-de)*x/n,Y=v=>H-ab-(H-ar-ab)*(v-lo)/(hi-lo);
+  let s='';for(let v=lo;v<=hi+.001;v+=paso)s+=`<line class="gr" x1="${iz}" x2="${W-de}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${iz-7}" y="${Y(v)+5}" text-anchor="end">${v}</text>`;
+  const ej=gPer==='dia'?[0,6,12,18,24].map(h=>[h,h+'h']):gPer==='semana'?[...'LMXJVSD'].map((l,i)=>[i+.5,l]):gPer==='mes'?[1,8,15,22,29].filter(d=>d<=n).map(d=>[d-.5,d]):[...'EFMAMJJASOND'].map((l,i)=>[i+.5,l]);
+  s+=ej.map(([x,t])=>`<text x="${X(x)}" y="${H-7}" text-anchor="${x===0?'start':x===n?'end':'middle'}">${t}</text>`).join('');
+  s+='<line class="cur" y1="'+ar+'" y2="'+(H-ab)+'" x1="-9" x2="-9"/>';
+  D.forEach((d,i)=>{const c='var('+m.s[i][2]+')',P=d.pts.map(p=>[X(p.x),Y(p.v)]);
+    if(m.suma){const w=Math.max(6,Math.min(24,(W-iz-de)/n*.62));s+=P.map(([x,y])=>`<path fill="${c}" d="M${x-w/2} ${H-ab}V${Math.min(y+4,H-ab)}q0-4 4-4h${w-8}q4 0 4 4V${H-ab}z"/>`).join('')}
+    else s+=(P.length>1?`<polyline fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${P.map(q=>q.join()).join(' ')}"/>`:'')+P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${P.length>20?4:5.5}" fill="${c}" class="pt"/>`).join('')});
+  // columnas que se pueden tocar: la baja y la alta se leen juntas
+  const col={};D.forEach((d,i)=>d.pts.forEach(p=>{(col[p.ts+'|'+p.x]??={x:X(p.x),ts:p.ts,n:p.n,v:[]}).v[i]=p.v}));gPuntos[m.id]=Object.values(col).sort((a,b)=>a.x-b.x);
+  return `<svg class="gSvg" data-g="${m.id}" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="${m.n}: ${D[0].cuantas} mediciones. Los números están debajo, en Registro.">${s}</svg>`;
+}
+const gTotal=(m)=>m.suma?(gPer==='dia'?'Total del día':'Media al día'):'Media '+G_NOM[gPer];
+function draw(){
+  const caja=$('graficas');if(!caja||!$('hist').classList.contains('on')||!caja.clientWidth)return;
+  const [a,b]=gRango(gPer,gFecha),ahora=Date.now();gPuntos={};
+  $('gPer').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.per===gPer));
+  $('gTit').textContent=gTitulo(a,b);$('gSig').disabled=+b>ahora;
+  const hay=G_MED.filter(m=>entries.some(e=>e.tipo==='lectura'&&m.s.some(s=>e[s[0]]!=null)));
+  caja.innerHTML=hay.length?hay.map(m=>{
+    const D=m.s.map(s=>gDatos(gPer,gFecha,s[0],m.suma)),d=D[0],k=m.s[0][0],v=x=>D.map((q,i)=>gNum(q[x],m.s[i][0])).join(' / ');
+    if(!D.some(q=>q.cuantas))return `<div class="card gC"><h3>${m.n}</h3><p class="gNada">Sin mediciones ${G_NOM[gPer]}.</p></div>`;
+    return `<div class="card gC"><h3>${m.n}</h3><p class="gMed"><b>${v('media')}</b><span>${m.u?m.u+'<br>':''}${gTotal(m)}</span></p>
+${m.s.length>1?'<p class="gLey">'+m.s.map(s=>`<span><i style="background:var(${s[2]})"></i>${s[1]}</span>`).join('')+'</p>':''}
+${gDibuja(m,D)}<p class="gLee" data-gl="${m.id}" aria-live="polite">Toca la gráfica para ver cada número</p>
+<p class="gExt"><span>Más baja<b>${v('min')}</b></span><span>Más alta<b>${v('max')}</b></span><span>${m.suma?'Pinchazos':'Mediciones'}<b>${Math.max(...D.map(q=>q.cuantas))}</b></span></p></div>`}).join('')
+    :'<div class="card gC"><p class="gNada">Aquí saldrán tus gráficas cuando apuntes la primera medida.</p></div>';
+}
+function gLee(svg,i){
+  const id=svg.dataset.g,P=gPuntos[id],m=G_MED.find(x=>x.id===id),q=P?.[i];if(!q)return;svg.dataset.i=i;
+  const c=svg.querySelector('.cur');c.setAttribute('x1',q.x);c.setAttribute('x2',q.x);
+  svg.parentNode.querySelector('.gLee').innerHTML=esc(gCuando(q.ts))+': <b>'+m.s.map((s,j)=>gNum(q.v[j],s[0])).join(' / ')+'</b>'+(m.u?' '+m.u:'')+(q.n>1&&!m.suma?' · media de '+q.n:'');
+}
+$('graficas').addEventListener('pointerdown',gToca);$('graficas').addEventListener('pointermove',gToca);
+function gToca(e){const svg=e.target.closest('.gSvg');if(!svg)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*svg.viewBox.baseVal.width/r.width,P=gPuntos[svg.dataset.g]||[];let j=0;P.forEach((p,i)=>{if(Math.abs(p.x-x)<Math.abs(P[j].x-x))j=i});gLee(svg,j)}
+$('graficas').addEventListener('keydown',e=>{const svg=e.target.closest('.gSvg'),d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!svg||!d)return;e.preventDefault();const n=gPuntos[svg.dataset.g].length;gLee(svg,Math.max(0,Math.min(n-1,(svg.dataset.i==null?(d>0?-1:n):+svg.dataset.i)+d)))});
+$('gPer').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(!b)return;gPer=b.dataset.per;gFecha=new Date();draw()});
+$('gAnt').addEventListener('click',()=>gMueve(-1));$('gSig').addEventListener('click',()=>gMueve(1));
+let gAncho=0;const ro=new ResizeObserver(()=>{const w=$('graficas').clientWidth;if(w&&w!==gAncho){gAncho=w;draw()}});ro.observe($('graficas'));/* ---------- Excel para el médico ----------
+   Se hace en el propio móvil, con lo que hay guardado en ese momento. No se envía a ningún sitio:
+   la persona elige con quién lo comparte. Un .xlsx es un zip con hojas en XML. */
+const xEsc=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const xFecha=d=>(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes())-Date.UTC(1899,11,30))/864e5;
+const xCol=i=>i<26?String.fromCharCode(65+i):xCol(Math.floor(i/26)-1)+xCol(i%26);
+// estilos: 0 normal, 1 cabecera, 2 fecha y hora, 3 título, 4 fecha, 5 un decimal, 6 mes
+function xHoja(filas,anchos,cab){
+  const c=(v,r,i)=>{if(v==null||v==='')return '';const ref=xCol(i)+(r+1);let st=0;if(typeof v==='object'&&!(v instanceof Date)){st=v.s;v=v.v;if(v==null)return ''}
+    if(v instanceof Date)return `<c r="${ref}" s="${st||2}"><v>${xFecha(v)}</v></c>`;
+    return typeof v==='number'?`<c r="${ref}" s="${st}"><v>${v}</v></c>`:`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${xEsc(v)}</t></is></c>`};
+  const n=cab!=null?filas[cab].length:0;
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0">'+(cab!=null?`<pane ySplit="${cab+1}" topLeftCell="A${cab+2}" activePane="bottomLeft" state="frozen"/>`:'')+'</sheetView></sheetViews><cols>'+anchos.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>'
+    +filas.map((f,r)=>`<row r="${r+1}">${f.map((v,i)=>c(r===cab?{v,s:1}:v,r,i)).join('')}</row>`).join('')+'</sheetData>'+(cab!=null&&filas.length>cab+1?`<autoFilter ref="A${cab+1}:${xCol(n-1)}${filas.length}"/>`:'')+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape"/></worksheet>';
+}
+const xTabla=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+function xZip(arch){
+  const en=new TextEncoder(),P=[],C=[];let pos=0;
+  const cab=(sig,campos)=>{const b=new DataView(new ArrayBuffer(4+campos.reduce((a,[t])=>a+t,0)));b.setUint32(0,sig,true);let o=4;for(const [t,v] of campos){t===2?b.setUint16(o,v,true):b.setUint32(o,v,true);o+=t}return new Uint8Array(b.buffer)};
+  for(const [nom,txt] of arch){const n=en.encode(nom),d=en.encode(txt);let r=0xffffffff;for(const x of d)r=xTabla[(r^x)&255]^(r>>>8);r=(r^0xffffffff)>>>0;
+    const com=[[2,20],[2,0x800],[2,0],[2,0],[2,0x21],[4,r],[4,d.length],[4,d.length],[2,n.length],[2,0]];
+    P.push(cab(0x04034b50,com),n,d);C.push(cab(0x02014b50,[[2,20],...com,[2,0],[2,0],[2,0],[4,0],[4,pos]]),n);pos+=30+n.length+d.length}
+  const tam=C.reduce((a,x)=>a+x.length,0);
+  return new Blob([...P,...C,cab(0x06054b50,[[2,0],[2,0],[2,arch.length],[2,arch.length],[4,tam],[4,pos],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function excelHojas(){
+  const L=entries.filter(e=>e.tipo==='lectura').sort((a,b)=>b.ts-a.ts),T=entries.filter(e=>e.tipo==='toma').sort((a,b)=>b.ts-a.ts),K=['sis','dia','pulso','oxi','glu'];
+  const u1=v=>v==null?null:{v:Math.round(v*10)/10,s:5},med=(es,k)=>gMedia(es.filter(e=>e[k]!=null).map(e=>+e[k]));
+  // insulina: lo de cada día se suma; después se hace la media de los días
+  const insDia=es=>{const d={};for(const e of es)if(e.ins!=null){const k=dia(new Date(e.ts));d[k]=(d[k]||0)+e.ins}return gMedia(Object.values(d))};
+  const grupos=f=>{const m=new Map();for(const e of L){const k=f(new Date(e.ts));m.has(k)?m.get(k).push(e):m.set(k,[e])}return [...m.values()]};
+  const linea=es=>[...K.map(k=>u1(med(es,k))),u1(insDia(es)),es.length],hoy=new Date();
+  const desde=d=>{const x=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-d+1);return L.filter(e=>e.ts>=+x)};
+  const C=['Tensión alta','Tensión baja','Pulsaciones','Oxígeno (%)','Azúcar (mg/dL)','Insulina al día (u)','Mediciones'];
+  const res=[[{v:'Salud diaria: registros de '+(ficha.nombre||'la persona'),s:3}],['Hecho el',hoy],['Primer registro',L.length?new Date(L[L.length-1].ts):'Sin registros'],['Último registro',L.length?new Date(L[0].ts):''],[],
+    ['Medias',...C].map(v=>({v,s:1})),...[['Últimos 7 días',7],['Últimos 30 días',30],['Últimos 90 días',90],['Últimos 365 días',365]].map(([t,d])=>[t,...linea(desde(d))]),['Todo',...linea(L)],[],
+    ['Medicación','Cantidad','Cuándo'].map(v=>({v,s:1})),...(meds.length?meds.map(m=>[m.nombre,m.dosis||'',FR.filter(f=>medFr(m).includes(f[0])).map(f=>f[1]).join(', ')+(m.hora?' ('+m.hora+')':'')]):[['Sin medicación apuntada']]),[],
+    ['Datos apuntados por la propia persona en su móvil.']];
+  const tom=T.flatMap(e=>{const ids=e.meds?.length?e.meds:e.med?[e.med]:[];return ids.map(i=>[{v:new Date(e.hs?.[i]||e.ts),s:2},e.franja?frN(e.franja):'',medN(i),meds.find(m=>m.id===i)?.dosis||''])});
+  return[['Resumen',xHoja(res,[26,20,20,14,14,16,20,13])],
+    ['Mediciones',xHoja([['Fecha y hora','Tensión alta','Tensión baja','Pulsaciones','Oxígeno (%)','Azúcar (mg/dL)','Insulina (u)','Nota'],...L.map(e=>[new Date(e.ts),...K.map(k=>e[k]),e.ins,e.nota||''])],[18,14,14,14,14,16,14,40],0)],
+    ['Medias por día',xHoja([['Día',...C],...grupos(d=>dia(d)).map(es=>[{v:new Date(new Date(es[0].ts).setHours(0,0,0,0)),s:4},...linea(es)])],[14,14,14,14,14,16,20,13],0)],
+    ['Medias por mes',xHoja([['Mes',...C],...grupos(d=>dia(d).slice(0,7)).map(es=>{const d=new Date(es[0].ts);return[{v:new Date(d.getFullYear(),d.getMonth(),1),s:6},...linea(es)]})],[18,14,14,14,14,16,20,13],0)],
+    ['Pastillas',xHoja([['Fecha y hora','Momento','Medicamento','Cantidad'],...tom],[18,14,34,24],0)]];
+}
+function excelBlob(){
+  const H=excelHojas(),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',P='http://schemas.openxmlformats.org/package/2006/',A='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const xf=(n,f,l,al)=>`<xf numFmtId="${n}" fontId="${f}" fillId="${l}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"${al?' applyAlignment="1"><alignment horizontal="'+al+'"/></xf>':'/>'}`;
+  return xZip([['[Content_Types].xml',X+`<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${A}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${A}styles+xml"/>${H.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${A}worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels',X+`<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml',X+`<workbook xmlns="${M}" xmlns:r="${R}"><sheets>${H.map(([n],i)=>`<sheet name="${n}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels',X+`<Relationships xmlns="${P}relationships">${H.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId99" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml',X+`<styleSheet xmlns="${M}"><numFmts count="4"><numFmt numFmtId="164" formatCode="dd/mm/yyyy\\ hh:mm"/><numFmt numFmtId="165" formatCode="dd/mm/yyyy"/><numFmt numFmtId="166" formatCode="0.0"/><numFmt numFmtId="167" formatCode="mmmm\\ yyyy"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF1D4F86"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1D4F86"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">${xf(0,0,0)+xf(0,1,2)+xf(164,0,0,'left')+xf(0,2,0)+xf(165,0,0,'left')+xf(166,0,0)+xf(167,0,0,'left')}</cellXfs></styleSheet>`],
+    ...H.map(([,x],i)=>['xl/worksheets/sheet'+(i+1)+'.xml',x])]);
+}
+function excelNombre(){return ('Salud diaria '+(ficha.nombre||'')).trim().replace(/[\\/:*?"<>|.\u0000-\u001f]/g,' ').replace(/\s+/g,' ')+' '+dia(new Date())+'.xlsx'}
+$('excel').addEventListener('click',async()=>{
+  if(!entries.length){aviso('Todavía no hay registros para el Excel.');return}
+  try{
+    const b=excelBlob(),n=excelNombre(),f=typeof File==='function'?new File([b],n,{type:b.type}):null;
+    if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:'Registros de salud'});return}catch(e){if(e?.name==='AbortError')return}}
+    const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+    aviso('Excel guardado en Descargas. Desde ahí puedes enviárselo a tu médico.');
+  }catch{aviso('No he podido hacer el Excel. Prueba otra vez.')}
+});
 /* ---------- Voz: entender lo que se dice ---------- */
 // Números dichos con palabras → cifras: «ciento veintiocho» → 128, «setenta y dos» → 72, «doscientos diez» → 210
 const NUM_U={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiun:21,veintiuno:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
@@ -1305,7 +1461,7 @@ function responder(txt){
     return pen.map(([k,n])=>`De la ${n.toLowerCase()}: ${[...new Set(meds.filter(m=>medFr(m).includes(k)).map(m=>m.nombre))].join(', ')}.`).join(' ');
   }
   if(q.resumen){
-    const u=ultimaLec(),pen=pendientesHoy();
+    const u=hoyLec()||ultimaLec(),pen=pendientesHoy();
     return (u?`Tu última medición fue a las ${hhmm(u.ts)}`+(u.sis?`: tensión ${u.sis} con ${u.dia}`:'')+(u.pulso?`, pulso ${u.pulso}`:'')+(u.oxi?`, oxígeno ${u.oxi}%`:'')+(u.glu?`, azúcar ${u.glu}`:'')+(u.ins?`, insulina ${u.ins} unidades`:'')+'.':'Aún no tienes mediciones.')+(meds.length?(pen.length?` Te falta el pastillero de la ${pen.map(f=>f[1].toLowerCase()).join(' y el de la ')}.`:' Y ya te has tomado todas las pastillas de hoy.'):'');
   }
   {const t0=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!¡?¿]/g,'').trim(),nom=(ficha.nombre||'').trim();
@@ -1423,7 +1579,7 @@ const CASA={
   oxi:{pj:'gota',tit:'Dime tu oxígeno',ej:'Por ejemplo: «noventa y seis»'},
   libre:{pj:'lola',tit:'Dime qué te has medido',ej:'Por ejemplo: «azúcar ciento diez»'}
 };
-const casa={paso:'saludo',k:null,falta:null,datos:{},tok:0,silencio:0,fallos:0,ultimo:null,sinPulso:false,cola:[],suelto:null,oido:''};
+const casa={paso:'saludo',k:null,falta:null,datos:{},tok:0,silencio:0,fallos:0,ultimo:null,sinPulso:false,sinIns:false,cola:[],suelto:null,oido:''};
 const casaQuieto=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('quieto');
 const casaPausa=ms=>new Promise(r=>setTimeout(r,ms));
 const casaPregunta='¿Qué quieres apuntar?';
@@ -1472,7 +1628,7 @@ function casaPinta(){
 /* ---- Panel de escucha ---- */
 function casaCierraPanel(){const d=$('dicta');if(d.hidden)return;d.classList.add('sale');setTimeout(()=>{if(d.classList.contains('sale')){d.hidden=true;d.classList.remove('sale')}},casaQuieto()?0:300)}
 function casaAbre(k,desde){
-  casaCalla();casa.k=k;casa.datos={};casa.falta=null;casa.sinPulso=false;casa.cola=[];casa.suelto=null;casa.silencio=0;casa.fallos=0;
+  casaCalla();casa.k=k;casa.datos={};casa.falta=null;casa.sinPulso=casa.sinIns=false;casa.cola=[];casa.suelto=null;casa.silencio=0;casa.fallos=0;
   $('dicta').dataset.k=k;$('dicPas').hidden=true;$('dicPj').innerHTML=pj(CASA[k].pj);casaPanel(desde);
   casaTitulo(CASA[k].tit,CASA[k].ej);casaEscribe(false);
   $('dicEscribe').hidden=k==='libre';$('dicPj').classList.remove('fiesta');
@@ -1487,7 +1643,7 @@ function casaPanel(desde){
   d.classList.remove('entra');void d.offsetWidth;d.classList.add('entra');
   casaPaso('escucha');vidaEntra($('dicPj'),1100);tinte();
 }
-function casaTitulo(t,ej){$('dicTit').textContent=t;$('dicEj').textContent=ej||'';$('dicTxt').textContent='';$('dicNo').hidden=casa.falta!=='pulso'}
+function casaTitulo(t,ej){$('dicTit').textContent=t;$('dicEj').textContent=ej||'';$('dicTxt').textContent='';$('dicNo').hidden=casa.falta!=='pulso'&&casa.falta!=='ins';$('dicNo').textContent=casa.falta==='ins'?'No me he pinchado':'No lo tengo'}
 function casaEstado(e,txt){$('dicta').dataset.estado=e;$('dicEst').textContent=txt}
 function casaOye(){
   if(!dict?.abrir){casaEstado('quieto','Escribe aquí el número');if(casa.k!=='libre')casaEscribe(true);return}
@@ -1512,14 +1668,14 @@ async function casaSeguir(tit,ej,frase){
   await casaDice(frase||tit,10000,aj.pj!=='no'&&window.vozLola?.de?.(CASA[casa.k].pj,frase||tit)?CASA[casa.k].pj:'lola');pjs?.classList.remove('hablando');
   if(tok===casa.tok)casaOye();
 }
-const casaVal=(k,n)=>vcValor(k,n);
+const casaVal=(k,n)=>k==='ins'?(n>0&&n<=100&&Number.isInteger(n*2)?n:null):vcValor(k,n);
 function casaLee(d,corto){
   const a=[];
   if(d.sis!=null)a.push((corto?'':'tensión ')+d.sis+' con '+d.dia);
   if(d.pulso!=null)a.push(d.pulso+' pulsaciones');
   if(d.oxi!=null)a.push(corto?d.oxi+' %':'oxígeno '+d.oxi);
   if(d.glu!=null)a.push(corto?String(d.glu):'azúcar '+d.glu);
-  if(d.ins!=null)a.push(d.ins+' unidades');
+  if(d.ins!=null)a.push(String(d.ins).replace('.',',')+(d.ins===1?' unidad':' unidades')+' de insulina');
   return a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]||'';
 }
 function casaApunta(){
@@ -1543,19 +1699,20 @@ async function casaGuarda(){
     $('dicPj').classList.remove('fiesta');sv?.classList.remove('hablando');if(tok!==casa.tok)return;
   }
   $('mic').classList.remove('fiesta');setTimeout(()=>{$('mic').classList.add('fiesta');setTimeout(()=>$('mic').classList.remove('fiesta'),1700)},950);
-  const l=casaLee(d,solo).replace(' %','');
+  const {ins,...sinI}=d,l=(casaLee(sinI,solo||Object.keys(sinI).length===1&&(sinI.glu??sinI.oxi)!=null)+(ins!=null?(Object.keys(sinI).length?'. ':'')+casaLee({ins}):'')).replace(' %','');
   casaElige('¡Gracias! '+l[0].toUpperCase()+l.slice(1)+'. '+(h>5&&h<20?'¡Que tengas buen día!':'¡Que pases buena noche!')+' ¿Alguno más?',true);
   ponCara('genial',2600);
 }
 // Al salir a mitad (atrás, otra pantalla, apagar el móvil) no se pierde una tensión ya completa
 function casaSale(){
-  const d=casa.datos;casa.tok++;let guardado=false;
-  if(casa.paso==='escucha'&&d.sis!=null&&d.dia!=null)guardado=!!casaApunta();
-  casa.datos={};dict?.cancelar?.();estadoMic(false);return guardado;
+  const d=casa.datos;casa.tok++;let di='';
+  if(d.sis==null||d.dia==null){delete d.sis;delete d.dia}
+  if(casa.paso==='escucha'&&Object.keys(d).length){di=Object.keys(d).length<3&&d.sis!=null?'He apuntado la tensión. ¿Alguno más?':'¡Apuntado! ¿Alguno más?';if(!casaApunta())di=''}
+  casa.datos={};dict?.cancelar?.();estadoMic(false);return di;
 }
-function casaVuelve(){const g=casaSale();casaElige(g?'He apuntado la tensión. ¿Alguno más?':casaPregunta,g)}
+function casaVuelve(){const g=casaSale();casaElige(g||casaPregunta,!!g)}
 /* ---- Escribir el número ---- */
-const casaCampos=k=>k==='ten'?[['sis','Alta'],['dia','Baja'],['pulso','Pulso']]:k==='glu'?[['glu','Azúcar']]:[['oxi','Oxígeno']];
+const casaCampos=k=>k==='ten'?[['sis','Alta'],['dia','Baja'],['pulso','Pulso']]:k==='glu'?[['glu','Azúcar'],['ins','Insulina']]:[['oxi','Oxígeno']];
 function casaEscribe(on){
   const f=$('dicForm');f.hidden=!on;$('dicta').classList.toggle('escribe',on);if(!on)return;
   $('dicCampos').innerHTML=casaCampos(casa.k).map(([k,n])=>'<label>'+n+'<input inputmode="numeric" maxlength="5" autocomplete="off" data-c="'+k+'" value="'+(casa.datos[k]??'')+'"></label>').join('');
@@ -1563,7 +1720,7 @@ function casaEscribe(on){
 }
 $('dicForm').addEventListener('submit',e=>{
   e.preventDefault();const r={};
-  for(const i of $('dicCampos').querySelectorAll('input')){const v=i.value.trim().replace(',','.');if(!v)continue;
+  for(const i of $('dicCampos').querySelectorAll('input')){const v=i.value.trim().replace(',','.');if(!v||i.dataset.c==='ins'&&+v===0)continue;
     const n=/^\d+(\.\d+)?$/.test(v)?casaVal(i.dataset.c,+v):null;if(n==null){$('dicMal').textContent='Revisa ese número.';i.focus();return}r[i.dataset.c]=n}
   if(!Object.keys(r).length){$('dicMal').textContent='Escribe el número.';return}
   if((r.sis==null)!==(r.dia==null)){$('dicMal').textContent='Faltan la alta o la baja.';return}
@@ -1575,7 +1732,7 @@ $('dicMic').addEventListener('click',()=>{
   if($('dicta').dataset.estado==='oye'){dict.stop();return casaEstado('abre','Un momento…')} // «ya he terminado de hablar»
   casa.silencio=0;casaEscribe(false);casaOye()});
 $('dicVolver').addEventListener('click',casaVuelve);
-$('dicNo').addEventListener('click',()=>{casa.tok++;casaCalla();dict?.cancelar?.();estadoMic(false);casa.sinPulso=true;casaAvanza()});
+$('dicNo').addEventListener('click',()=>{casa.tok++;casaCalla();dict?.cancelar?.();estadoMic(false);casaSinEso()});
 $('hechoMal').addEventListener('click',()=>{const u=casa.ultimo;if(!u)return;casa.ultimo=null;$('casaHecho').hidden=true;if(borrar('e',u.id,''))casaAbre(u.k,$('hechoMal'))});
 $('opc').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b||casa.paso!=='elige')return;b.dataset.op==='pas'?casaPastillas(b):casaAbre(b.dataset.op,b)});
 // Tocar a Lola: si está saludando, pasa a las opciones; si no, escucha cualquier medida
@@ -1614,6 +1771,7 @@ function casaPar(ns){
 function casaEntiende(f){
   let t=normalizarOido(f.replace(/\s*(%|por\s*(ciento|cien|100))/gi,'')).replace(/(\d+(?:\.\d+)?)\s*(?:\/|-|barra|guion|sobre|a|y|con|por)\s*(?=\d)/g,'$1 ');
   t=t.replace(/\bmg\s*(\/|por)?\s*dl\b|\bmiligramos\b|\bmmhg\b/g,' ').replace(/\b(?:a )?las? \d+(?: y (?:media|cuarto|\d+))? (?:de la|del) (?:manana|tarde|noche|mediodia)\b/g,' ').replace(/\s+/g,' ').trim();
+  if(casa.falta==='ins'||/insulina|unidades/.test(t))t=t.replace(/\b(\d+) y medi[ao]\b/g,'$1.5');
   const ns=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number),k=casa.k,x={r:{},temas:[]};
   const temas=[...new Set(t.split(' ').map(w=>CASA_TEMA[w]).filter(Boolean))];
   if(/\b(ayer|anoche|anteayer)\b/.test(t))return x;
@@ -1655,8 +1813,9 @@ function casaPregunta1(c){casa.falta=CASA_CAMPO[c];const q=CASA_PREG[c];return c
 function casaCambia(k){if(casa.k===k)return;casa.k=k;$('dicta').dataset.k=k;$('dicPj').innerHTML=pj(CASA[k].pj);$('dicEscribe').hidden=false;tinte()}
 function casaRecibe(f){
   const t=sinAc(f);casa.oido=f;
-  if(casa.falta&&/^(no|no lo tengo|no lo se|no las tengo|no me l[oa]s? he (medido|mirado|tomado)|paso|ninguna|nada|ya esta)$/.test(t)&&(casa.falta==='pulso'||casa.cola.length)){
-    if(casa.falta==='pulso')casa.sinPulso=true;casa.cola=casa.cola.filter(c=>CASA_CAMPO[c]!==casa.falta&&!(c==='ten'&&casa.falta==='dia'));if(/sis|dia/.test(casa.falta)){delete casa.datos.sis;delete casa.datos.dia}
+  if(casa.falta==='ins'&&/\b(no|ninguna?|nada|cero|0|sin)\b/.test(t)&&!/[1-9]/.test(normalizarOido(f)))return casaSinEso();
+  if(casa.falta&&/^(no|no lo tengo|no lo se|no las tengo|no me l[oa]s? he (medido|mirado|tomado)|paso|ninguna|nada|ya esta)$/.test(t)&&(casa.falta==='pulso'||casa.falta==='ins'||casa.cola.length)){
+    if(casa.falta==='pulso')casa.sinPulso=true;if(casa.falta==='ins')casa.sinIns=true;casa.cola=casa.cola.filter(c=>CASA_CAMPO[c]!==casa.falta&&!(c==='ten'&&casa.falta==='dia'));if(/sis|dia/.test(casa.falta)){delete casa.datos.sis;delete casa.datos.dia}
     casa.falta=null;return Object.keys(casa.datos).length||casa.cola.length?casaAvanza():casaVuelve()}
   if(/^(volver|atras|cancela|cancelar|dejalo|salir|nada|no|adios)$/.test(t))return casaVuelve();
   const x=casaEntiende(f),hay=Object.keys(x.r).length;
@@ -1679,18 +1838,20 @@ function casaRecibe(f){
 function casaFallo(){
   casa.fallos++;const libre=casa.k==='libre'&&!casa.falta,oi='He oído: «'+casa.oido+'»';
   if(casa.fallos>=2){
-    if(casa.k==='libre'){const g=casaSale();return casaElige(g?'He apuntado la tensión. ¿Alguno más?':'Toca aquí lo que quieras apuntar.',false)}
+    if(casa.k==='libre'){const g=casaSale();return casaElige(g||'Toca aquí lo que quieras apuntar.',false)}
     casa.tok++;casaTitulo(CASA[casa.k].tit,oi);casaEstado('quieto','Escríbelo aquí, o toca el micrófono');return casaEscribe(true)}
   if(libre)return casaSeguir('No te he entendido bien',oi,'Perdona, no te he entendido bien. Puedo apuntarte la tensión, el azúcar, el oxígeno o las pastillas.');
   const c={sis:'Dime solo la alta',dia:'Dime solo la baja',pulso:'Dime las pulsaciones',glu:'Dime tu azúcar',oxi:'Dime tu oxígeno',ins:'Dime la insulina'}[casa.falta]||CASA[casa.k].tit;
   casaSeguir(c,oi,'No lo he entendido bien. Dime solo el número.');
 }
+function casaSinEso(){if(casa.falta==='ins'){casa.sinIns=true;casa.cola=casa.cola.filter(c=>c!=='ins')}else casa.sinPulso=true;casa.falta=null;casaAvanza()}
 function casaAvanza(){
   const d=casa.datos;casa.silencio=0;casa.cola=casa.cola.filter(c=>c==='ten'?d.sis==null||d.dia==null:d[CASA_CAMPO[c]]==null);
   if(d.sis!=null&&d.dia==null){casa.falta='dia';return casaSeguir('Alta '+d.sis+'. ¿Y la baja?','Por ejemplo: «ochenta»','¿Y la baja?')}
   if(d.dia!=null&&d.sis==null)return casaPregunta1('ten');
   if(casa.cola.length)return casaPregunta1(casa.cola[0]);
   if(casa.k==='ten'&&d.sis!=null&&d.pulso==null&&!casa.sinPulso){casa.falta='pulso';return casaSeguir('¿Y las pulsaciones?','Tensión '+d.sis+' con '+d.dia,'¿Cuántas pulsaciones tienes?')}
+  if(d.glu!=null&&d.ins==null&&!casa.sinIns){casa.falta='ins';return casaSeguir('¿Y la insulina?','Azúcar '+d.glu+'. Por ejemplo: «ocho unidades»','¿Cuántas unidades de insulina te has pinchado?')}
   casaGuarda();
 }
 /* Pantalla de pastillas: Pastillín saluda y debajo sale la lista de lo que toca (mañana, tarde o noche).
@@ -2495,11 +2656,6 @@ $('cajonYa').addEventListener('click',()=>{
   document.querySelectorAll(`button.comp[data-dia="${d}"][data-fr="${k}"]`).forEach(x=>x.classList.add('go'));
   const titular=actual;setTimeout(()=>{if(actual!==titular||tomaDe(d,k))return;if(!guardar('e',{id:tomaId(d,k),tipo:'toma',ts:Date.now(),dia:d,franja:k,meds:ms})){render();return}aviso('¡Tomadas a las '+hhmm(Date.now())+'!');
     if(aj.pj!=='no'&&aj.voz!=='no')amigoDice(pendientesHoy().length?'pastilla:toma':'pastilla:todo')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180);
-});
-$('copiar').addEventListener('click',async()=>{
-  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['fecha','tipo','pulso','oxigeno','tension_alta','tension_baja','azucar','insulina_u','medicamento','nota'],...[...entries].sort((a,b)=>a.ts-b.ts).map(e=>[local(new Date(e.ts)).replace('T',' '),e.tipo,e.pulso,e.oxi,e.sis,e.dia,e.glu,e.ins,e.tipo==='toma'?(e.meds?e.meds.map(medN).join(' + ')+' ('+frN(e.franja)+')':medN(e.med)):'',e.nota])];
-  try{await navigator.clipboard.writeText(rows.map(r=>r.map(q).join(';')).join('\n'));aviso('Copiado. Pégalo en Excel.')}catch{aviso('No se pudo copiar')}
 });
 addEventListener('claude:export',e=>e.detail.setRows('#tabla',[...entries].sort((a,b)=>b.ts-a.ts).map(x=>({Fecha:fmt(x.ts),Tipo:x.tipo,Pulso:x.pulso??'',Oxígeno:x.oxi??'',Tensión:x.sis?x.sis+'/'+(x.dia??''):'',Azúcar:x.glu??'',Insulina:x.ins??'',Nota:x.nota||''}))));
 
