@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-D/5ipH6nJIBHzYJ0Dr1IncaVz1Ux6SzKvVniw4GX2I8=' 'sha256-5iuyWR7Ljmz8IApPfgGANFDIZYlgKzL+G8nsy31GeVc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DDvKj9CV/sjb1TuDYgX9v7wjvqxQHCFE8px0lbHaT0M=' 'sha256-9zTCZHZt8EtLjvF43zFC2rrUk8R9zg8aD4UJPPRbGoI=' 'sha256-TbLt78rGMhllLsBsdd7wYGXPC7szMgvLrbWsOd5ZNmo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="proteccion.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -629,6 +629,11 @@ body[data-scr=citas] #menuBtn{color:#3d2a00}#citas .cab p,.mi[data-ir=citas] sma
 #ciRes{margin:18px 0 0;padding:0;list-style:none}#ciRes li{display:flex;gap:10px;padding:9px 0;border-top:2px solid var(--line);font:800 23px/1.25 "Baloo 2",sans-serif;overflow-wrap:anywhere}#ciRes li:before{content:"✓";color:light-dark(#1c6410,#7ed66f)}
 #ciOk{width:100%;min-height:72px;margin-top:16px;font-size:25px}.ciPie{grid-template-columns:1fr 1fr;margin-top:14px}.ciPie .b{min-height:60px;padding:6px 10px;font-size:19px}
 #ciProx{border:0}#ciProx.hay{border:3px solid #ffc62b}#ciProx p{margin:0;font-size:20px;font-weight:700}#ciProx .ciC{padding:0;border:0}#ciProx .ciT b{font-size:29px}#ciProx .ciT span{font-size:20px}
+/* en cada apartado: muñequito, título y las 3 rayas centrados; la primera raya, a la altura de lo alto de las letras del título (--rayas la mide casa.js) */
+.cab .w{align-items:center;min-height:80px}.cab svg{margin-bottom:0}
+body:is([data-scr=hoy],[data-scr=meds],[data-scr=hist],[data-scr=citas],[data-scr=ajustes]):not(:has(#dicta:not([hidden]):not(.sale))) header{padding-top:calc(22px + env(safe-area-inset-top) + var(--rayas,15px) - 15px)!important}
+.tuercaGrande{margin-bottom:0}
+@media(max-width:379px){.cab .w{gap:10px;padding-right:72px}.cab .w>svg,.tuercaGrande{width:62px;height:62px}.cab h2{font-size:25px}.cab p{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1891,6 +1896,13 @@ function casaConfeti(){
 addEventListener('pointerdown',e=>{for(const o of document.querySelectorAll('#mic .mira,#dicPj .mira')){const r=o.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top,e.clientX-r.left-r.width/2);o.style.transform=`translate(${Math.cos(a)*2}px,${Math.sin(a)*1.8}px)`;setTimeout(()=>o.style.transform='',900)}},{passive:true});
 setTimeout(casaSaluda,0);
 $('menuBtn').addEventListener('click',()=>{if(casa.paso==='escucha')dict?.cancelar?.()});
+// la primera raya queda a la altura de lo alto de las letras del título, sea cual sea el tamaño de letra
+{const x=document.createElement('canvas').getContext('2d'),mide=()=>{
+  const w=document.querySelector('.scr.on .cab .w'),h=w?.querySelector('h2');if(!h?.offsetHeight)return;
+  const s=getComputedStyle(h);x.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;const m=x.measureText('H'),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;
+  const alto=h.getBoundingClientRect().top-w.getBoundingClientRect().top+(parseFloat(s.lineHeight)-a-d)/2+a-m.actualBoundingBoxAscent;
+  if(alto>0)document.body.style.setProperty('--rayas',alto.toFixed(1)+'px')},
+  o=new ResizeObserver(mide);document.querySelectorAll('.cab .w,.cab .w>div').forEach(e=>o.observe(e));document.fonts?.ready.then(mide)}
 /* Entiende lo que se dice sin inteligencia artificial: busca de qué se habla y qué números hay.
    Devuelve {r: valores, temas: medidas nombradas sin número, suelto: un número sin saber de qué es, aprox, dudosa} */
 const CASA_TEMA={tension:'ten',presion:'ten',alta:'ten',baja:'ten',maxima:'ten',minima:'ten',sistolica:'ten',diastolica:'ten',tensiones:'ten',azucar:'glu',azucares:'glu',glucosa:'glu',glucemia:'glu',dulce:'glu',diabetes:'glu',oxigeno:'oxi',saturacion:'oxi',saturo:'oxi',saturando:'oxi',pulso:'pulso',pulsacion:'pulso',pulsaciones:'pulso',latidos:'pulso',corazon:'pulso',insulina:'ins',unidades:'ins'};
@@ -3273,6 +3285,6 @@ render();
 </script>
 <script src="diccionario.js"></script>
 <script src="voz-lola.js"></script>
-<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;/* la página ya llega nueva de internet: solo se recarga si es vieja, y con la app fuera de la vista */fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v27"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:'){const sw=navigator.serviceWorker,habia=!!sw.controller;let hecho=false;sw.addEventListener('controllerchange',()=>{if(!habia||hecho)return;hecho=true;/* la página ya llega nueva de internet: solo se recarga si es vieja, y con la app fuera de la vista */fetch('sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{if(t.includes('"lola-v28"'))return;const rec=()=>{if(document.hidden)location.reload()};document.addEventListener('visibilitychange',rec);rec()}).catch(()=>{})});addEventListener('load',()=>sw.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}</script>
 </body>
 </html>
