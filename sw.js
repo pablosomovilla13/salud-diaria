@@ -1,5 +1,5 @@
 // Permite abrir la app sin conexión (la app entera ocupa muy poco).
-const CACHE = "lola-v18";
+const CACHE = "lola-v22";
 const VOZ = Array.from({length:83},(_,i)=>"voz-lola/"+String(i+1).padStart(2,"0")+".mp3").concat(Array.from({length:111},(_,i)=>"voz-lola/n"+String(i+1).padStart(2,"0")+".mp3"),["c01","c02","c03","c04","c05","c06","g01","g02","g03","a01","a02","a03","p01","p02","p03","p04","p05"].map(n=>"voz-lola/"+n+".mp3"));
 const PELO = ["lola","corazon","gota","azucar","pastilla","hoja","b-nar","b-roj","b-azu","b-ama","b-ver"].map(n=>"munecos/"+n+".webp");
 const BASE = ["./", "index.html", "proteccion.js", "diccionario.js", "voz-lola.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];

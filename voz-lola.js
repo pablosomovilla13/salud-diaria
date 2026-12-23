@@ -110,7 +110,7 @@
   }
   function parar() { fuentes.forEach(s => { try { s.stop(); } catch (e) {} }); fuentes = []; if (cortaCtx) cortaCtx();
     turno++; try { audio.pause(); } catch (e) {} if (corta) corta(true); }
-  window.vozLola = Object.freeze({ hablar, parar, tiene: s => !!MAPA[norm(s)], todo, piezas });
+  window.vozLola = Object.freeze({ hablar, parar, tiene: s => !!MAPA[norm(s)], todo, piezas, de: (k, s) => !!(AMIGOS[k] && AMIGOS[k][norm(s)]) });
   // ¿está grabado entero? (sin contar el nombre de la persona)
   function todo(fr, nombre) {
     for (let i = 0; i < fr.length;) { let u = 0; for (let j = Math.min(fr.length, i + 4); j > i; j--) if (MAPA[norm(quitaNombre(fr.slice(i, j).join(' '), nombre))]) { u = j - i; break; } if (!u && piezas(fr[i])) u = 1; if (!u) return false; i += u; }
